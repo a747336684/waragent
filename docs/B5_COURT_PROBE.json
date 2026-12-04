@@ -1,0 +1,244 @@
+{
+  "candidate_pool_nonempty": {
+    "asteria": true,
+    "borealis": true,
+    "calidor": true,
+    "draken": true,
+    "elyria": true,
+    "ferrhaven": true,
+    "gozan": true,
+    "halcyon": true
+  },
+  "countries": 8,
+  "era_transitions": {
+    "asteria": [
+      {
+        "era": "era_1",
+        "turn": 1
+      },
+      {
+        "era": "era_2",
+        "turn": 11
+      },
+      {
+        "era": "era_3",
+        "turn": 23
+      },
+      {
+        "era": "era_4",
+        "turn": 35
+      }
+    ],
+    "borealis": [
+      {
+        "era": "era_1",
+        "turn": 1
+      },
+      {
+        "era": "era_2",
+        "turn": 11
+      },
+      {
+        "era": "era_3",
+        "turn": 23
+      },
+      {
+        "era": "era_4",
+        "turn": 35
+      }
+    ],
+    "calidor": [
+      {
+        "era": "era_1",
+        "turn": 1
+      },
+      {
+        "era": "era_2",
+        "turn": 11
+      },
+      {
+        "era": "era_3",
+        "turn": 23
+      },
+      {
+        "era": "era_4",
+        "turn": 35
+      }
+    ],
+    "draken": [
+      {
+        "era": "era_1",
+        "turn": 1
+      },
+      {
+        "era": "era_2",
+        "turn": 11
+      },
+      {
+        "era": "era_3",
+        "turn": 23
+      },
+      {
+        "era": "era_4",
+        "turn": 35
+      }
+    ],
+    "elyria": [
+      {
+        "era": "era_1",
+        "turn": 1
+      },
+      {
+        "era": "era_2",
+        "turn": 11
+      },
+      {
+        "era": "era_3",
+        "turn": 23
+      },
+      {
+        "era": "era_4",
+        "turn": 35
+      }
+    ],
+    "ferrhaven": [
+      {
+        "era": "era_1",
+        "turn": 1
+      },
+      {
+        "era": "era_2",
+        "turn": 11
+      },
+      {
+        "era": "era_3",
+        "turn": 23
+      },
+      {
+        "era": "era_4",
+        "turn": 35
+      }
+    ],
+    "gozan": [
+      {
+        "era": "era_1",
+        "turn": 1
+      },
+      {
+        "era": "era_2",
+        "turn": 11
+      },
+      {
+        "era": "era_3",
+        "turn": 23
+      },
+      {
+        "era": "era_4",
+        "turn": 35
+      }
+    ],
+    "halcyon": [
+      {
+        "era": "era_1",
+        "turn": 1
+      },
+      {
+        "era": "era_2",
+        "turn": 11
+      },
+      {
+        "era": "era_3",
+        "turn": 23
+      },
+      {
+        "era": "era_4",
+        "turn": 35
+      }
+    ]
+  },
+  "final_era": {
+    "asteria": "era_4",
+    "borealis": "era_4",
+    "calidor": "era_4",
+    "draken": "era_4",
+    "elyria": "era_4",
+    "ferrhaven": "era_4",
+    "gozan": "era_4",
+    "halcyon": "era_4"
+  },
+  "ledger_active": 1,
+  "ledger_archived": 3,
+  "ledger_entries": 4,
+  "ledger_weights": [
+    0.004581,
+    0.000304,
+    0.108068,
+    0.24576
+  ],
+  "legacies": {
+    "asteria": [
+      "first_to_tech",
+      "long_peace"
+    ],
+    "borealis": [
+      "long_peace"
+    ],
+    "calidor": [
+      "long_peace"
+    ],
+    "draken": [
+      "long_peace"
+    ],
+    "elyria": [
+      "long_peace"
+    ],
+    "ferrhaven": [
+      "long_peace"
+    ],
+    "gozan": [
+      "long_peace"
+    ],
+    "halcyon": [
+      "long_peace"
+    ]
+  },
+  "monarch_unchanged": {
+    "asteria": true,
+    "borealis": true,
+    "calidor": true,
+    "draken": true,
+    "elyria": true,
+    "ferrhaven": true,
+    "gozan": true,
+    "halcyon": true
+  },
+  "policy_shifts": {
+    "asteria": 3,
+    "borealis": 3,
+    "calidor": 3,
+    "draken": 3,
+    "elyria": 3,
+    "ferrhaven": 3,
+    "gozan": 3,
+    "halcyon": 3
+  },
+  "research_gold_per_turn": 100.0,
+  "research_share": 0.55,
+  "seed": 20250206,
+  "snapshot_bytes": {
+    "first": 176514,
+    "growth_ratio": 1.182705,
+    "last": 208764
+  },
+  "tech_completed": {
+    "asteria": 11,
+    "borealis": 11,
+    "calidor": 11,
+    "draken": 11,
+    "elyria": 11,
+    "ferrhaven": 11,
+    "gozan": 11,
+    "halcyon": 11
+  },
+  "turns": 50
+}

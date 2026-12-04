@@ -1,0 +1,83 @@
+{
+  "canonical_world_sha256": "7e48f4fd0ca9b16c13c57cd976e027f6e3e324fadd2cfd41034cdbf15974669c",
+  "conquest": {
+    "captures": [
+      {
+        "cell_key": "-11,6",
+        "turn": 10
+      },
+      {
+        "cell_key": "-11,5",
+        "turn": 20
+      },
+      {
+        "cell_key": "-10,4",
+        "turn": 30
+      },
+      {
+        "cell_key": "-10,3",
+        "turn": 40
+      }
+    ],
+    "completed_facilities": 1,
+    "controlled_cell_change": 4,
+    "country_id": "borealis",
+    "final_controlled_cells": 25,
+    "final_population": 109785,
+    "initial_controlled_cells": 21,
+    "initial_population": 43000,
+    "population_capacity": 178500.0,
+    "population_capacity_ratio": 0.615042,
+    "population_ratio": 2.55314,
+    "score": {
+      "development_points": 10.0,
+      "economy_points": 396.229316,
+      "territory_points": 134.6,
+      "total_score": 540.829316
+    },
+    "tax_income_last_turn": 145.0,
+    "trade_income_last_turn": 0.0,
+    "trade_share_of_gross_fiscal": 0.0,
+    "treasury": 9576
+  },
+  "metrics": {
+    "blockade_fiscal_shock": 0.124468,
+    "development_ratio": 7.0,
+    "peace_controlled_cell_change": 0,
+    "peace_trade_share_of_gross_fiscal": 0.191489,
+    "total_score_ratio": 0.782247
+  },
+  "peaceful": {
+    "completed_facilities": 7,
+    "controlled_cell_change": 0,
+    "country_id": "asteria",
+    "final_controlled_cells": 21,
+    "final_population": 96759,
+    "initial_controlled_cells": 21,
+    "initial_population": 47000,
+    "population_capacity": 143600.0,
+    "population_capacity_ratio": 0.673809,
+    "population_ratio": 2.058702,
+    "score": {
+      "development_points": 70.0,
+      "economy_points": 260.905336,
+      "territory_points": 92.157,
+      "total_score": 423.062336
+    },
+    "tax_income_last_turn": 152.0,
+    "trade_income_last_turn": 36.0,
+    "trade_share_of_gross_fiscal": 0.191489,
+    "treasury": 10907
+  },
+  "probe": "world-balance-probe",
+  "ruleset_id": "classical",
+  "schema_version": 1,
+  "seed": 20260728,
+  "snapshot_bytes": {
+    "first": 176453,
+    "growth_ratio": 1.014259,
+    "last": 178969
+  },
+  "turn_span_years": 1.0,
+  "turns": 50
+}

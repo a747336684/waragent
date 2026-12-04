@@ -1,0 +1,24 @@
+{
+  "total_runs": 1,
+  "total_calls": 80,
+  "runs": [
+    {
+      "simulation_prefix": "9788d2fe",
+      "created_at": "2026-07-31T08:22:27.918992+00:00",
+      "scenario_id": "frontend_20260729_4x4",
+      "status": "COMPLETED",
+      "turn_progress": "20/20",
+      "random_seed": 20260729,
+      "court_enabled": false,
+      "ruleset_id": "",
+      "total_calls": 80,
+      "call_status": {
+        "COMPLETED": 80
+      },
+      "repair_used": 0,
+      "validation_codes": {},
+      "court_minutes": 0,
+      "domain_events": 666
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+WarAgent Step 1 runtime repair release manifest
+Release date: 2026-08-11
+
+The following source files implement the runtime repair:
+5f8ae47f74a20ac8372657fbe23d197f7644a83e687e156a071af6b79e1f56d2  backend/app/agents/seat_persona_text.py
+be811d3f859c49c3d1f4b7a1d83e7bcb86baf752f2a3019213168cc1db8151df  backend/app/agents/seat_prompt_renderer.py
+480538f9bbceebfd2b5a487a8b728f239021f0c584a75e1dec56fa4e4b521642  backend/app/engine/court_decision_service.py
+4c1a88cee667839b523eedb635912192ebbf42df785e1bcd6d2c375815fb74ce  backend/tests/test_seat_prompt_renderer.py
+3888da1fd3831a3dc355cf3e764d3944199a2a146adc12bedfcb94a82dec323b  backend/tests/test_court_decision_service.py
+a3a1cea4f1bc482dc428e80f4260cf830e9397aed03b727fbf78cb25c741a600  docs/STEP1_RUNTIME_REPAIR_2026-08-11.md

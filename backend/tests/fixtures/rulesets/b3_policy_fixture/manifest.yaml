@@ -1,0 +1,21 @@
+# B 侧测试夹具规则包 · manifest。**仅供测试，不参与对局。**
+#
+# 为何又要一份：``scenarios/rulesets/classical`` 的国策数值与冷却年数全是 ``~``
+# （调参在 A6/B5），而「冷却几回合才满」这件事必须有**已填数**才能测。把数填回
+# classical 去测是错的：那等于提前调参，还会把「看起来已调好」的假象写进产品包。
+#
+# ``ruleset_id`` 必须等于目录名（契约 §4.3 第五条，加载时自校）。
+# ``files`` 只声明 A 侧文件；``policy.yaml`` 不写进来（加载器对 B 侧文件是
+# 「在则合」），这一点本身也被测试断言。
+
+ruleset_id: b3_policy_fixture
+
+# 故意**不是** 1.0：一回合 = 2 年。于是 10 年的冷却必须经 ``turns_for()`` 换成
+# 5 回合。若这里写 1.0，年与回合恰好重合，「忘了换算」这类 bug 会全部隐形——
+# 而 §7.3 明文要求用 ``turns_for()`` 而不是 ``per_turn()``。
+turn_span_years: 2.0
+
+reign_span_years_max: 200.0
+
+files:
+  - world.yaml

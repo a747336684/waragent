@@ -1,0 +1,28 @@
+# WarAgent v2.0 第二步 · 规则包 classical（经典时代）
+#
+# 本文件属 A 侧（世界层）。目录布局与合并规则见 backend/app/domain/ruleset.py。
+#
+# 三点要紧的：
+#   1. ruleset_id 必须与目录名一致，加载时自校（契约 §4.3 第五条）。存档里记的是
+#      这个 id，一旦它指向一份和当时不同的规则包，回放会静默跑出另一段历史。
+#   2. files 里**只声明 A 侧文件**。声明了就必须存在；B 的 tech/policy/ledger/
+#      lexicon 未到时缺失是合法的，若在此声明，会把「A 先到、B 未到」这个正常
+#      状态直接卡成加载失败。
+#   3. 平衡数值一律写 ~（YAML null）直到 A6 调参。本阶段只验证结构与管道，
+#      提前填数只会产生「看起来已调好」的假象。
+#
+# 注意：max_turns **不写在这里**。它属于场景（scenarios/*.yaml），不是规则包字段；
+# 一世之限的跨检是「场景 max_turns × 本包 turn_span_years ≤ reign_span_years_max」。
+
+ruleset_id: classical
+
+# 经典局：一回合 = 一年。一切「每年」语义的比率都必须经 per_turn() / turns_for()
+# 换算，不得在引擎里写裸年率——这个数一改，没走换算的那几处会默默跑错。
+turn_span_years: 1.0
+
+# 一世之上限（年）。A6 取 75：默认 50 年局留 25 年余量，同时仍能拦住
+# 静默扩到多朝尺度的场景。与场景 max_turns 相乘后做跨检（D-208），等号允许。
+reign_span_years_max: 75.0
+
+files:
+  - world.yaml

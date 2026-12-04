@@ -1,0 +1,256 @@
+{
+  "agent_b_owned_checks_pass": true,
+  "blocking_ids": [],
+  "checks": [
+    {
+      "evidence": {
+        "empty_stub": false,
+        "path": "backend/app/engine/civ_world_hooks.py"
+      },
+      "id": "X-B-2-ALLOCATION-HOOK",
+      "owner": "Agent A",
+      "status": "PASS",
+      "summary": "apply_civ_allocation is no longer the no-op stub"
+    },
+    {
+      "evidence": {
+        "fields": [
+          "official_command_id",
+          "effective_command",
+          "resource_envelope",
+          "diplomatic_delivery",
+          "deferred_domestic_effects",
+          "deviations",
+          "validated_memos"
+        ],
+        "memo_fields": [
+          "validated_memos"
+        ],
+        "path": "backend/app/domain/execution.py"
+      },
+      "id": "CONTRACT-ALLOCATION-MEMOS",
+      "owner": "Shared frozen contract / Agent A model owner",
+      "status": "PASS",
+      "summary": "ExecutionContext exposes a memo-bearing allocation input"
+    },
+    {
+      "evidence": {
+        "focus_wired": true,
+        "gold_wired": true,
+        "hook_path": "backend/app/engine/civ_court_hooks.py",
+        "research_gold_per_point": 10.0,
+        "tech_path": "scenarios/rulesets/classical/tech.yaml"
+      },
+      "id": "B5-RESEARCH-FOCUS-GOLD",
+      "owner": "Merged A/B contract",
+      "status": "PASS",
+      "summary": "typed focus lands and research consumes calibrated gold"
+    },
+    {
+      "evidence": {
+        "mentions_fortification_modifier": true,
+        "path": "backend/app/engine/hexwar.py"
+      },
+      "id": "X-B-3-FORTIFICATION-CONSUMER",
+      "owner": "Agent A",
+      "status": "PASS",
+      "summary": "hex fortification consumes the FORTIFICATION modifier seam"
+    },
+    {
+      "evidence": {
+        "consumer_wired": true,
+        "path": "backend/app/engine/hexwar.py"
+      },
+      "id": "B5-SUPPLY-RANGE-CONSUMER",
+      "owner": "Agent A",
+      "status": "PASS",
+      "summary": "hex supply capacity consumes SUPPLY_RANGE"
+    },
+    {
+      "evidence": {
+        "consumer_wired": true,
+        "path": "backend/app/engine/mobilization.py"
+      },
+      "id": "B5-MOBILIZATION-CEILING-CONSUMER",
+      "owner": "Agent A",
+      "status": "PASS",
+      "summary": "mobilization batch consumes MOBILIZATION_CEILING"
+    },
+    {
+      "evidence": {
+        "minimum_safe_value": "max_turns + 1",
+        "scenarios": [
+          {
+            "max_turns": 50,
+            "monarch_tenure": 51,
+            "one_reign_runtime_safe": true,
+            "path": "scenarios/default_world.yaml"
+          },
+          {
+            "max_turns": 50,
+            "monarch_tenure": 51,
+            "one_reign_runtime_safe": true,
+            "path": "backend/app/scenarios/default_world.yaml"
+          },
+          {
+            "max_turns": 50,
+            "monarch_tenure": 51,
+            "one_reign_runtime_safe": true,
+            "path": "scenarios/persona_ab_asteria_finance_stability.yaml"
+          },
+          {
+            "max_turns": 50,
+            "monarch_tenure": 51,
+            "one_reign_runtime_safe": true,
+            "path": "scenarios/persona_ab_asteria_finance_trade.yaml"
+          }
+        ]
+      },
+      "id": "X-B-4-D209-RELEASE-DATA",
+      "owner": "Agent A release scenarios / shared D-209 boundary",
+      "status": "PASS",
+      "summary": "all release scenarios keep one monarch past the full horizon"
+    },
+    {
+      "evidence": {
+        "dynamic_horizon_override": true,
+        "snapshots": [
+          {
+            "max_turns": 24,
+            "monarch_tenure": 25,
+            "one_reign_runtime_safe": true,
+            "path": "frontend/src/features/setup/hexPresetSnapshots/hex_aggressive.json"
+          },
+          {
+            "max_turns": 24,
+            "monarch_tenure": 25,
+            "one_reign_runtime_safe": true,
+            "path": "frontend/src/features/setup/hexPresetSnapshots/hex_balance.json"
+          },
+          {
+            "max_turns": 30,
+            "monarch_tenure": 31,
+            "one_reign_runtime_safe": true,
+            "path": "frontend/src/features/setup/hexPresetSnapshots/hex_large.json"
+          },
+          {
+            "max_turns": 24,
+            "monarch_tenure": 25,
+            "one_reign_runtime_safe": true,
+            "path": "frontend/src/features/setup/hexPresetSnapshots/hex_medium.json"
+          },
+          {
+            "max_turns": 20,
+            "monarch_tenure": 21,
+            "one_reign_runtime_safe": true,
+            "path": "frontend/src/features/setup/hexPresetSnapshots/hex_small.json"
+          }
+        ]
+      },
+      "id": "B-D209-GENERATED-WORLDS",
+      "owner": "Agent B",
+      "status": "PASS",
+      "summary": "generated worlds materialize a horizon-safe monarch tenure"
+    },
+    {
+      "evidence": {
+        "minute_bridge": true,
+        "neutral_result_model": true,
+        "score_metadata_only": true,
+        "terminal_evaluator": true,
+        "visibility_projection": true,
+        "world_persistence": true
+      },
+      "id": "D-215-REIGN-GOAL-RESULT",
+      "owner": "Frozen amendment / merged A+B",
+      "status": "PASS",
+      "summary": "terminal reign goals persist a neutral result and reach score/minute projections"
+    },
+    {
+      "evidence": {
+        "applied_event": true,
+        "combat_command_consumer": true,
+        "exact_previous_turn": true,
+        "no_effect_event": true,
+        "route_bound_mark": true,
+        "route_recheck": true,
+        "war_and_garrison_recheck": true
+      },
+      "id": "D-216-COMMAND-BLOCKADE",
+      "owner": "Frozen amendment / merged A+B",
+      "status": "PASS",
+      "summary": "BLOCKADE is command-driven, route-bound, T-1 fresh, and revalidated"
+    },
+    {
+      "evidence": {
+        "construction_exact_t_minus_1": true,
+        "research_exact_t_minus_1": true
+      },
+      "id": "D-217-ALLOCATION-FRESHNESS",
+      "owner": "Frozen amendment / merged A+B",
+      "status": "PASS",
+      "summary": "construction and research consume only an exact T-1 allocation"
+    },
+    {
+      "evidence": {
+        "consumers": {
+          "backend/app/domain/civ.py": {
+            "direct_resolve_absent": true,
+            "uses_world_wrapper": true
+          },
+          "backend/app/engine/civ_court_hooks.py": {
+            "direct_resolve_absent": true,
+            "uses_world_wrapper": true
+          },
+          "backend/app/engine/construction.py": {
+            "direct_resolve_absent": true,
+            "uses_world_wrapper": true
+          },
+          "backend/app/engine/hexwar.py": {
+            "direct_resolve_absent": true,
+            "uses_world_wrapper": true
+          },
+          "backend/app/engine/mobilization.py": {
+            "direct_resolve_absent": true,
+            "uses_world_wrapper": true
+          },
+          "backend/app/engine/population.py": {
+            "direct_resolve_absent": true,
+            "uses_world_wrapper": true
+          },
+          "backend/app/engine/trade.py": {
+            "direct_resolve_absent": true,
+            "uses_world_wrapper": true
+          }
+        },
+        "current_turn_clear": true,
+        "event_model": true,
+        "full_sha256": true,
+        "visibility_projection": true,
+        "world_persistence": true
+      },
+      "id": "D-218-MODIFIER-CLAMP-EVENT",
+      "owner": "Frozen amendment / merged A+B",
+      "status": "PASS",
+      "summary": "all modifier consumers emit deduplicated current-turn clamp audit records"
+    },
+    {
+      "evidence": {
+        "accept_transition_opens": true,
+        "aftermath_before_settlement": true,
+        "deterministic_entry_id": true,
+        "mechanical_fulfillment": true,
+        "no_content_inference": true,
+        "opened_event": true,
+        "strict_normalizer": true,
+        "typed_terms": true
+      },
+      "id": "D-219-STRUCTURED-PROMISES",
+      "owner": "Frozen amendment / merged A+B",
+      "status": "PASS",
+      "summary": "accepted typed promise terms open and settle one deterministic ledger entry"
+    }
+  ],
+  "gate": "B5 cross-seam release gate",
+  "verdict": "GO"
+}

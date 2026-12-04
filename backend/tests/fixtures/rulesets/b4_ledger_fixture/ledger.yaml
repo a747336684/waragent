@@ -1,0 +1,7 @@
+decay_per_year: {GRUDGE: 0.10, GRATITUDE: 0.20}
+archive_threshold: 0.15
+entry_warning_threshold: 4
+foreign_entries_max: 3
+cause_weights: {BETRAYAL: 0.80, RESCUE: 0.60, CONQUEST: 0.70, GIFT: 0.40}
+broken_promise: {grudge_weight: 0.90, stability_cost: 0.07}
+kept_promise: {gratitude_weight: 0.50}

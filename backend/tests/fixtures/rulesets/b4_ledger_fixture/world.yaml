@@ -1,0 +1,118 @@
+# B 侧测试夹具规则包 · 世界层旋钮。**仅供测试。**
+#
+# 本文件只为满足加载器的完整性校验而存在：
+#   - clamps 必须齐全 14 个 ModifierKind（缺一即报错）；
+#   - terrain_profile 六种地形 × 四个键均必填；
+#   - facilities 五种设施均需到场。
+#
+# POPULATION_GROWTH 与 RESEARCH_RATE 的 clamp 故意**不夹**：本夹具要验的是国策与
+# 遗产修正真的进了结算，夹上限会把修正磨掉，反而看不出已接线。
+# STABILITY_DRIFT / DIPLOMATIC_ACCEPTANCE 必须在 clamp 表占位，但绝不得出现在任何
+# 设施或国策选项的 modifiers 里（本步未接线，出现即报错）。
+
+max_blockade_targets_listed: 3
+works_grant_factor_adopted: 1.0
+works_grant_factor_partial: 0.5
+
+clamps:
+  FOOD_YIELD:
+    min: 0.0
+    max: ~
+  INDUSTRY_YIELD:
+    min: 0.0
+    max: ~
+  GOLD_YIELD:
+    min: 0.0
+    max: ~
+  TAX_RATE:
+    min: 0.0
+    max: 1.0
+  TRADE_ROUTE_VALUE:
+    min: 0.0
+    max: ~
+  POPULATION_GROWTH:
+    min: ~
+    max: ~
+  POPULATION_CAP:
+    min: 0.0
+    max: ~
+  MOBILIZATION_CEILING:
+    min: 0.0
+    max: 1.0
+  CONSTRUCTION_SPEED:
+    min: 0.0
+    max: ~
+  RESEARCH_RATE:
+    min: ~
+    max: ~
+  SUPPLY_RANGE:
+    min: 0.0
+    max: ~
+  FORTIFICATION:
+    min: 0.0
+    max: ~
+  STABILITY_DRIFT:
+    min: ~
+    max: ~
+  DIPLOMATIC_ACCEPTANCE:
+    min: ~
+    max: ~
+
+terrain_profile:
+  PLAINS:
+    food: 3.0
+    industry: 1.0
+    gold: 1.0
+    facility_slots: 2
+  FOREST:
+    food: 1.0
+    industry: 2.0
+    gold: 1.0
+    facility_slots: 1
+  HILLS:
+    food: 1.0
+    industry: 2.0
+    gold: 1.0
+    facility_slots: 1
+  MOUNTAINS:
+    food: 0.0
+    industry: 1.0
+    gold: 2.0
+    facility_slots: 1
+  URBAN:
+    food: 1.0
+    industry: 4.0
+    gold: 3.0
+    facility_slots: 3
+  COASTAL:
+    food: 2.0
+    industry: 1.0
+    gold: 2.0
+    facility_slots: 2
+
+facilities:
+  GRANARY:
+    build_years: 2.0
+    gold_cost: 10.0
+    industry_cost: 5.0
+    modifiers: {}
+  WORKSHOP:
+    build_years: 2.0
+    gold_cost: 12.0
+    industry_cost: 6.0
+    modifiers: {}
+  FORTRESS:
+    build_years: 4.0
+    gold_cost: 20.0
+    industry_cost: 10.0
+    modifiers: {}
+  ROAD:
+    build_years: 2.0
+    gold_cost: 6.0
+    industry_cost: 3.0
+    modifiers: {}
+  MARKET:
+    build_years: 2.0
+    gold_cost: 14.0
+    industry_cost: 7.0
+    modifiers: {}

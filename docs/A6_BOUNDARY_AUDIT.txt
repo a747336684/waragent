@@ -1,0 +1,18 @@
+A6 FINAL BOUNDARY AUDIT
+generated_default_world:
+default-world mirror OK sha256=634450c11d132458af95bcf3b698e241e4152b074f18f0b2c6d69f00e725cc09 bytes=118600
+forbidden_source_directories: UNCHANGED backend/app/api backend/app/agents frontend
+frozen_files:
+UNCHANGED  972dc0b8a31bcf3c466f04bfd472ed4210c8919f6b6790f46522e3dc441b3408  backend/app/engine/turn_orchestrator.py
+UNCHANGED  d51d1e25efc86df395104f17889910e699c416b87b74b9d1580b55d65f2b9a0e  backend/app/engine/registry_bootstrap.py
+UNCHANGED  85afd88bbebf588763b8fb14cf6846146a2fb70e4970038458484a5c11ae103d  backend/app/engine/modifier_providers_court.py
+UNCHANGED  6a9533d52d792a56c79334f6f9af463cd9f852c835609b143778baa3dcdd7392  backend/app/engine/civ_court_hooks.py
+UNCHANGED  19e12abafa87f502fb72dabc7aa7c5e38238967b4ca8878931a9838711f8895d  backend/app/domain/visibility_court.py
+UNCHANGED  b8e84973065dd47ad8ea0e63a3e719947d89ea1c1d6147a9327ac1c7ab28f7db  backend/app/domain/tech.py
+UNCHANGED  a8e0b3bc0809ad6adc8dd03464b25167713cb999e19e84dc59b280cf1ea83f96  backend/app/domain/legacy_policy.py
+UNCHANGED  018557e86f71465f6dac3f01f0875cb1746b4dcbed0546d77b08f4abab991a8c  backend/app/domain/relations_ledger.py
+python_suite: TOTAL pass=1035 fail=0 skip=3
+probe: development_ratio=7.0 total_score_ratio=0.782247 peace_cell_change=0
+population: ratio=2.058702 capacity_ratio=0.673809
+trade: share=0.191489 blockade_shock=0.124468
+canonical_world_sha256: 7e48f4fd0ca9b16c13c57cd976e027f6e3e324fadd2cfd41034cdbf15974669c

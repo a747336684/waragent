@@ -1,0 +1,22 @@
+# B 侧测试夹具规则包 · manifest。**仅供测试，不参与对局。**
+#
+# 为何需要这一份：``scenarios/rulesets/classical`` 的数值全是 ``~``（调参在 A6/B5），
+# 而「逐回合投点、溢出结转、时代门槛、落后追赶」这几条行为必须有**已填数**才能测。
+# 把数填回 classical 去测是错的：那等于提前调参，而且会把“看起来已调好”的假象
+# 写进产品规则包。所以夹具单独一份，住在 ``backend/tests/fixtures/`` 下。
+#
+# ``ruleset_id`` 必须等于目录名（契约 §4.3 第五条，加载时自校）。
+# ``files`` 只声明 A 侧文件；``tech.yaml`` 不写进来（加载器对 B 侧文件是「在则合」），
+# 这一点本身也被测试断言。
+
+ruleset_id: b2_tech_fixture
+
+# 故意**不是** 1.0：一回合 = 2 年。时代门槛的 ``min_years`` 要经 ``turns_for()``
+# 换算成回合数（向上取整且永不为 0）。若这里写 1.0，年与回合恰好重合，
+# “忘了换算”这类 bug 会全部隐形。
+turn_span_years: 2.0
+
+reign_span_years_max: 200.0
+
+files:
+  - world.yaml

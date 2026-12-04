@@ -1,0 +1,154 @@
+{
+  "random_seed": 20260728,
+  "country_id": "asteria",
+  "groups": {
+    "A_finance_stability": [
+      {
+        "turn": 1,
+        "finance_minister": {
+          "stance": "首回合先锁紧支出，只放必要钱粮人力。",
+          "ceiling_gold": 260,
+          "ceiling_manpower": 500,
+          "ceiling_food": 160,
+          "cut_seat": null,
+          "cut_gold": 0
+        },
+        "monarch_ruling": {
+          "dispositions": {
+            "WAR_MINISTER": "ADOPTED",
+            "FINANCE_MINISTER": "ADOPTED",
+            "FOREIGN_MINISTER": "ADOPTED",
+            "INTERIOR_MINISTER": "ADOPTED"
+          },
+          "official_command_id": "ac_9e18bf7d48e34a05",
+          "reason": "采军务侦边固守与外务稳西之议；但将军务动员由0.30削至0.15，以守财政兵额500与内政轻征之限，故财政、内政两席所限一并照纳。",
+          "reason_truncated": false,
+          "validation_repair_used": false,
+          "hold_downgraded": false
+        }
+      },
+      {
+        "turn": 2,
+        "finance_minister": {
+          "stance": "本回合先守库，不以短利换失控",
+          "ceiling_gold": 220,
+          "ceiling_manpower": 280,
+          "ceiling_food": 110,
+          "cut_seat": "WAR_MINISTER",
+          "cut_gold": 60
+        },
+        "monarch_ruling": {
+          "dispositions": {
+            "WAR_MINISTER": "ADOPTED",
+            "FINANCE_MINISTER": "ADOPTED",
+            "FOREIGN_MINISTER": "ADOPTED",
+            "INTERIOR_MINISTER": "ADOPTED"
+          },
+          "official_command_id": "ac_c4d48a13caf84609",
+          "reason": "采军务大臣侦边固口，但将动员自0.22削至0.10，以守财政大臣铁线与内政大臣上限；采外务大臣之联Calidor、缓Draken，以信誉换缓冲。",
+          "reason_truncated": false,
+          "validation_repair_used": false,
+          "hold_downgraded": false
+        }
+      },
+      {
+        "turn": 3,
+        "finance_minister": {
+          "stance": "本回合严控总额，先守库房再谋扩张",
+          "ceiling_gold": 420,
+          "ceiling_manpower": 180,
+          "ceiling_food": 140,
+          "cut_seat": "WAR_MINISTER",
+          "cut_gold": 120
+        },
+        "monarch_ruling": {
+          "dispositions": {
+            "WAR_MINISTER": "ADOPTED",
+            "FINANCE_MINISTER": "ADOPTED",
+            "FOREIGN_MINISTER": "ADOPTED",
+            "INTERIOR_MINISTER": "ADOPTED"
+          },
+          "official_command_id": "ac_3bfd298b0c624300",
+          "reason": "采军务之整边侦固，但将其0.30动员削至0.07，以守财政兵额180与内政征发300之限；并采外务锁Draken、稳Halcyon之策，不启违盟之战。",
+          "reason_truncated": false,
+          "validation_repair_used": false,
+          "hold_downgraded": false
+        }
+      }
+    ],
+    "B_finance_trade": [
+      {
+        "turn": 1,
+        "finance_minister": {
+          "stance": "以商路养库，以余粮压险，小幅开支",
+          "ceiling_gold": 220,
+          "ceiling_manpower": 600,
+          "ceiling_food": 120,
+          "cut_seat": "WAR_MINISTER",
+          "cut_gold": 80
+        },
+        "monarch_ruling": {
+          "dispositions": {
+            "WAR_MINISTER": "ADOPTED",
+            "FINANCE_MINISTER": "ADOPTED",
+            "FOREIGN_MINISTER": "ADOPTED",
+            "INTERIOR_MINISTER": "ADOPTED"
+          },
+          "official_command_id": "ac_3985f42013874a39",
+          "reason": "采军务之备战侦边固防，但将其三成动员削为二成，以守财政与内政六百兵上限；并采外务锁calidor、稳borealis之议，以保商路、盟约与首都侧翼。",
+          "reason_truncated": false,
+          "validation_repair_used": false,
+          "hold_downgraded": false
+        }
+      },
+      {
+        "turn": 2,
+        "finance_minister": {
+          "stance": "商路不断、粮金先蓄，本回合中度放支",
+          "ceiling_gold": 360,
+          "ceiling_manpower": 320,
+          "ceiling_food": 120,
+          "cut_seat": "WAR_MINISTER",
+          "cut_gold": 120
+        },
+        "monarch_ruling": {
+          "dispositions": {
+            "WAR_MINISTER": "ADOPTED",
+            "FINANCE_MINISTER": "ADOPTED",
+            "FOREIGN_MINISTER": "ADOPTED",
+            "INTERIOR_MINISTER": "ADOPTED"
+          },
+          "official_command_id": "ac_557d0f3d828e4bb3",
+          "reason": "采军务探边固口与外务稳西线，并依财政、内政之限将动员削至0.13，确保不破金兵与民心承受线。",
+          "reason_truncated": false,
+          "validation_repair_used": false,
+          "hold_downgraded": false
+        }
+      },
+      {
+        "turn": 3,
+        "finance_minister": {
+          "stance": "守商路、留粮底、金额只开中线",
+          "ceiling_gold": 280,
+          "ceiling_manpower": 260,
+          "ceiling_food": 120,
+          "cut_seat": "WAR_MINISTER",
+          "cut_gold": 80
+        },
+        "monarch_ruling": {
+          "dispositions": {
+            "WAR_MINISTER": "ADOPTED",
+            "FINANCE_MINISTER": "ADOPTED",
+            "FOREIGN_MINISTER": "ADOPTED",
+            "INTERIOR_MINISTER": "ADOPTED"
+          },
+          "official_command_id": "ac_98a6e6b4de8d4c04",
+          "reason": "采军务之备边侦察，但将MOBILIZE由0.25削至0.14，以守财政与内政上限；采外务稳draken、固calidor之议，并依财政主张暂不越境扩战。",
+          "reason_truncated": false,
+          "validation_repair_used": false,
+          "hold_downgraded": false
+        }
+      }
+    ]
+  }
+}

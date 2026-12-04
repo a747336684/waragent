@@ -1,0 +1,4810 @@
+# Controlled live-model persona A/B preset.
+# Pair contract: same world state and random_seed; only
+# courts.asteria.seats.FINANCE_MINISTER.persona differs after
+# scenario metadata (scenario_id/name/description) is normalized.
+# Run both worlds fresh for one turn using the same model configuration.
+
+scenario_id: persona_ab_asteria_finance_trade
+name: 人格 A/B 对照 B · Asteria 通商为本
+description: 真实模型人格 A/B 对照：与配对世界共享相同地图、国家、初始状态、候补池、回合上限与随机种子；仅 Asteria 的在任财政大臣人格不同。首回合对照 Asteria 财政奏报、君主裁断与朝议纪要。实验组人格：通商为本
+  / 积谷防饥，进取且风险敏感。
+max_turns: 50
+random_seed: 20260728
+hex_warfare: true
+court_enabled: true
+economy_constants:
+  occupied_yield: 0.35
+  tax_industry_weight: 0.4
+  tax_stability_weight: 0.3
+  tax_exhaustion_penalty: 0.3
+  food_per_pop: 0.01
+  food_per_troop: 0.05
+  upkeep_per_troop: 0.02
+  upkeep_front_multiplier: 1.5
+  trade_bonus_rate: 0.05
+  trade_bonus_max_treaties: 3
+military_constants:
+  mobilize_ratio_default: 0.15
+  mobilize_ratio_min: 0.05
+  mobilize_ratio_max: 0.4
+  mobilize_cost_per_troop: 0.05
+  mobilize_stability_cost: 0.03
+  logistics_troop_unit: 5000
+  move_cost_per_troop: 0.01
+  fortify_cost_base: 200
+  raid_supply_factor: 0.85
+  raid_supply_factor_with_recon: 0.75
+politics_constants:
+  exhaustion_per_1k_losses: 0.01
+  exhaustion_per_lost_region: 0.03
+  exhaustion_decay_no_combat: 0.02
+  strained_stability: 0.5
+  crisis_stability: 0.3
+  strained_exhaustion: 0.6
+  crisis_exhaustion: 0.8
+  occupation_cost_per_pop: 0.004
+  occupation_unrest_interval: 5
+peace_constants:
+  reparations_max_ratio: 0.5
+  overreach_extra_regions: 1
+  overreach_reputation_penalty: 0.05
+  overreach_reputation_penalty_max: 0.15
+  regime_pressure_stability_cost: 0.15
+  break_treaty_reputation_penalty: 0.08
+  call_to_arms_reject_reputation_penalty: 0.05
+countries:
+- id: asteria
+  name: Asteria
+  color: '#4A6FA5'
+  treasury: 3000
+  food_stock: 900
+  industry: 0.75
+  stability: 0.75
+  diplomatic_reputation: 0.75
+  manpower_available: 3000
+  military_quality: 0.75
+  logistics_capacity: 3.0
+  capital_region_id: ast_cap
+  persona:
+    risk_tolerance: 0.4
+    diplomatic_style: cooperative
+    aggression: 0.35
+    honor_commitments: 0.8
+  readiness: 0.65
+  morale: 0.7
+- id: borealis
+  name: Borealis
+  color: '#8B5CF6'
+  treasury: 2800
+  food_stock: 800
+  industry: 0.7
+  stability: 0.65
+  diplomatic_reputation: 0.55
+  manpower_available: 3200
+  military_quality: 0.7
+  logistics_capacity: 3.2
+  capital_region_id: bor_cap
+  persona:
+    risk_tolerance: 0.7
+    diplomatic_style: opportunistic
+    aggression: 0.8
+    honor_commitments: 0.55
+  readiness: 0.7
+  morale: 0.65
+- id: calidor
+  name: Calidor
+  color: '#F59E0B'
+  treasury: 2000
+  food_stock: 700
+  industry: 0.55
+  stability: 0.6
+  diplomatic_reputation: 0.65
+  manpower_available: 2200
+  military_quality: 0.55
+  logistics_capacity: 2.0
+  capital_region_id: cal_cap
+  persona:
+    risk_tolerance: 0.5
+    diplomatic_style: pragmatic
+    aggression: 0.45
+    honor_commitments: 0.6
+  readiness: 0.5
+  morale: 0.6
+- id: draken
+  name: Draken
+  color: '#DC2626'
+  treasury: 1800
+  food_stock: 600
+  industry: 0.55
+  stability: 0.5
+  diplomatic_reputation: 0.4
+  manpower_available: 2600
+  military_quality: 0.65
+  logistics_capacity: 2.2
+  capital_region_id: dra_cap
+  persona:
+    risk_tolerance: 0.75
+    diplomatic_style: aggressive
+    aggression: 0.85
+    honor_commitments: 0.3
+  readiness: 0.65
+  morale: 0.6
+- id: elyria
+  name: Elyria
+  color: '#059669'
+  treasury: 2100
+  food_stock: 800
+  industry: 0.5
+  stability: 0.7
+  diplomatic_reputation: 0.75
+  manpower_available: 1900
+  military_quality: 0.5
+  logistics_capacity: 1.8
+  capital_region_id: ely_cap
+  persona:
+    risk_tolerance: 0.35
+    diplomatic_style: cooperative
+    aggression: 0.3
+    honor_commitments: 0.85
+  readiness: 0.45
+  morale: 0.65
+- id: ferrhaven
+  name: Ferrhaven
+  color: '#0891B2'
+  treasury: 1400
+  food_stock: 550
+  industry: 0.4
+  stability: 0.6
+  diplomatic_reputation: 0.6
+  manpower_available: 1300
+  military_quality: 0.45
+  logistics_capacity: 1.5
+  capital_region_id: fer_cap
+  persona:
+    risk_tolerance: 0.45
+    diplomatic_style: pragmatic
+    aggression: 0.35
+    honor_commitments: 0.65
+  readiness: 0.45
+  morale: 0.55
+- id: gozan
+  name: Gozan
+  color: '#CA8A04'
+  treasury: 1300
+  food_stock: 500
+  industry: 0.4
+  stability: 0.5
+  diplomatic_reputation: 0.45
+  manpower_available: 1600
+  military_quality: 0.5
+  logistics_capacity: 1.4
+  capital_region_id: goz_cap
+  persona:
+    risk_tolerance: 0.65
+    diplomatic_style: opportunistic
+    aggression: 0.7
+    honor_commitments: 0.4
+  readiness: 0.55
+  morale: 0.55
+- id: halcyon
+  name: Halcyon
+  color: '#7C3AED'
+  treasury: 1500
+  food_stock: 600
+  industry: 0.35
+  stability: 0.7
+  diplomatic_reputation: 0.65
+  manpower_available: 1100
+  military_quality: 0.4
+  logistics_capacity: 1.3
+  capital_region_id: hal_cap
+  persona:
+    risk_tolerance: 0.3
+    diplomatic_style: isolationist
+    aggression: 0.25
+    honor_commitments: 0.7
+  readiness: 0.4
+  morale: 0.6
+regions:
+- id: ast_cap
+  name: 阿斯提亚都
+  owner_country_id: asteria
+  population: 20000
+  food_output: 180
+  industrial_output: 90
+  terrain: URBAN
+  fortification_level: 1
+  infrastructure: 0.75
+  neighbors:
+  - ast_1
+  - ast_2
+  geometry:
+  - - 15.5885
+    - -9.0
+  - - 15.5885
+    - 9.0
+  - - 0.0
+    - 18.0
+  - - -15.5885
+    - 9.0
+  - - -15.5885
+    - -9.0
+  - - -0.0
+    - -18.0
+  hex_center:
+  - 0
+  - 0
+  hex_cells:
+  - - -1
+    - 0
+  - - -1
+    - 1
+  - - 0
+    - -1
+  - - 0
+    - 0
+  - - 0
+    - 1
+  - - 1
+    - -1
+  - - 1
+    - 0
+  border_features: {}
+- id: ast_1
+  name: 北镇山口
+  owner_country_id: asteria
+  population: 12000
+  food_output: 100
+  industrial_output: 55
+  terrain: MOUNTAINS
+  fortification_level: 0
+  infrastructure: 0.45
+  neighbors:
+  - ast_2
+  - ast_cap
+  - cal_2
+  geometry:
+  - - -15.5885
+    - -9.0
+  - - -15.5885
+    - 9.0
+  - - -31.1769
+    - 18.0
+  - - -46.7654
+    - 9.0
+  - - -46.7654
+    - -9.0
+  - - -31.1769
+    - -18.0
+  hex_center:
+  - -3
+  - 0
+  hex_cells:
+  - - -4
+    - 0
+  - - -4
+    - 1
+  - - -3
+    - -1
+  - - -3
+    - 0
+  - - -3
+    - 1
+  - - -2
+    - -1
+  - - -2
+    - 0
+  border_features: {}
+- id: ast_2
+  name: 东郊平原
+  owner_country_id: asteria
+  population: 15000
+  food_output: 260
+  industrial_output: 55
+  terrain: PLAINS
+  fortification_level: 0
+  infrastructure: 0.6
+  neighbors:
+  - ast_1
+  - ast_cap
+  - bor_1
+  geometry:
+  - - 0.0
+    - 18.0
+  - - 0.0
+    - 36.0
+  - - -15.5885
+    - 45.0
+  - - -31.1769
+    - 36.0
+  - - -31.1769
+    - 18.0
+  - - -15.5885
+    - 9.0
+  hex_center:
+  - -3
+  - 3
+  hex_cells:
+  - - -4
+    - 3
+  - - -4
+    - 4
+  - - -3
+    - 2
+  - - -3
+    - 3
+  - - -3
+    - 4
+  - - -2
+    - 2
+  - - -2
+    - 3
+  border_features:
+    bor_1:
+    - 海岸走廊
+- id: bor_cap
+  name: 博雷斯圣城
+  owner_country_id: borealis
+  population: 18000
+  food_output: 170
+  industrial_output: 85
+  terrain: URBAN
+  fortification_level: 1
+  infrastructure: 0.75
+  neighbors:
+  - bor_1
+  - bor_2
+  geometry:
+  - - -15.5885
+    - 45.0
+  - - -15.5885
+    - 63.0
+  - - -31.1769
+    - 72.0
+  - - -46.7654
+    - 63.0
+  - - -46.7654
+    - 45.0
+  - - -31.1769
+    - 36.0
+  hex_center:
+  - -6
+  - 6
+  hex_cells:
+  - - -7
+    - 6
+  - - -7
+    - 7
+  - - -6
+    - 5
+  - - -6
+    - 6
+  - - -6
+    - 7
+  - - -5
+    - 5
+  - - -5
+    - 6
+  border_features:
+    bor_1:
+    - 海岸走廊
+- id: bor_1
+  name: 西海港匀
+  owner_country_id: borealis
+  population: 13000
+  food_output: 200
+  industrial_output: 60
+  terrain: COASTAL
+  fortification_level: 0
+  infrastructure: 0.65
+  neighbors:
+  - ast_2
+  - bor_2
+  - bor_cap
+  geometry:
+  - - -31.1769
+    - 18.0
+  - - -31.1769
+    - 36.0
+  - - -46.7654
+    - 45.0
+  - - -62.3538
+    - 36.0
+  - - -62.3538
+    - 18.0
+  - - -46.7654
+    - 9.0
+  hex_center:
+  - -6
+  - 3
+  hex_cells:
+  - - -7
+    - 3
+  - - -7
+    - 4
+  - - -6
+    - 2
+  - - -6
+    - 3
+  - - -6
+    - 4
+  - - -5
+    - 2
+  - - -5
+    - 3
+  border_features:
+    ast_2:
+    - 海岸走廊
+    bor_2:
+    - 海岸走廊
+    bor_cap:
+    - 海岸走廊
+- id: bor_2
+  name: 黄叶林
+  owner_country_id: borealis
+  population: 12000
+  food_output: 190
+  industrial_output: 55
+  terrain: FOREST
+  fortification_level: 0
+  infrastructure: 0.55
+  neighbors:
+  - bor_1
+  - bor_cap
+  - ely_1
+  geometry:
+  - - -46.7654
+    - 45.0
+  - - -46.7654
+    - 63.0
+  - - -62.3538
+    - 72.0
+  - - -77.9423
+    - 63.0
+  - - -77.9423
+    - 45.0
+  - - -62.3538
+    - 36.0
+  hex_center:
+  - -9
+  - 6
+  hex_cells:
+  - - -10
+    - 6
+  - - -10
+    - 7
+  - - -9
+    - 5
+  - - -9
+    - 6
+  - - -9
+    - 7
+  - - -8
+    - 5
+  - - -8
+    - 6
+  border_features:
+    bor_1:
+    - 海岸走廊
+    ely_1:
+    - 密林屏障
+- id: cal_cap
+  name: 卡利多尔城
+  owner_country_id: calidor
+  population: 14000
+  food_output: 200
+  industrial_output: 65
+  terrain: PLAINS
+  fortification_level: 1
+  infrastructure: 0.65
+  neighbors:
+  - cal_1
+  - cal_2
+  geometry:
+  - - -62.3538
+    - 18.0
+  - - -62.3538
+    - 36.0
+  - - -77.9423
+    - 45.0
+  - - -93.5307
+    - 36.0
+  - - -93.5307
+    - 18.0
+  - - -77.9423
+    - 9.0
+  hex_center:
+  - -9
+  - 3
+  hex_cells:
+  - - -10
+    - 3
+  - - -10
+    - 4
+  - - -9
+    - 2
+  - - -9
+    - 3
+  - - -9
+    - 4
+  - - -8
+    - 2
+  - - -8
+    - 3
+  border_features: {}
+- id: cal_1
+  name: 安塔丘陵
+  owner_country_id: calidor
+  population: 9000
+  food_output: 120
+  industrial_output: 45
+  terrain: HILLS
+  fortification_level: 0
+  infrastructure: 0.5
+  neighbors:
+  - cal_2
+  - cal_cap
+  - dra_2
+  geometry:
+  - - -77.9423
+    - -9.0
+  - - -77.9423
+    - 9.0
+  - - -93.5307
+    - 18.0
+  - - -109.1192
+    - 9.0
+  - - -109.1192
+    - -9.0
+  - - -93.5307
+    - -18.0
+  hex_center:
+  - -9
+  - 0
+  hex_cells:
+  - - -10
+    - 0
+  - - -10
+    - 1
+  - - -9
+    - -1
+  - - -9
+    - 0
+  - - -9
+    - 1
+  - - -8
+    - -1
+  - - -8
+    - 0
+  border_features:
+    cal_2:
+    - 丘陵屏障
+- id: cal_2
+  name: 兰相山阳
+  owner_country_id: calidor
+  population: 8500
+  food_output: 110
+  industrial_output: 40
+  terrain: HILLS
+  fortification_level: 0
+  infrastructure: 0.45
+  neighbors:
+  - ast_1
+  - cal_1
+  - cal_cap
+  - fer_1
+  geometry:
+  - - -46.7654
+    - -9.0
+  - - -46.7654
+    - 9.0
+  - - -62.3538
+    - 18.0
+  - - -77.9423
+    - 9.0
+  - - -77.9423
+    - -9.0
+  - - -62.3538
+    - -18.0
+  hex_center:
+  - -6
+  - 0
+  hex_cells:
+  - - -7
+    - 0
+  - - -7
+    - 1
+  - - -6
+    - -1
+  - - -6
+    - 0
+  - - -6
+    - 1
+  - - -5
+    - -1
+  - - -5
+    - 0
+  border_features:
+    cal_1:
+    - 丘陵屏障
+- id: dra_cap
+  name: 德拉肯堡垒
+  owner_country_id: draken
+  population: 12000
+  food_output: 140
+  industrial_output: 55
+  terrain: HILLS
+  fortification_level: 1
+  infrastructure: 0.55
+  neighbors:
+  - dra_1
+  - dra_2
+  geometry:
+  - - -124.7077
+    - 18.0
+  - - -124.7077
+    - 36.0
+  - - -140.2961
+    - 45.0
+  - - -155.8846
+    - 36.0
+  - - -155.8846
+    - 18.0
+  - - -140.2961
+    - 9.0
+  hex_center:
+  - -15
+  - 3
+  hex_cells:
+  - - -16
+    - 3
+  - - -16
+    - 4
+  - - -15
+    - 2
+  - - -15
+    - 3
+  - - -15
+    - 4
+  - - -14
+    - 2
+  - - -14
+    - 3
+  border_features: {}
+- id: dra_1
+  name: 黑樟深林
+  owner_country_id: draken
+  population: 9500
+  food_output: 150
+  industrial_output: 45
+  terrain: FOREST
+  fortification_level: 0
+  infrastructure: 0.5
+  neighbors:
+  - dra_2
+  - dra_cap
+  - ely_2
+  geometry:
+  - - -140.2961
+    - -9.0
+  - - -140.2961
+    - 9.0
+  - - -155.8846
+    - 18.0
+  - - -171.473
+    - 9.0
+  - - -171.473
+    - -9.0
+  - - -155.8846
+    - -18.0
+  hex_center:
+  - -15
+  - 0
+  hex_cells:
+  - - -16
+    - 0
+  - - -16
+    - 1
+  - - -15
+    - -1
+  - - -15
+    - 0
+  - - -15
+    - 1
+  - - -14
+    - -1
+  - - -14
+    - 0
+  border_features: {}
+- id: dra_2
+  name: 青麦回廊
+  owner_country_id: draken
+  population: 10000
+  food_output: 180
+  industrial_output: 50
+  terrain: PLAINS
+  fortification_level: 0
+  infrastructure: 0.55
+  neighbors:
+  - cal_1
+  - dra_1
+  - dra_cap
+  - goz_1
+  geometry:
+  - - -109.1192
+    - -9.0
+  - - -109.1192
+    - 9.0
+  - - -124.7077
+    - 18.0
+  - - -140.2961
+    - 9.0
+  - - -140.2961
+    - -9.0
+  - - -124.7077
+    - -18.0
+  hex_center:
+  - -12
+  - 0
+  hex_cells:
+  - - -13
+    - 0
+  - - -13
+    - 1
+  - - -12
+    - -1
+  - - -12
+    - 0
+  - - -12
+    - 1
+  - - -11
+    - -1
+  - - -11
+    - 0
+  border_features:
+    goz_1:
+    - 平原走廊
+- id: ely_cap
+  name: 埃利亚典
+  owner_country_id: elyria
+  population: 11000
+  food_output: 150
+  industrial_output: 50
+  terrain: FOREST
+  fortification_level: 1
+  infrastructure: 0.55
+  neighbors:
+  - ely_1
+  - ely_2
+  geometry:
+  - - -93.5307
+    - 72.0
+  - - -93.5307
+    - 90.0
+  - - -109.1192
+    - 99.0
+  - - -124.7077
+    - 90.0
+  - - -124.7077
+    - 72.0
+  - - -109.1192
+    - 63.0
+  hex_center:
+  - -15
+  - 9
+  hex_cells:
+  - - -16
+    - 9
+  - - -16
+    - 10
+  - - -15
+    - 8
+  - - -15
+    - 9
+  - - -15
+    - 10
+  - - -14
+    - 8
+  - - -14
+    - 9
+  border_features:
+    ely_1:
+    - 密林屏障
+- id: ely_1
+  name: 銀叶树海
+  owner_country_id: elyria
+  population: 9000
+  food_output: 140
+  industrial_output: 40
+  terrain: FOREST
+  fortification_level: 0
+  infrastructure: 0.5
+  neighbors:
+  - bor_2
+  - ely_2
+  - ely_cap
+  geometry:
+  - - -77.9423
+    - 45.0
+  - - -77.9423
+    - 63.0
+  - - -93.5307
+    - 72.0
+  - - -109.1192
+    - 63.0
+  - - -109.1192
+    - 45.0
+  - - -93.5307
+    - 36.0
+  hex_center:
+  - -12
+  - 6
+  hex_cells:
+  - - -13
+    - 6
+  - - -13
+    - 7
+  - - -12
+    - 5
+  - - -12
+    - 6
+  - - -12
+    - 7
+  - - -11
+    - 5
+  - - -11
+    - 6
+  border_features:
+    bor_2:
+    - 密林屏障
+    ely_cap:
+    - 密林屏障
+- id: ely_2
+  name: 周周河岸
+  owner_country_id: elyria
+  population: 10000
+  food_output: 190
+  industrial_output: 45
+  terrain: PLAINS
+  fortification_level: 0
+  infrastructure: 0.55
+  neighbors:
+  - dra_1
+  - ely_1
+  - ely_cap
+  - hal_1
+  geometry:
+  - - -109.1192
+    - 45.0
+  - - -109.1192
+    - 63.0
+  - - -124.7077
+    - 72.0
+  - - -140.2961
+    - 63.0
+  - - -140.2961
+    - 45.0
+  - - -124.7077
+    - 36.0
+  hex_center:
+  - -15
+  - 6
+  hex_cells:
+  - - -16
+    - 6
+  - - -16
+    - 7
+  - - -15
+    - 5
+  - - -15
+    - 6
+  - - -15
+    - 7
+  - - -14
+    - 5
+  - - -14
+    - 6
+  border_features: {}
+- id: fer_cap
+  name: 弗尔港
+  owner_country_id: ferrhaven
+  population: 9000
+  food_output: 130
+  industrial_output: 45
+  terrain: COASTAL
+  fortification_level: 1
+  infrastructure: 0.55
+  neighbors:
+  - fer_1
+  - fer_2
+  geometry:
+  - - -77.9423
+    - -63.0
+  - - -77.9423
+    - -45.0
+  - - -93.5307
+    - -36.0
+  - - -109.1192
+    - -45.0
+  - - -109.1192
+    - -63.0
+  - - -93.5307
+    - -72.0
+  hex_center:
+  - -6
+  - -6
+  hex_cells:
+  - - -7
+    - -6
+  - - -7
+    - -5
+  - - -6
+    - -7
+  - - -6
+    - -6
+  - - -6
+    - -5
+  - - -5
+    - -7
+  - - -5
+    - -6
+  border_features:
+    fer_1:
+    - 海岸走廊
+    fer_2:
+    - 海岸走廊
+- id: fer_1
+  name: 西河仓康
+  owner_country_id: ferrhaven
+  population: 7000
+  food_output: 150
+  industrial_output: 32
+  terrain: PLAINS
+  fortification_level: 0
+  infrastructure: 0.45
+  neighbors:
+  - cal_2
+  - fer_2
+  - fer_cap
+  geometry:
+  - - -62.3538
+    - -36.0
+  - - -62.3538
+    - -18.0
+  - - -77.9423
+    - -9.0
+  - - -93.5307
+    - -18.0
+  - - -93.5307
+    - -36.0
+  - - -77.9423
+    - -45.0
+  hex_center:
+  - -6
+  - -3
+  hex_cells:
+  - - -7
+    - -3
+  - - -7
+    - -2
+  - - -6
+    - -4
+  - - -6
+    - -3
+  - - -6
+    - -2
+  - - -5
+    - -4
+  - - -5
+    - -3
+  border_features:
+    fer_2:
+    - 海岸走廊
+    fer_cap:
+    - 海岸走廊
+- id: fer_2
+  name: 杯岸岛链
+  owner_country_id: ferrhaven
+  population: 6500
+  food_output: 120
+  industrial_output: 30
+  terrain: COASTAL
+  fortification_level: 0
+  infrastructure: 0.5
+  neighbors:
+  - fer_1
+  - fer_cap
+  - goz_2
+  geometry:
+  - - -93.5307
+    - -36.0
+  - - -93.5307
+    - -18.0
+  - - -109.1192
+    - -9.0
+  - - -124.7077
+    - -18.0
+  - - -124.7077
+    - -36.0
+  - - -109.1192
+    - -45.0
+  hex_center:
+  - -9
+  - -3
+  hex_cells:
+  - - -10
+    - -3
+  - - -10
+    - -2
+  - - -9
+    - -4
+  - - -9
+    - -3
+  - - -9
+    - -2
+  - - -8
+    - -4
+  - - -8
+    - -3
+  border_features:
+    fer_1:
+    - 海岸走廊
+    fer_cap:
+    - 海岸走廊
+    goz_2:
+    - 海岸走廊
+- id: goz_cap
+  name: 高岚城
+  owner_country_id: gozan
+  population: 9500
+  food_output: 160
+  industrial_output: 45
+  terrain: PLAINS
+  fortification_level: 1
+  infrastructure: 0.5
+  neighbors:
+  - goz_1
+  - goz_2
+  geometry:
+  - - -140.2961
+    - -63.0
+  - - -140.2961
+    - -45.0
+  - - -155.8846
+    - -36.0
+  - - -171.473
+    - -45.0
+  - - -171.473
+    - -63.0
+  - - -155.8846
+    - -72.0
+  hex_center:
+  - -12
+  - -6
+  hex_cells:
+  - - -13
+    - -6
+  - - -13
+    - -5
+  - - -12
+    - -7
+  - - -12
+    - -6
+  - - -12
+    - -5
+  - - -11
+    - -7
+  - - -11
+    - -6
+  border_features:
+    goz_1:
+    - 平原走廊
+    goz_2:
+    - 平原走廊
+- id: goz_1
+  name: 早麦平郊
+  owner_country_id: gozan
+  population: 7500
+  food_output: 140
+  industrial_output: 32
+  terrain: PLAINS
+  fortification_level: 0
+  infrastructure: 0.4
+  neighbors:
+  - dra_2
+  - goz_2
+  - goz_cap
+  geometry:
+  - - -124.7077
+    - -36.0
+  - - -124.7077
+    - -18.0
+  - - -140.2961
+    - -9.0
+  - - -155.8846
+    - -18.0
+  - - -155.8846
+    - -36.0
+  - - -140.2961
+    - -45.0
+  hex_center:
+  - -12
+  - -3
+  hex_cells:
+  - - -13
+    - -3
+  - - -13
+    - -2
+  - - -12
+    - -4
+  - - -12
+    - -3
+  - - -12
+    - -2
+  - - -11
+    - -4
+  - - -11
+    - -3
+  border_features:
+    dra_2:
+    - 平原走廊
+    goz_2:
+    - 平原走廊
+    goz_cap:
+    - 平原走廊
+- id: goz_2
+  name: 日萍走廊
+  owner_country_id: gozan
+  population: 7000
+  food_output: 130
+  industrial_output: 30
+  terrain: PLAINS
+  fortification_level: 0
+  infrastructure: 0.45
+  neighbors:
+  - fer_2
+  - goz_1
+  - goz_cap
+  - hal_2
+  geometry:
+  - - -109.1192
+    - -63.0
+  - - -109.1192
+    - -45.0
+  - - -124.7077
+    - -36.0
+  - - -140.2961
+    - -45.0
+  - - -140.2961
+    - -63.0
+  - - -124.7077
+    - -72.0
+  hex_center:
+  - -9
+  - -6
+  hex_cells:
+  - - -10
+    - -6
+  - - -10
+    - -5
+  - - -9
+    - -7
+  - - -9
+    - -6
+  - - -9
+    - -5
+  - - -8
+    - -7
+  - - -8
+    - -6
+  border_features:
+    fer_2:
+    - 海岸走廊
+    goz_1:
+    - 平原走廊
+    goz_cap:
+    - 平原走廊
+- id: hal_cap
+  name: 哈尔西恩堡
+  owner_country_id: halcyon
+  population: 8000
+  food_output: 110
+  industrial_output: 40
+  terrain: HILLS
+  fortification_level: 1
+  infrastructure: 0.5
+  neighbors:
+  - hal_1
+  - hal_2
+  geometry:
+  - - -155.8846
+    - -90.0
+  - - -155.8846
+    - -72.0
+  - - -171.473
+    - -63.0
+  - - -187.0615
+    - -72.0
+  - - -187.0615
+    - -90.0
+  - - -171.473
+    - -99.0
+  hex_center:
+  - -12
+  - -9
+  hex_cells:
+  - - -13
+    - -9
+  - - -13
+    - -8
+  - - -12
+    - -10
+  - - -12
+    - -9
+  - - -12
+    - -8
+  - - -11
+    - -10
+  - - -11
+    - -9
+  border_features: {}
+- id: hal_1
+  name: 北峰雪山
+  owner_country_id: halcyon
+  population: 5500
+  food_output: 70
+  industrial_output: 28
+  terrain: MOUNTAINS
+  fortification_level: 0
+  infrastructure: 0.35
+  neighbors:
+  - ely_2
+  - hal_2
+  - hal_cap
+  geometry:
+  - - -93.5307
+    - 18.0
+  - - -93.5307
+    - 36.0
+  - - -109.1192
+    - 45.0
+  - - -124.7077
+    - 36.0
+  - - -124.7077
+    - 18.0
+  - - -109.1192
+    - 9.0
+  hex_center:
+  - -12
+  - 3
+  hex_cells:
+  - - -13
+    - 3
+  - - -13
+    - 4
+  - - -12
+    - 2
+  - - -12
+    - 3
+  - - -12
+    - 4
+  - - -11
+    - 2
+  - - -11
+    - 3
+  border_features: {}
+- id: hal_2
+  name: 银枞深林
+  owner_country_id: halcyon
+  population: 6500
+  food_output: 115
+  industrial_output: 30
+  terrain: FOREST
+  fortification_level: 0
+  infrastructure: 0.45
+  neighbors:
+  - goz_2
+  - hal_1
+  - hal_cap
+  geometry:
+  - - -124.7077
+    - -90.0
+  - - -124.7077
+    - -72.0
+  - - -140.2961
+    - -63.0
+  - - -155.8846
+    - -72.0
+  - - -155.8846
+    - -90.0
+  - - -140.2961
+    - -99.0
+  hex_center:
+  - -9
+  - -9
+  hex_cells:
+  - - -10
+    - -9
+  - - -10
+    - -8
+  - - -9
+    - -10
+  - - -9
+    - -9
+  - - -9
+    - -8
+  - - -8
+    - -10
+  - - -8
+    - -9
+  border_features: {}
+treaties:
+- id: alliance_ab
+  type: ALLIANCE
+  parties:
+  - asteria
+  - borealis
+  start_turn: 0
+  terms:
+    note: 北方同盟：共同防御
+- id: nap_cd
+  type: NON_AGGRESSION
+  parties:
+  - calidor
+  - draken
+  start_turn: 0
+  terms: {}
+- id: nap_eh
+  type: NON_AGGRESSION
+  parties:
+  - elyria
+  - halcyon
+  start_turn: 0
+  terms: {}
+- id: trade_fg
+  type: TRADE
+  parties:
+  - ferrhaven
+  - gozan
+  start_turn: 0
+  terms: {}
+- id: trade_ac
+  type: TRADE
+  parties:
+  - asteria
+  - calidor
+  start_turn: 0
+  terms: {}
+court_constants:
+  trust:
+    initial: 0.5
+    minimum: 0.0
+    maximum: 1.0
+    hit_increment: 0.05
+    miss_decrement: 0.05
+    forgetting_rate: 0.1
+    band_edges:
+    - 0.3
+    - 0.7
+    dereliction_threshold: 0.15
+  insubordination:
+    low_trust_threshold: 0.4
+    high_obsession_threshold: 0.6
+    probability: 0.35
+  deviation:
+    war_commitment_step: 0.1
+    finance_allocation_step_down: 0.3
+    foreign_acceptance_penalty: 0.2
+    interior_undermobilize_ratio: 0.5
+    interior_deferred_stability_cost: 0.02
+  personnel:
+    tenure_turns_by_seat:
+      WAR_MINISTER: 12
+      FINANCE_MINISTER: 14
+      FOREIGN_MINISTER: 12
+      INTERIOR_MINISTER: 14
+      MONARCH: 51
+    candidate_selection_strategy: seeded
+    trust_on_replacement: 0.5
+  prediction:
+    tolerance: 0.05
+    observation_window_turns: 3
+    overdue_turns: 5
+  call_budget:
+    input_tokens_by_seat:
+      WAR_MINISTER: 1200
+      FINANCE_MINISTER: 1200
+      FOREIGN_MINISTER: 1200
+      INTERIOR_MINISTER: 1200
+      MONARCH: 1200
+    output_tokens_by_seat:
+      WAR_MINISTER: 600
+      FINANCE_MINISTER: 600
+      FOREIGN_MINISTER: 600
+      INTERIOR_MINISTER: 600
+      MONARCH: 600
+courts:
+  asteria:
+    seats:
+      WAR_MINISTER:
+        person_id: asteria_war_00
+        display_name: General Varro of Asteria
+        eligible_seat: WAR_MINISTER
+        persona:
+          persona_id: asteria_war_00_p
+          beliefs:
+          - key: military_supremacy
+            value: 0.8
+          - key: aggressive_expansion
+            value: 0.65
+          temperament_tags:
+          - bold
+          - decisive
+          obsession_belief_key: military_supremacy
+          obsession_strength: 0.5
+      FINANCE_MINISTER:
+        person_id: asteria_fin_00
+        display_name: Treasurer Gild of Asteria
+        eligible_seat: FINANCE_MINISTER
+        persona:
+          persona_id: asteria_fin_00_trade_priority_ab_p
+          beliefs:
+          - key: trade_priority
+            value: 0.95
+          - key: reserve_building
+            value: 0.86
+          temperament_tags:
+          - ambitious
+          - risk_aware
+          obsession_belief_key: trade_priority
+          obsession_strength: 0.9
+      FOREIGN_MINISTER:
+        person_id: asteria_fgn_00
+        display_name: Ambassador Lyss of Asteria
+        eligible_seat: FOREIGN_MINISTER
+        persona:
+          persona_id: asteria_fgn_00_p
+          beliefs:
+          - key: diplomatic_balance
+            value: 0.75
+          - key: alliance_value
+            value: 0.72
+          temperament_tags:
+          - diplomatic
+          - nuanced
+          obsession_belief_key: diplomatic_balance
+          obsession_strength: 0.5
+      INTERIOR_MINISTER:
+        person_id: asteria_int_00
+        display_name: Prefect Holm of Asteria
+        eligible_seat: INTERIOR_MINISTER
+        persona:
+          persona_id: asteria_int_00_p
+          beliefs:
+          - key: stability_priority
+            value: 0.82
+          - key: manpower_conservation
+            value: 0.7
+          temperament_tags:
+          - compassionate
+          - steady
+          obsession_belief_key: stability_priority
+          obsession_strength: 0.5
+      MONARCH:
+        person_id: asteria_mon_00
+        display_name: King Aldric of Asteria
+        eligible_seat: MONARCH
+        persona:
+          persona_id: asteria_mon_00_p
+          beliefs:
+          - key: sovereign_will
+            value: 0.9
+          - key: legacy_building
+            value: 0.78
+          temperament_tags:
+          - visionary
+          - decisive
+          obsession_belief_key: sovereign_will
+          obsession_strength: 0.5
+        monarch_persona:
+          risk_tolerance: 0.4
+          diplomatic_style: cooperative
+          aggression: 0.35
+          honor_commitments: 0.8
+    candidate_pool:
+      WAR_MINISTER:
+      - person_id: asteria_war_01
+        display_name: Marshal Thorn of Asteria
+        eligible_seat: WAR_MINISTER
+        persona:
+          persona_id: asteria_war_01_p
+          beliefs:
+          - key: aggressive_expansion
+            value: 0.65
+          - key: defense_priority
+            value: 0.7
+          temperament_tags:
+          - cautious
+          - methodical
+          obsession_belief_key: aggressive_expansion
+          obsession_strength: 0.55
+      - person_id: asteria_war_02
+        display_name: Commander Kell of Asteria
+        eligible_seat: WAR_MINISTER
+        persona:
+          persona_id: asteria_war_02_p
+          beliefs:
+          - key: defense_priority
+            value: 0.7
+          - key: rapid_strike
+            value: 0.75
+          temperament_tags:
+          - aggressive
+          - ruthless
+          obsession_belief_key: defense_priority
+          obsession_strength: 0.6
+      - person_id: asteria_war_03
+        display_name: Admiral Strix of Asteria
+        eligible_seat: WAR_MINISTER
+        persona:
+          persona_id: asteria_war_03_p
+          beliefs:
+          - key: rapid_strike
+            value: 0.75
+          - key: attrition_doctrine
+            value: 0.6
+          temperament_tags:
+          - patient
+          - strategic
+          obsession_belief_key: rapid_strike
+          obsession_strength: 0.65
+      - person_id: asteria_war_04
+        display_name: General Fayne of Asteria
+        eligible_seat: WAR_MINISTER
+        persona:
+          persona_id: asteria_war_04_p
+          beliefs:
+          - key: attrition_doctrine
+            value: 0.6
+          - key: force_projection
+            value: 0.72
+          temperament_tags:
+          - reckless
+          - passionate
+          obsession_belief_key: attrition_doctrine
+          obsession_strength: 0.7
+      - person_id: asteria_war_05
+        display_name: Marshal Creed of Asteria
+        eligible_seat: WAR_MINISTER
+        persona:
+          persona_id: asteria_war_05_p
+          beliefs:
+          - key: force_projection
+            value: 0.72
+          - key: military_supremacy
+            value: 0.8
+          temperament_tags:
+          - steady
+          - professional
+          obsession_belief_key: force_projection
+          obsession_strength: 0.75
+      FINANCE_MINISTER:
+      - person_id: asteria_fin_01
+        display_name: Minister Vane of Asteria
+        eligible_seat: FINANCE_MINISTER
+        persona:
+          persona_id: asteria_fin_01_p
+          beliefs:
+          - key: revenue_maximization
+            value: 0.7
+          - key: austerity_discipline
+            value: 0.75
+          temperament_tags:
+          - frugal
+          - cautious
+          obsession_belief_key: revenue_maximization
+          obsession_strength: 0.55
+      - person_id: asteria_fin_02
+        display_name: Auditor Prest of Asteria
+        eligible_seat: FINANCE_MINISTER
+        persona:
+          persona_id: asteria_fin_02_p
+          beliefs:
+          - key: austerity_discipline
+            value: 0.75
+          - key: trade_priority
+            value: 0.65
+          temperament_tags:
+          - ambitious
+          - risk_aware
+          obsession_belief_key: austerity_discipline
+          obsession_strength: 0.6
+      - person_id: asteria_fin_03
+        display_name: Chancellor Muro of Asteria
+        eligible_seat: FINANCE_MINISTER
+        persona:
+          persona_id: asteria_fin_03_p
+          beliefs:
+          - key: trade_priority
+            value: 0.65
+          - key: reserve_building
+            value: 0.8
+          temperament_tags:
+          - meticulous
+          - conservative
+          obsession_belief_key: trade_priority
+          obsession_strength: 0.65
+      - person_id: asteria_fin_04
+        display_name: Minister Solen of Asteria
+        eligible_seat: FINANCE_MINISTER
+        persona:
+          persona_id: asteria_fin_04_p
+          beliefs:
+          - key: reserve_building
+            value: 0.8
+          - key: debt_avoidance
+            value: 0.7
+          temperament_tags:
+          - pragmatic
+          - data_driven
+          obsession_belief_key: reserve_building
+          obsession_strength: 0.7
+      FOREIGN_MINISTER:
+      - person_id: asteria_fgn_01
+        display_name: Envoy Dren of Asteria
+        eligible_seat: FOREIGN_MINISTER
+        persona:
+          persona_id: asteria_fgn_01_p
+          beliefs:
+          - key: alliance_value
+            value: 0.72
+          - key: reputation_priority
+            value: 0.8
+          temperament_tags:
+          - cunning
+          - opportunistic
+          obsession_belief_key: alliance_value
+          obsession_strength: 0.55
+      - person_id: asteria_fgn_02
+        display_name: Consul Wrath of Asteria
+        eligible_seat: FOREIGN_MINISTER
+        persona:
+          persona_id: asteria_fgn_02_p
+          beliefs:
+          - key: reputation_priority
+            value: 0.8
+          - key: isolation_safety
+            value: 0.55
+          temperament_tags:
+          - principled
+          - firm
+          obsession_belief_key: reputation_priority
+          obsession_strength: 0.6
+      - person_id: asteria_fgn_03
+        display_name: Secretary Neva of Asteria
+        eligible_seat: FOREIGN_MINISTER
+        persona:
+          persona_id: asteria_fgn_03_p
+          beliefs:
+          - key: isolation_safety
+            value: 0.55
+          - key: deterrence_focus
+            value: 0.65
+          temperament_tags:
+          - flexible
+          - pragmatic
+          obsession_belief_key: isolation_safety
+          obsession_strength: 0.65
+      - person_id: asteria_fgn_04
+        display_name: Ambassador Cael of Asteria
+        eligible_seat: FOREIGN_MINISTER
+        persona:
+          persona_id: asteria_fgn_04_p
+          beliefs:
+          - key: deterrence_focus
+            value: 0.65
+          - key: negotiation_first
+            value: 0.78
+          temperament_tags:
+          - cautious
+          - measured
+          obsession_belief_key: deterrence_focus
+          obsession_strength: 0.7
+      - person_id: asteria_fgn_05
+        display_name: Envoy Sparr of Asteria
+        eligible_seat: FOREIGN_MINISTER
+        persona:
+          persona_id: asteria_fgn_05_p
+          beliefs:
+          - key: negotiation_first
+            value: 0.78
+          - key: diplomatic_balance
+            value: 0.75
+          temperament_tags:
+          - bold
+          - charismatic
+          obsession_belief_key: negotiation_first
+          obsession_strength: 0.75
+      INTERIOR_MINISTER:
+      - person_id: asteria_int_01
+        display_name: Governor Teal of Asteria
+        eligible_seat: INTERIOR_MINISTER
+        persona:
+          persona_id: asteria_int_01_p
+          beliefs:
+          - key: manpower_conservation
+            value: 0.7
+          - key: welfare_focus
+            value: 0.65
+          temperament_tags:
+          - strict
+          - efficient
+          obsession_belief_key: manpower_conservation
+          obsession_strength: 0.55
+      - person_id: asteria_int_02
+        display_name: Minister Bron of Asteria
+        eligible_seat: INTERIOR_MINISTER
+        persona:
+          persona_id: asteria_int_02_p
+          beliefs:
+          - key: welfare_focus
+            value: 0.65
+          - key: order_discipline
+            value: 0.76
+          temperament_tags:
+          - reformist
+          - progressive
+          obsession_belief_key: welfare_focus
+          obsession_strength: 0.6
+      - person_id: asteria_int_03
+        display_name: Prefect Wyn of Asteria
+        eligible_seat: INTERIOR_MINISTER
+        persona:
+          persona_id: asteria_int_03_p
+          beliefs:
+          - key: order_discipline
+            value: 0.76
+          - key: infrastructure_growth
+            value: 0.68
+          temperament_tags:
+          - conservative
+          - stable
+          obsession_belief_key: order_discipline
+          obsession_strength: 0.65
+      - person_id: asteria_int_04
+        display_name: Governor Calix of Asteria
+        eligible_seat: INTERIOR_MINISTER
+        persona:
+          persona_id: asteria_int_04_p
+          beliefs:
+          - key: infrastructure_growth
+            value: 0.68
+          - key: census_accuracy
+            value: 0.73
+          temperament_tags:
+          - pragmatic
+          - adaptive
+          obsession_belief_key: infrastructure_growth
+          obsession_strength: 0.7
+      MONARCH:
+      - person_id: asteria_mon_01
+        display_name: Queen Solan of Asteria
+        eligible_seat: MONARCH
+        persona:
+          persona_id: asteria_mon_01_p
+          beliefs:
+          - key: legacy_building
+            value: 0.78
+          - key: national_glory
+            value: 0.82
+          temperament_tags:
+          - cautious
+          - wise
+          obsession_belief_key: legacy_building
+          obsession_strength: 0.55
+        monarch_persona:
+          risk_tolerance: 0.4
+          diplomatic_style: pragmatic
+          aggression: 0.4
+          honor_commitments: 0.55
+      - person_id: asteria_mon_02
+        display_name: Regent Vayne of Asteria
+        eligible_seat: MONARCH
+        persona:
+          persona_id: asteria_mon_02_p
+          beliefs:
+          - key: national_glory
+            value: 0.82
+          - key: strategic_patience
+            value: 0.65
+          temperament_tags:
+          - bold
+          - ambitious
+          obsession_belief_key: national_glory
+          obsession_strength: 0.6
+        monarch_persona:
+          risk_tolerance: 0.5
+          diplomatic_style: pragmatic
+          aggression: 0.5
+          honor_commitments: 0.6
+      - person_id: asteria_mon_03
+        display_name: Emperor Thane of Asteria
+        eligible_seat: MONARCH
+        persona:
+          persona_id: asteria_mon_03_p
+          beliefs:
+          - key: strategic_patience
+            value: 0.65
+          - key: divine_mandate
+            value: 0.88
+          temperament_tags:
+          - reflective
+          - patient
+          obsession_belief_key: strategic_patience
+          obsession_strength: 0.65
+        monarch_persona:
+          risk_tolerance: 0.6
+          diplomatic_style: pragmatic
+          aggression: 0.6
+          honor_commitments: 0.65
+  borealis:
+    seats:
+      WAR_MINISTER:
+        person_id: borealis_war_00
+        display_name: General Varro of Borealis
+        eligible_seat: WAR_MINISTER
+        persona:
+          persona_id: borealis_war_00_p
+          beliefs:
+          - key: military_supremacy
+            value: 0.8
+          - key: aggressive_expansion
+            value: 0.65
+          temperament_tags:
+          - bold
+          - decisive
+          obsession_belief_key: military_supremacy
+          obsession_strength: 0.5
+      FINANCE_MINISTER:
+        person_id: borealis_fin_00
+        display_name: Treasurer Gild of Borealis
+        eligible_seat: FINANCE_MINISTER
+        persona:
+          persona_id: borealis_fin_00_p
+          beliefs:
+          - key: fiscal_stability
+            value: 0.85
+          - key: revenue_maximization
+            value: 0.7
+          temperament_tags:
+          - prudent
+          - analytical
+          obsession_belief_key: fiscal_stability
+          obsession_strength: 0.5
+      FOREIGN_MINISTER:
+        person_id: borealis_fgn_00
+        display_name: Ambassador Lyss of Borealis
+        eligible_seat: FOREIGN_MINISTER
+        persona:
+          persona_id: borealis_fgn_00_p
+          beliefs:
+          - key: diplomatic_balance
+            value: 0.75
+          - key: alliance_value
+            value: 0.72
+          temperament_tags:
+          - diplomatic
+          - nuanced
+          obsession_belief_key: diplomatic_balance
+          obsession_strength: 0.5
+      INTERIOR_MINISTER:
+        person_id: borealis_int_00
+        display_name: Prefect Holm of Borealis
+        eligible_seat: INTERIOR_MINISTER
+        persona:
+          persona_id: borealis_int_00_p
+          beliefs:
+          - key: stability_priority
+            value: 0.82
+          - key: manpower_conservation
+            value: 0.7
+          temperament_tags:
+          - compassionate
+          - steady
+          obsession_belief_key: stability_priority
+          obsession_strength: 0.5
+      MONARCH:
+        person_id: borealis_mon_00
+        display_name: King Aldric of Borealis
+        eligible_seat: MONARCH
+        persona:
+          persona_id: borealis_mon_00_p
+          beliefs:
+          - key: sovereign_will
+            value: 0.9
+          - key: legacy_building
+            value: 0.78
+          temperament_tags:
+          - visionary
+          - decisive
+          obsession_belief_key: sovereign_will
+          obsession_strength: 0.5
+        monarch_persona:
+          risk_tolerance: 0.7
+          diplomatic_style: opportunistic
+          aggression: 0.8
+          honor_commitments: 0.55
+    candidate_pool:
+      WAR_MINISTER:
+      - person_id: borealis_war_01
+        display_name: Marshal Thorn of Borealis
+        eligible_seat: WAR_MINISTER
+        persona:
+          persona_id: borealis_war_01_p
+          beliefs:
+          - key: aggressive_expansion
+            value: 0.65
+          - key: defense_priority
+            value: 0.7
+          temperament_tags:
+          - cautious
+          - methodical
+          obsession_belief_key: aggressive_expansion
+          obsession_strength: 0.55
+      - person_id: borealis_war_02
+        display_name: Commander Kell of Borealis
+        eligible_seat: WAR_MINISTER
+        persona:
+          persona_id: borealis_war_02_p
+          beliefs:
+          - key: defense_priority
+            value: 0.7
+          - key: rapid_strike
+            value: 0.75
+          temperament_tags:
+          - aggressive
+          - ruthless
+          obsession_belief_key: defense_priority
+          obsession_strength: 0.6
+      - person_id: borealis_war_03
+        display_name: Admiral Strix of Borealis
+        eligible_seat: WAR_MINISTER
+        persona:
+          persona_id: borealis_war_03_p
+          beliefs:
+          - key: rapid_strike
+            value: 0.75
+          - key: attrition_doctrine
+            value: 0.6
+          temperament_tags:
+          - patient
+          - strategic
+          obsession_belief_key: rapid_strike
+          obsession_strength: 0.65
+      - person_id: borealis_war_04
+        display_name: General Fayne of Borealis
+        eligible_seat: WAR_MINISTER
+        persona:
+          persona_id: borealis_war_04_p
+          beliefs:
+          - key: attrition_doctrine
+            value: 0.6
+          - key: force_projection
+            value: 0.72
+          temperament_tags:
+          - reckless
+          - passionate
+          obsession_belief_key: attrition_doctrine
+          obsession_strength: 0.7
+      - person_id: borealis_war_05
+        display_name: Marshal Creed of Borealis
+        eligible_seat: WAR_MINISTER
+        persona:
+          persona_id: borealis_war_05_p
+          beliefs:
+          - key: force_projection
+            value: 0.72
+          - key: military_supremacy
+            value: 0.8
+          temperament_tags:
+          - steady
+          - professional
+          obsession_belief_key: force_projection
+          obsession_strength: 0.75
+      FINANCE_MINISTER:
+      - person_id: borealis_fin_01
+        display_name: Minister Vane of Borealis
+        eligible_seat: FINANCE_MINISTER
+        persona:
+          persona_id: borealis_fin_01_p
+          beliefs:
+          - key: revenue_maximization
+            value: 0.7
+          - key: austerity_discipline
+            value: 0.75
+          temperament_tags:
+          - frugal
+          - cautious
+          obsession_belief_key: revenue_maximization
+          obsession_strength: 0.55
+      - person_id: borealis_fin_02
+        display_name: Auditor Prest of Borealis
+        eligible_seat: FINANCE_MINISTER
+        persona:
+          persona_id: borealis_fin_02_p
+          beliefs:
+          - key: austerity_discipline
+            value: 0.75
+          - key: trade_priority
+            value: 0.65
+          temperament_tags:
+          - ambitious
+          - risk_aware
+          obsession_belief_key: austerity_discipline
+          obsession_strength: 0.6
+      - person_id: borealis_fin_03
+        display_name: Chancellor Muro of Borealis
+        eligible_seat: FINANCE_MINISTER
+        persona:
+          persona_id: borealis_fin_03_p
+          beliefs:
+          - key: trade_priority
+            value: 0.65
+          - key: reserve_building
+            value: 0.8
+          temperament_tags:
+          - meticulous
+          - conservative
+          obsession_belief_key: trade_priority
+          obsession_strength: 0.65
+      - person_id: borealis_fin_04
+        display_name: Minister Solen of Borealis
+        eligible_seat: FINANCE_MINISTER
+        persona:
+          persona_id: borealis_fin_04_p
+          beliefs:
+          - key: reserve_building
+            value: 0.8
+          - key: debt_avoidance
+            value: 0.7
+          temperament_tags:
+          - pragmatic
+          - data_driven
+          obsession_belief_key: reserve_building
+          obsession_strength: 0.7
+      FOREIGN_MINISTER:
+      - person_id: borealis_fgn_01
+        display_name: Envoy Dren of Borealis
+        eligible_seat: FOREIGN_MINISTER
+        persona:
+          persona_id: borealis_fgn_01_p
+          beliefs:
+          - key: alliance_value
+            value: 0.72
+          - key: reputation_priority
+            value: 0.8
+          temperament_tags:
+          - cunning
+          - opportunistic
+          obsession_belief_key: alliance_value
+          obsession_strength: 0.55
+      - person_id: borealis_fgn_02
+        display_name: Consul Wrath of Borealis
+        eligible_seat: FOREIGN_MINISTER
+        persona:
+          persona_id: borealis_fgn_02_p
+          beliefs:
+          - key: reputation_priority
+            value: 0.8
+          - key: isolation_safety
+            value: 0.55
+          temperament_tags:
+          - principled
+          - firm
+          obsession_belief_key: reputation_priority
+          obsession_strength: 0.6
+      - person_id: borealis_fgn_03
+        display_name: Secretary Neva of Borealis
+        eligible_seat: FOREIGN_MINISTER
+        persona:
+          persona_id: borealis_fgn_03_p
+          beliefs:
+          - key: isolation_safety
+            value: 0.55
+          - key: deterrence_focus
+            value: 0.65
+          temperament_tags:
+          - flexible
+          - pragmatic
+          obsession_belief_key: isolation_safety
+          obsession_strength: 0.65
+      - person_id: borealis_fgn_04
+        display_name: Ambassador Cael of Borealis
+        eligible_seat: FOREIGN_MINISTER
+        persona:
+          persona_id: borealis_fgn_04_p
+          beliefs:
+          - key: deterrence_focus
+            value: 0.65
+          - key: negotiation_first
+            value: 0.78
+          temperament_tags:
+          - cautious
+          - measured
+          obsession_belief_key: deterrence_focus
+          obsession_strength: 0.7
+      - person_id: borealis_fgn_05
+        display_name: Envoy Sparr of Borealis
+        eligible_seat: FOREIGN_MINISTER
+        persona:
+          persona_id: borealis_fgn_05_p
+          beliefs:
+          - key: negotiation_first
+            value: 0.78
+          - key: diplomatic_balance
+            value: 0.75
+          temperament_tags:
+          - bold
+          - charismatic
+          obsession_belief_key: negotiation_first
+          obsession_strength: 0.75
+      INTERIOR_MINISTER:
+      - person_id: borealis_int_01
+        display_name: Governor Teal of Borealis
+        eligible_seat: INTERIOR_MINISTER
+        persona:
+          persona_id: borealis_int_01_p
+          beliefs:
+          - key: manpower_conservation
+            value: 0.7
+          - key: welfare_focus
+            value: 0.65
+          temperament_tags:
+          - strict
+          - efficient
+          obsession_belief_key: manpower_conservation
+          obsession_strength: 0.55
+      - person_id: borealis_int_02
+        display_name: Minister Bron of Borealis
+        eligible_seat: INTERIOR_MINISTER
+        persona:
+          persona_id: borealis_int_02_p
+          beliefs:
+          - key: welfare_focus
+            value: 0.65
+          - key: order_discipline
+            value: 0.76
+          temperament_tags:
+          - reformist
+          - progressive
+          obsession_belief_key: welfare_focus
+          obsession_strength: 0.6
+      - person_id: borealis_int_03
+        display_name: Prefect Wyn of Borealis
+        eligible_seat: INTERIOR_MINISTER
+        persona:
+          persona_id: borealis_int_03_p
+          beliefs:
+          - key: order_discipline
+            value: 0.76
+          - key: infrastructure_growth
+            value: 0.68
+          temperament_tags:
+          - conservative
+          - stable
+          obsession_belief_key: order_discipline
+          obsession_strength: 0.65
+      - person_id: borealis_int_04
+        display_name: Governor Calix of Borealis
+        eligible_seat: INTERIOR_MINISTER
+        persona:
+          persona_id: borealis_int_04_p
+          beliefs:
+          - key: infrastructure_growth
+            value: 0.68
+          - key: census_accuracy
+            value: 0.73
+          temperament_tags:
+          - pragmatic
+          - adaptive
+          obsession_belief_key: infrastructure_growth
+          obsession_strength: 0.7
+      MONARCH:
+      - person_id: borealis_mon_01
+        display_name: Queen Solan of Borealis
+        eligible_seat: MONARCH
+        persona:
+          persona_id: borealis_mon_01_p
+          beliefs:
+          - key: legacy_building
+            value: 0.78
+          - key: national_glory
+            value: 0.82
+          temperament_tags:
+          - cautious
+          - wise
+          obsession_belief_key: legacy_building
+          obsession_strength: 0.55
+        monarch_persona:
+          risk_tolerance: 0.4
+          diplomatic_style: pragmatic
+          aggression: 0.4
+          honor_commitments: 0.55
+      - person_id: borealis_mon_02
+        display_name: Regent Vayne of Borealis
+        eligible_seat: MONARCH
+        persona:
+          persona_id: borealis_mon_02_p
+          beliefs:
+          - key: national_glory
+            value: 0.82
+          - key: strategic_patience
+            value: 0.65
+          temperament_tags:
+          - bold
+          - ambitious
+          obsession_belief_key: national_glory
+          obsession_strength: 0.6
+        monarch_persona:
+          risk_tolerance: 0.5
+          diplomatic_style: pragmatic
+          aggression: 0.5
+          honor_commitments: 0.6
+      - person_id: borealis_mon_03
+        display_name: Emperor Thane of Borealis
+        eligible_seat: MONARCH
+        persona:
+          persona_id: borealis_mon_03_p
+          beliefs:
+          - key: strategic_patience
+            value: 0.65
+          - key: divine_mandate
+            value: 0.88
+          temperament_tags:
+          - reflective
+          - patient
+          obsession_belief_key: strategic_patience
+          obsession_strength: 0.65
+        monarch_persona:
+          risk_tolerance: 0.6
+          diplomatic_style: pragmatic
+          aggression: 0.6
+          honor_commitments: 0.65
+  calidor:
+    seats:
+      WAR_MINISTER:
+        person_id: calidor_war_00
+        display_name: General Varro of Calidor
+        eligible_seat: WAR_MINISTER
+        persona:
+          persona_id: calidor_war_00_p
+          beliefs:
+          - key: military_supremacy
+            value: 0.8
+          - key: aggressive_expansion
+            value: 0.65
+          temperament_tags:
+          - bold
+          - decisive
+          obsession_belief_key: military_supremacy
+          obsession_strength: 0.5
+      FINANCE_MINISTER:
+        person_id: calidor_fin_00
+        display_name: Treasurer Gild of Calidor
+        eligible_seat: FINANCE_MINISTER
+        persona:
+          persona_id: calidor_fin_00_p
+          beliefs:
+          - key: fiscal_stability
+            value: 0.85
+          - key: revenue_maximization
+            value: 0.7
+          temperament_tags:
+          - prudent
+          - analytical
+          obsession_belief_key: fiscal_stability
+          obsession_strength: 0.5
+      FOREIGN_MINISTER:
+        person_id: calidor_fgn_00
+        display_name: Ambassador Lyss of Calidor
+        eligible_seat: FOREIGN_MINISTER
+        persona:
+          persona_id: calidor_fgn_00_p
+          beliefs:
+          - key: diplomatic_balance
+            value: 0.75
+          - key: alliance_value
+            value: 0.72
+          temperament_tags:
+          - diplomatic
+          - nuanced
+          obsession_belief_key: diplomatic_balance
+          obsession_strength: 0.5
+      INTERIOR_MINISTER:
+        person_id: calidor_int_00
+        display_name: Prefect Holm of Calidor
+        eligible_seat: INTERIOR_MINISTER
+        persona:
+          persona_id: calidor_int_00_p
+          beliefs:
+          - key: stability_priority
+            value: 0.82
+          - key: manpower_conservation
+            value: 0.7
+          temperament_tags:
+          - compassionate
+          - steady
+          obsession_belief_key: stability_priority
+          obsession_strength: 0.5
+      MONARCH:
+        person_id: calidor_mon_00
+        display_name: King Aldric of Calidor
+        eligible_seat: MONARCH
+        persona:
+          persona_id: calidor_mon_00_p
+          beliefs:
+          - key: sovereign_will
+            value: 0.9
+          - key: legacy_building
+            value: 0.78
+          temperament_tags:
+          - visionary
+          - decisive
+          obsession_belief_key: sovereign_will
+          obsession_strength: 0.5
+        monarch_persona:
+          risk_tolerance: 0.5
+          diplomatic_style: pragmatic
+          aggression: 0.45
+          honor_commitments: 0.6
+    candidate_pool:
+      WAR_MINISTER:
+      - person_id: calidor_war_01
+        display_name: Marshal Thorn of Calidor
+        eligible_seat: WAR_MINISTER
+        persona:
+          persona_id: calidor_war_01_p
+          beliefs:
+          - key: aggressive_expansion
+            value: 0.65
+          - key: defense_priority
+            value: 0.7
+          temperament_tags:
+          - cautious
+          - methodical
+          obsession_belief_key: aggressive_expansion
+          obsession_strength: 0.55
+      - person_id: calidor_war_02
+        display_name: Commander Kell of Calidor
+        eligible_seat: WAR_MINISTER
+        persona:
+          persona_id: calidor_war_02_p
+          beliefs:
+          - key: defense_priority
+            value: 0.7
+          - key: rapid_strike
+            value: 0.75
+          temperament_tags:
+          - aggressive
+          - ruthless
+          obsession_belief_key: defense_priority
+          obsession_strength: 0.6
+      - person_id: calidor_war_03
+        display_name: Admiral Strix of Calidor
+        eligible_seat: WAR_MINISTER
+        persona:
+          persona_id: calidor_war_03_p
+          beliefs:
+          - key: rapid_strike
+            value: 0.75
+          - key: attrition_doctrine
+            value: 0.6
+          temperament_tags:
+          - patient
+          - strategic
+          obsession_belief_key: rapid_strike
+          obsession_strength: 0.65
+      - person_id: calidor_war_04
+        display_name: General Fayne of Calidor
+        eligible_seat: WAR_MINISTER
+        persona:
+          persona_id: calidor_war_04_p
+          beliefs:
+          - key: attrition_doctrine
+            value: 0.6
+          - key: force_projection
+            value: 0.72
+          temperament_tags:
+          - reckless
+          - passionate
+          obsession_belief_key: attrition_doctrine
+          obsession_strength: 0.7
+      - person_id: calidor_war_05
+        display_name: Marshal Creed of Calidor
+        eligible_seat: WAR_MINISTER
+        persona:
+          persona_id: calidor_war_05_p
+          beliefs:
+          - key: force_projection
+            value: 0.72
+          - key: military_supremacy
+            value: 0.8
+          temperament_tags:
+          - steady
+          - professional
+          obsession_belief_key: force_projection
+          obsession_strength: 0.75
+      FINANCE_MINISTER:
+      - person_id: calidor_fin_01
+        display_name: Minister Vane of Calidor
+        eligible_seat: FINANCE_MINISTER
+        persona:
+          persona_id: calidor_fin_01_p
+          beliefs:
+          - key: revenue_maximization
+            value: 0.7
+          - key: austerity_discipline
+            value: 0.75
+          temperament_tags:
+          - frugal
+          - cautious
+          obsession_belief_key: revenue_maximization
+          obsession_strength: 0.55
+      - person_id: calidor_fin_02
+        display_name: Auditor Prest of Calidor
+        eligible_seat: FINANCE_MINISTER
+        persona:
+          persona_id: calidor_fin_02_p
+          beliefs:
+          - key: austerity_discipline
+            value: 0.75
+          - key: trade_priority
+            value: 0.65
+          temperament_tags:
+          - ambitious
+          - risk_aware
+          obsession_belief_key: austerity_discipline
+          obsession_strength: 0.6
+      - person_id: calidor_fin_03
+        display_name: Chancellor Muro of Calidor
+        eligible_seat: FINANCE_MINISTER
+        persona:
+          persona_id: calidor_fin_03_p
+          beliefs:
+          - key: trade_priority
+            value: 0.65
+          - key: reserve_building
+            value: 0.8
+          temperament_tags:
+          - meticulous
+          - conservative
+          obsession_belief_key: trade_priority
+          obsession_strength: 0.65
+      - person_id: calidor_fin_04
+        display_name: Minister Solen of Calidor
+        eligible_seat: FINANCE_MINISTER
+        persona:
+          persona_id: calidor_fin_04_p
+          beliefs:
+          - key: reserve_building
+            value: 0.8
+          - key: debt_avoidance
+            value: 0.7
+          temperament_tags:
+          - pragmatic
+          - data_driven
+          obsession_belief_key: reserve_building
+          obsession_strength: 0.7
+      FOREIGN_MINISTER:
+      - person_id: calidor_fgn_01
+        display_name: Envoy Dren of Calidor
+        eligible_seat: FOREIGN_MINISTER
+        persona:
+          persona_id: calidor_fgn_01_p
+          beliefs:
+          - key: alliance_value
+            value: 0.72
+          - key: reputation_priority
+            value: 0.8
+          temperament_tags:
+          - cunning
+          - opportunistic
+          obsession_belief_key: alliance_value
+          obsession_strength: 0.55
+      - person_id: calidor_fgn_02
+        display_name: Consul Wrath of Calidor
+        eligible_seat: FOREIGN_MINISTER
+        persona:
+          persona_id: calidor_fgn_02_p
+          beliefs:
+          - key: reputation_priority
+            value: 0.8
+          - key: isolation_safety
+            value: 0.55
+          temperament_tags:
+          - principled
+          - firm
+          obsession_belief_key: reputation_priority
+          obsession_strength: 0.6
+      - person_id: calidor_fgn_03
+        display_name: Secretary Neva of Calidor
+        eligible_seat: FOREIGN_MINISTER
+        persona:
+          persona_id: calidor_fgn_03_p
+          beliefs:
+          - key: isolation_safety
+            value: 0.55
+          - key: deterrence_focus
+            value: 0.65
+          temperament_tags:
+          - flexible
+          - pragmatic
+          obsession_belief_key: isolation_safety
+          obsession_strength: 0.65
+      - person_id: calidor_fgn_04
+        display_name: Ambassador Cael of Calidor
+        eligible_seat: FOREIGN_MINISTER
+        persona:
+          persona_id: calidor_fgn_04_p
+          beliefs:
+          - key: deterrence_focus
+            value: 0.65
+          - key: negotiation_first
+            value: 0.78
+          temperament_tags:
+          - cautious
+          - measured
+          obsession_belief_key: deterrence_focus
+          obsession_strength: 0.7
+      - person_id: calidor_fgn_05
+        display_name: Envoy Sparr of Calidor
+        eligible_seat: FOREIGN_MINISTER
+        persona:
+          persona_id: calidor_fgn_05_p
+          beliefs:
+          - key: negotiation_first
+            value: 0.78
+          - key: diplomatic_balance
+            value: 0.75
+          temperament_tags:
+          - bold
+          - charismatic
+          obsession_belief_key: negotiation_first
+          obsession_strength: 0.75
+      INTERIOR_MINISTER:
+      - person_id: calidor_int_01
+        display_name: Governor Teal of Calidor
+        eligible_seat: INTERIOR_MINISTER
+        persona:
+          persona_id: calidor_int_01_p
+          beliefs:
+          - key: manpower_conservation
+            value: 0.7
+          - key: welfare_focus
+            value: 0.65
+          temperament_tags:
+          - strict
+          - efficient
+          obsession_belief_key: manpower_conservation
+          obsession_strength: 0.55
+      - person_id: calidor_int_02
+        display_name: Minister Bron of Calidor
+        eligible_seat: INTERIOR_MINISTER
+        persona:
+          persona_id: calidor_int_02_p
+          beliefs:
+          - key: welfare_focus
+            value: 0.65
+          - key: order_discipline
+            value: 0.76
+          temperament_tags:
+          - reformist
+          - progressive
+          obsession_belief_key: welfare_focus
+          obsession_strength: 0.6
+      - person_id: calidor_int_03
+        display_name: Prefect Wyn of Calidor
+        eligible_seat: INTERIOR_MINISTER
+        persona:
+          persona_id: calidor_int_03_p
+          beliefs:
+          - key: order_discipline
+            value: 0.76
+          - key: infrastructure_growth
+            value: 0.68
+          temperament_tags:
+          - conservative
+          - stable
+          obsession_belief_key: order_discipline
+          obsession_strength: 0.65
+      - person_id: calidor_int_04
+        display_name: Governor Calix of Calidor
+        eligible_seat: INTERIOR_MINISTER
+        persona:
+          persona_id: calidor_int_04_p
+          beliefs:
+          - key: infrastructure_growth
+            value: 0.68
+          - key: census_accuracy
+            value: 0.73
+          temperament_tags:
+          - pragmatic
+          - adaptive
+          obsession_belief_key: infrastructure_growth
+          obsession_strength: 0.7
+      MONARCH:
+      - person_id: calidor_mon_01
+        display_name: Queen Solan of Calidor
+        eligible_seat: MONARCH
+        persona:
+          persona_id: calidor_mon_01_p
+          beliefs:
+          - key: legacy_building
+            value: 0.78
+          - key: national_glory
+            value: 0.82
+          temperament_tags:
+          - cautious
+          - wise
+          obsession_belief_key: legacy_building
+          obsession_strength: 0.55
+        monarch_persona:
+          risk_tolerance: 0.4
+          diplomatic_style: pragmatic
+          aggression: 0.4
+          honor_commitments: 0.55
+      - person_id: calidor_mon_02
+        display_name: Regent Vayne of Calidor
+        eligible_seat: MONARCH
+        persona:
+          persona_id: calidor_mon_02_p
+          beliefs:
+          - key: national_glory
+            value: 0.82
+          - key: strategic_patience
+            value: 0.65
+          temperament_tags:
+          - bold
+          - ambitious
+          obsession_belief_key: national_glory
+          obsession_strength: 0.6
+        monarch_persona:
+          risk_tolerance: 0.5
+          diplomatic_style: pragmatic
+          aggression: 0.5
+          honor_commitments: 0.6
+      - person_id: calidor_mon_03
+        display_name: Emperor Thane of Calidor
+        eligible_seat: MONARCH
+        persona:
+          persona_id: calidor_mon_03_p
+          beliefs:
+          - key: strategic_patience
+            value: 0.65
+          - key: divine_mandate
+            value: 0.88
+          temperament_tags:
+          - reflective
+          - patient
+          obsession_belief_key: strategic_patience
+          obsession_strength: 0.65
+        monarch_persona:
+          risk_tolerance: 0.6
+          diplomatic_style: pragmatic
+          aggression: 0.6
+          honor_commitments: 0.65
+  draken:
+    seats:
+      WAR_MINISTER:
+        person_id: draken_war_00
+        display_name: General Varro of Draken
+        eligible_seat: WAR_MINISTER
+        persona:
+          persona_id: draken_war_00_p
+          beliefs:
+          - key: military_supremacy
+            value: 0.8
+          - key: aggressive_expansion
+            value: 0.65
+          temperament_tags:
+          - bold
+          - decisive
+          obsession_belief_key: military_supremacy
+          obsession_strength: 0.5
+      FINANCE_MINISTER:
+        person_id: draken_fin_00
+        display_name: Treasurer Gild of Draken
+        eligible_seat: FINANCE_MINISTER
+        persona:
+          persona_id: draken_fin_00_p
+          beliefs:
+          - key: fiscal_stability
+            value: 0.85
+          - key: revenue_maximization
+            value: 0.7
+          temperament_tags:
+          - prudent
+          - analytical
+          obsession_belief_key: fiscal_stability
+          obsession_strength: 0.5
+      FOREIGN_MINISTER:
+        person_id: draken_fgn_00
+        display_name: Ambassador Lyss of Draken
+        eligible_seat: FOREIGN_MINISTER
+        persona:
+          persona_id: draken_fgn_00_p
+          beliefs:
+          - key: diplomatic_balance
+            value: 0.75
+          - key: alliance_value
+            value: 0.72
+          temperament_tags:
+          - diplomatic
+          - nuanced
+          obsession_belief_key: diplomatic_balance
+          obsession_strength: 0.5
+      INTERIOR_MINISTER:
+        person_id: draken_int_00
+        display_name: Prefect Holm of Draken
+        eligible_seat: INTERIOR_MINISTER
+        persona:
+          persona_id: draken_int_00_p
+          beliefs:
+          - key: stability_priority
+            value: 0.82
+          - key: manpower_conservation
+            value: 0.7
+          temperament_tags:
+          - compassionate
+          - steady
+          obsession_belief_key: stability_priority
+          obsession_strength: 0.5
+      MONARCH:
+        person_id: draken_mon_00
+        display_name: King Aldric of Draken
+        eligible_seat: MONARCH
+        persona:
+          persona_id: draken_mon_00_p
+          beliefs:
+          - key: sovereign_will
+            value: 0.9
+          - key: legacy_building
+            value: 0.78
+          temperament_tags:
+          - visionary
+          - decisive
+          obsession_belief_key: sovereign_will
+          obsession_strength: 0.5
+        monarch_persona:
+          risk_tolerance: 0.75
+          diplomatic_style: aggressive
+          aggression: 0.85
+          honor_commitments: 0.3
+    candidate_pool:
+      WAR_MINISTER:
+      - person_id: draken_war_01
+        display_name: Marshal Thorn of Draken
+        eligible_seat: WAR_MINISTER
+        persona:
+          persona_id: draken_war_01_p
+          beliefs:
+          - key: aggressive_expansion
+            value: 0.65
+          - key: defense_priority
+            value: 0.7
+          temperament_tags:
+          - cautious
+          - methodical
+          obsession_belief_key: aggressive_expansion
+          obsession_strength: 0.55
+      - person_id: draken_war_02
+        display_name: Commander Kell of Draken
+        eligible_seat: WAR_MINISTER
+        persona:
+          persona_id: draken_war_02_p
+          beliefs:
+          - key: defense_priority
+            value: 0.7
+          - key: rapid_strike
+            value: 0.75
+          temperament_tags:
+          - aggressive
+          - ruthless
+          obsession_belief_key: defense_priority
+          obsession_strength: 0.6
+      - person_id: draken_war_03
+        display_name: Admiral Strix of Draken
+        eligible_seat: WAR_MINISTER
+        persona:
+          persona_id: draken_war_03_p
+          beliefs:
+          - key: rapid_strike
+            value: 0.75
+          - key: attrition_doctrine
+            value: 0.6
+          temperament_tags:
+          - patient
+          - strategic
+          obsession_belief_key: rapid_strike
+          obsession_strength: 0.65
+      - person_id: draken_war_04
+        display_name: General Fayne of Draken
+        eligible_seat: WAR_MINISTER
+        persona:
+          persona_id: draken_war_04_p
+          beliefs:
+          - key: attrition_doctrine
+            value: 0.6
+          - key: force_projection
+            value: 0.72
+          temperament_tags:
+          - reckless
+          - passionate
+          obsession_belief_key: attrition_doctrine
+          obsession_strength: 0.7
+      - person_id: draken_war_05
+        display_name: Marshal Creed of Draken
+        eligible_seat: WAR_MINISTER
+        persona:
+          persona_id: draken_war_05_p
+          beliefs:
+          - key: force_projection
+            value: 0.72
+          - key: military_supremacy
+            value: 0.8
+          temperament_tags:
+          - steady
+          - professional
+          obsession_belief_key: force_projection
+          obsession_strength: 0.75
+      FINANCE_MINISTER:
+      - person_id: draken_fin_01
+        display_name: Minister Vane of Draken
+        eligible_seat: FINANCE_MINISTER
+        persona:
+          persona_id: draken_fin_01_p
+          beliefs:
+          - key: revenue_maximization
+            value: 0.7
+          - key: austerity_discipline
+            value: 0.75
+          temperament_tags:
+          - frugal
+          - cautious
+          obsession_belief_key: revenue_maximization
+          obsession_strength: 0.55
+      - person_id: draken_fin_02
+        display_name: Auditor Prest of Draken
+        eligible_seat: FINANCE_MINISTER
+        persona:
+          persona_id: draken_fin_02_p
+          beliefs:
+          - key: austerity_discipline
+            value: 0.75
+          - key: trade_priority
+            value: 0.65
+          temperament_tags:
+          - ambitious
+          - risk_aware
+          obsession_belief_key: austerity_discipline
+          obsession_strength: 0.6
+      - person_id: draken_fin_03
+        display_name: Chancellor Muro of Draken
+        eligible_seat: FINANCE_MINISTER
+        persona:
+          persona_id: draken_fin_03_p
+          beliefs:
+          - key: trade_priority
+            value: 0.65
+          - key: reserve_building
+            value: 0.8
+          temperament_tags:
+          - meticulous
+          - conservative
+          obsession_belief_key: trade_priority
+          obsession_strength: 0.65
+      - person_id: draken_fin_04
+        display_name: Minister Solen of Draken
+        eligible_seat: FINANCE_MINISTER
+        persona:
+          persona_id: draken_fin_04_p
+          beliefs:
+          - key: reserve_building
+            value: 0.8
+          - key: debt_avoidance
+            value: 0.7
+          temperament_tags:
+          - pragmatic
+          - data_driven
+          obsession_belief_key: reserve_building
+          obsession_strength: 0.7
+      FOREIGN_MINISTER:
+      - person_id: draken_fgn_01
+        display_name: Envoy Dren of Draken
+        eligible_seat: FOREIGN_MINISTER
+        persona:
+          persona_id: draken_fgn_01_p
+          beliefs:
+          - key: alliance_value
+            value: 0.72
+          - key: reputation_priority
+            value: 0.8
+          temperament_tags:
+          - cunning
+          - opportunistic
+          obsession_belief_key: alliance_value
+          obsession_strength: 0.55
+      - person_id: draken_fgn_02
+        display_name: Consul Wrath of Draken
+        eligible_seat: FOREIGN_MINISTER
+        persona:
+          persona_id: draken_fgn_02_p
+          beliefs:
+          - key: reputation_priority
+            value: 0.8
+          - key: isolation_safety
+            value: 0.55
+          temperament_tags:
+          - principled
+          - firm
+          obsession_belief_key: reputation_priority
+          obsession_strength: 0.6
+      - person_id: draken_fgn_03
+        display_name: Secretary Neva of Draken
+        eligible_seat: FOREIGN_MINISTER
+        persona:
+          persona_id: draken_fgn_03_p
+          beliefs:
+          - key: isolation_safety
+            value: 0.55
+          - key: deterrence_focus
+            value: 0.65
+          temperament_tags:
+          - flexible
+          - pragmatic
+          obsession_belief_key: isolation_safety
+          obsession_strength: 0.65
+      - person_id: draken_fgn_04
+        display_name: Ambassador Cael of Draken
+        eligible_seat: FOREIGN_MINISTER
+        persona:
+          persona_id: draken_fgn_04_p
+          beliefs:
+          - key: deterrence_focus
+            value: 0.65
+          - key: negotiation_first
+            value: 0.78
+          temperament_tags:
+          - cautious
+          - measured
+          obsession_belief_key: deterrence_focus
+          obsession_strength: 0.7
+      - person_id: draken_fgn_05
+        display_name: Envoy Sparr of Draken
+        eligible_seat: FOREIGN_MINISTER
+        persona:
+          persona_id: draken_fgn_05_p
+          beliefs:
+          - key: negotiation_first
+            value: 0.78
+          - key: diplomatic_balance
+            value: 0.75
+          temperament_tags:
+          - bold
+          - charismatic
+          obsession_belief_key: negotiation_first
+          obsession_strength: 0.75
+      INTERIOR_MINISTER:
+      - person_id: draken_int_01
+        display_name: Governor Teal of Draken
+        eligible_seat: INTERIOR_MINISTER
+        persona:
+          persona_id: draken_int_01_p
+          beliefs:
+          - key: manpower_conservation
+            value: 0.7
+          - key: welfare_focus
+            value: 0.65
+          temperament_tags:
+          - strict
+          - efficient
+          obsession_belief_key: manpower_conservation
+          obsession_strength: 0.55
+      - person_id: draken_int_02
+        display_name: Minister Bron of Draken
+        eligible_seat: INTERIOR_MINISTER
+        persona:
+          persona_id: draken_int_02_p
+          beliefs:
+          - key: welfare_focus
+            value: 0.65
+          - key: order_discipline
+            value: 0.76
+          temperament_tags:
+          - reformist
+          - progressive
+          obsession_belief_key: welfare_focus
+          obsession_strength: 0.6
+      - person_id: draken_int_03
+        display_name: Prefect Wyn of Draken
+        eligible_seat: INTERIOR_MINISTER
+        persona:
+          persona_id: draken_int_03_p
+          beliefs:
+          - key: order_discipline
+            value: 0.76
+          - key: infrastructure_growth
+            value: 0.68
+          temperament_tags:
+          - conservative
+          - stable
+          obsession_belief_key: order_discipline
+          obsession_strength: 0.65
+      - person_id: draken_int_04
+        display_name: Governor Calix of Draken
+        eligible_seat: INTERIOR_MINISTER
+        persona:
+          persona_id: draken_int_04_p
+          beliefs:
+          - key: infrastructure_growth
+            value: 0.68
+          - key: census_accuracy
+            value: 0.73
+          temperament_tags:
+          - pragmatic
+          - adaptive
+          obsession_belief_key: infrastructure_growth
+          obsession_strength: 0.7
+      MONARCH:
+      - person_id: draken_mon_01
+        display_name: Queen Solan of Draken
+        eligible_seat: MONARCH
+        persona:
+          persona_id: draken_mon_01_p
+          beliefs:
+          - key: legacy_building
+            value: 0.78
+          - key: national_glory
+            value: 0.82
+          temperament_tags:
+          - cautious
+          - wise
+          obsession_belief_key: legacy_building
+          obsession_strength: 0.55
+        monarch_persona:
+          risk_tolerance: 0.4
+          diplomatic_style: pragmatic
+          aggression: 0.4
+          honor_commitments: 0.55
+      - person_id: draken_mon_02
+        display_name: Regent Vayne of Draken
+        eligible_seat: MONARCH
+        persona:
+          persona_id: draken_mon_02_p
+          beliefs:
+          - key: national_glory
+            value: 0.82
+          - key: strategic_patience
+            value: 0.65
+          temperament_tags:
+          - bold
+          - ambitious
+          obsession_belief_key: national_glory
+          obsession_strength: 0.6
+        monarch_persona:
+          risk_tolerance: 0.5
+          diplomatic_style: pragmatic
+          aggression: 0.5
+          honor_commitments: 0.6
+      - person_id: draken_mon_03
+        display_name: Emperor Thane of Draken
+        eligible_seat: MONARCH
+        persona:
+          persona_id: draken_mon_03_p
+          beliefs:
+          - key: strategic_patience
+            value: 0.65
+          - key: divine_mandate
+            value: 0.88
+          temperament_tags:
+          - reflective
+          - patient
+          obsession_belief_key: strategic_patience
+          obsession_strength: 0.65
+        monarch_persona:
+          risk_tolerance: 0.6
+          diplomatic_style: pragmatic
+          aggression: 0.6
+          honor_commitments: 0.65
+  elyria:
+    seats:
+      WAR_MINISTER:
+        person_id: elyria_war_00
+        display_name: General Varro of Elyria
+        eligible_seat: WAR_MINISTER
+        persona:
+          persona_id: elyria_war_00_p
+          beliefs:
+          - key: military_supremacy
+            value: 0.8
+          - key: aggressive_expansion
+            value: 0.65
+          temperament_tags:
+          - bold
+          - decisive
+          obsession_belief_key: military_supremacy
+          obsession_strength: 0.5
+      FINANCE_MINISTER:
+        person_id: elyria_fin_00
+        display_name: Treasurer Gild of Elyria
+        eligible_seat: FINANCE_MINISTER
+        persona:
+          persona_id: elyria_fin_00_p
+          beliefs:
+          - key: fiscal_stability
+            value: 0.85
+          - key: revenue_maximization
+            value: 0.7
+          temperament_tags:
+          - prudent
+          - analytical
+          obsession_belief_key: fiscal_stability
+          obsession_strength: 0.5
+      FOREIGN_MINISTER:
+        person_id: elyria_fgn_00
+        display_name: Ambassador Lyss of Elyria
+        eligible_seat: FOREIGN_MINISTER
+        persona:
+          persona_id: elyria_fgn_00_p
+          beliefs:
+          - key: diplomatic_balance
+            value: 0.75
+          - key: alliance_value
+            value: 0.72
+          temperament_tags:
+          - diplomatic
+          - nuanced
+          obsession_belief_key: diplomatic_balance
+          obsession_strength: 0.5
+      INTERIOR_MINISTER:
+        person_id: elyria_int_00
+        display_name: Prefect Holm of Elyria
+        eligible_seat: INTERIOR_MINISTER
+        persona:
+          persona_id: elyria_int_00_p
+          beliefs:
+          - key: stability_priority
+            value: 0.82
+          - key: manpower_conservation
+            value: 0.7
+          temperament_tags:
+          - compassionate
+          - steady
+          obsession_belief_key: stability_priority
+          obsession_strength: 0.5
+      MONARCH:
+        person_id: elyria_mon_00
+        display_name: King Aldric of Elyria
+        eligible_seat: MONARCH
+        persona:
+          persona_id: elyria_mon_00_p
+          beliefs:
+          - key: sovereign_will
+            value: 0.9
+          - key: legacy_building
+            value: 0.78
+          temperament_tags:
+          - visionary
+          - decisive
+          obsession_belief_key: sovereign_will
+          obsession_strength: 0.5
+        monarch_persona:
+          risk_tolerance: 0.35
+          diplomatic_style: cooperative
+          aggression: 0.3
+          honor_commitments: 0.85
+    candidate_pool:
+      WAR_MINISTER:
+      - person_id: elyria_war_01
+        display_name: Marshal Thorn of Elyria
+        eligible_seat: WAR_MINISTER
+        persona:
+          persona_id: elyria_war_01_p
+          beliefs:
+          - key: aggressive_expansion
+            value: 0.65
+          - key: defense_priority
+            value: 0.7
+          temperament_tags:
+          - cautious
+          - methodical
+          obsession_belief_key: aggressive_expansion
+          obsession_strength: 0.55
+      - person_id: elyria_war_02
+        display_name: Commander Kell of Elyria
+        eligible_seat: WAR_MINISTER
+        persona:
+          persona_id: elyria_war_02_p
+          beliefs:
+          - key: defense_priority
+            value: 0.7
+          - key: rapid_strike
+            value: 0.75
+          temperament_tags:
+          - aggressive
+          - ruthless
+          obsession_belief_key: defense_priority
+          obsession_strength: 0.6
+      - person_id: elyria_war_03
+        display_name: Admiral Strix of Elyria
+        eligible_seat: WAR_MINISTER
+        persona:
+          persona_id: elyria_war_03_p
+          beliefs:
+          - key: rapid_strike
+            value: 0.75
+          - key: attrition_doctrine
+            value: 0.6
+          temperament_tags:
+          - patient
+          - strategic
+          obsession_belief_key: rapid_strike
+          obsession_strength: 0.65
+      - person_id: elyria_war_04
+        display_name: General Fayne of Elyria
+        eligible_seat: WAR_MINISTER
+        persona:
+          persona_id: elyria_war_04_p
+          beliefs:
+          - key: attrition_doctrine
+            value: 0.6
+          - key: force_projection
+            value: 0.72
+          temperament_tags:
+          - reckless
+          - passionate
+          obsession_belief_key: attrition_doctrine
+          obsession_strength: 0.7
+      - person_id: elyria_war_05
+        display_name: Marshal Creed of Elyria
+        eligible_seat: WAR_MINISTER
+        persona:
+          persona_id: elyria_war_05_p
+          beliefs:
+          - key: force_projection
+            value: 0.72
+          - key: military_supremacy
+            value: 0.8
+          temperament_tags:
+          - steady
+          - professional
+          obsession_belief_key: force_projection
+          obsession_strength: 0.75
+      FINANCE_MINISTER:
+      - person_id: elyria_fin_01
+        display_name: Minister Vane of Elyria
+        eligible_seat: FINANCE_MINISTER
+        persona:
+          persona_id: elyria_fin_01_p
+          beliefs:
+          - key: revenue_maximization
+            value: 0.7
+          - key: austerity_discipline
+            value: 0.75
+          temperament_tags:
+          - frugal
+          - cautious
+          obsession_belief_key: revenue_maximization
+          obsession_strength: 0.55
+      - person_id: elyria_fin_02
+        display_name: Auditor Prest of Elyria
+        eligible_seat: FINANCE_MINISTER
+        persona:
+          persona_id: elyria_fin_02_p
+          beliefs:
+          - key: austerity_discipline
+            value: 0.75
+          - key: trade_priority
+            value: 0.65
+          temperament_tags:
+          - ambitious
+          - risk_aware
+          obsession_belief_key: austerity_discipline
+          obsession_strength: 0.6
+      - person_id: elyria_fin_03
+        display_name: Chancellor Muro of Elyria
+        eligible_seat: FINANCE_MINISTER
+        persona:
+          persona_id: elyria_fin_03_p
+          beliefs:
+          - key: trade_priority
+            value: 0.65
+          - key: reserve_building
+            value: 0.8
+          temperament_tags:
+          - meticulous
+          - conservative
+          obsession_belief_key: trade_priority
+          obsession_strength: 0.65
+      - person_id: elyria_fin_04
+        display_name: Minister Solen of Elyria
+        eligible_seat: FINANCE_MINISTER
+        persona:
+          persona_id: elyria_fin_04_p
+          beliefs:
+          - key: reserve_building
+            value: 0.8
+          - key: debt_avoidance
+            value: 0.7
+          temperament_tags:
+          - pragmatic
+          - data_driven
+          obsession_belief_key: reserve_building
+          obsession_strength: 0.7
+      FOREIGN_MINISTER:
+      - person_id: elyria_fgn_01
+        display_name: Envoy Dren of Elyria
+        eligible_seat: FOREIGN_MINISTER
+        persona:
+          persona_id: elyria_fgn_01_p
+          beliefs:
+          - key: alliance_value
+            value: 0.72
+          - key: reputation_priority
+            value: 0.8
+          temperament_tags:
+          - cunning
+          - opportunistic
+          obsession_belief_key: alliance_value
+          obsession_strength: 0.55
+      - person_id: elyria_fgn_02
+        display_name: Consul Wrath of Elyria
+        eligible_seat: FOREIGN_MINISTER
+        persona:
+          persona_id: elyria_fgn_02_p
+          beliefs:
+          - key: reputation_priority
+            value: 0.8
+          - key: isolation_safety
+            value: 0.55
+          temperament_tags:
+          - principled
+          - firm
+          obsession_belief_key: reputation_priority
+          obsession_strength: 0.6
+      - person_id: elyria_fgn_03
+        display_name: Secretary Neva of Elyria
+        eligible_seat: FOREIGN_MINISTER
+        persona:
+          persona_id: elyria_fgn_03_p
+          beliefs:
+          - key: isolation_safety
+            value: 0.55
+          - key: deterrence_focus
+            value: 0.65
+          temperament_tags:
+          - flexible
+          - pragmatic
+          obsession_belief_key: isolation_safety
+          obsession_strength: 0.65
+      - person_id: elyria_fgn_04
+        display_name: Ambassador Cael of Elyria
+        eligible_seat: FOREIGN_MINISTER
+        persona:
+          persona_id: elyria_fgn_04_p
+          beliefs:
+          - key: deterrence_focus
+            value: 0.65
+          - key: negotiation_first
+            value: 0.78
+          temperament_tags:
+          - cautious
+          - measured
+          obsession_belief_key: deterrence_focus
+          obsession_strength: 0.7
+      - person_id: elyria_fgn_05
+        display_name: Envoy Sparr of Elyria
+        eligible_seat: FOREIGN_MINISTER
+        persona:
+          persona_id: elyria_fgn_05_p
+          beliefs:
+          - key: negotiation_first
+            value: 0.78
+          - key: diplomatic_balance
+            value: 0.75
+          temperament_tags:
+          - bold
+          - charismatic
+          obsession_belief_key: negotiation_first
+          obsession_strength: 0.75
+      INTERIOR_MINISTER:
+      - person_id: elyria_int_01
+        display_name: Governor Teal of Elyria
+        eligible_seat: INTERIOR_MINISTER
+        persona:
+          persona_id: elyria_int_01_p
+          beliefs:
+          - key: manpower_conservation
+            value: 0.7
+          - key: welfare_focus
+            value: 0.65
+          temperament_tags:
+          - strict
+          - efficient
+          obsession_belief_key: manpower_conservation
+          obsession_strength: 0.55
+      - person_id: elyria_int_02
+        display_name: Minister Bron of Elyria
+        eligible_seat: INTERIOR_MINISTER
+        persona:
+          persona_id: elyria_int_02_p
+          beliefs:
+          - key: welfare_focus
+            value: 0.65
+          - key: order_discipline
+            value: 0.76
+          temperament_tags:
+          - reformist
+          - progressive
+          obsession_belief_key: welfare_focus
+          obsession_strength: 0.6
+      - person_id: elyria_int_03
+        display_name: Prefect Wyn of Elyria
+        eligible_seat: INTERIOR_MINISTER
+        persona:
+          persona_id: elyria_int_03_p
+          beliefs:
+          - key: order_discipline
+            value: 0.76
+          - key: infrastructure_growth
+            value: 0.68
+          temperament_tags:
+          - conservative
+          - stable
+          obsession_belief_key: order_discipline
+          obsession_strength: 0.65
+      - person_id: elyria_int_04
+        display_name: Governor Calix of Elyria
+        eligible_seat: INTERIOR_MINISTER
+        persona:
+          persona_id: elyria_int_04_p
+          beliefs:
+          - key: infrastructure_growth
+            value: 0.68
+          - key: census_accuracy
+            value: 0.73
+          temperament_tags:
+          - pragmatic
+          - adaptive
+          obsession_belief_key: infrastructure_growth
+          obsession_strength: 0.7
+      MONARCH:
+      - person_id: elyria_mon_01
+        display_name: Queen Solan of Elyria
+        eligible_seat: MONARCH
+        persona:
+          persona_id: elyria_mon_01_p
+          beliefs:
+          - key: legacy_building
+            value: 0.78
+          - key: national_glory
+            value: 0.82
+          temperament_tags:
+          - cautious
+          - wise
+          obsession_belief_key: legacy_building
+          obsession_strength: 0.55
+        monarch_persona:
+          risk_tolerance: 0.4
+          diplomatic_style: pragmatic
+          aggression: 0.4
+          honor_commitments: 0.55
+      - person_id: elyria_mon_02
+        display_name: Regent Vayne of Elyria
+        eligible_seat: MONARCH
+        persona:
+          persona_id: elyria_mon_02_p
+          beliefs:
+          - key: national_glory
+            value: 0.82
+          - key: strategic_patience
+            value: 0.65
+          temperament_tags:
+          - bold
+          - ambitious
+          obsession_belief_key: national_glory
+          obsession_strength: 0.6
+        monarch_persona:
+          risk_tolerance: 0.5
+          diplomatic_style: pragmatic
+          aggression: 0.5
+          honor_commitments: 0.6
+      - person_id: elyria_mon_03
+        display_name: Emperor Thane of Elyria
+        eligible_seat: MONARCH
+        persona:
+          persona_id: elyria_mon_03_p
+          beliefs:
+          - key: strategic_patience
+            value: 0.65
+          - key: divine_mandate
+            value: 0.88
+          temperament_tags:
+          - reflective
+          - patient
+          obsession_belief_key: strategic_patience
+          obsession_strength: 0.65
+        monarch_persona:
+          risk_tolerance: 0.6
+          diplomatic_style: pragmatic
+          aggression: 0.6
+          honor_commitments: 0.65
+  ferrhaven:
+    seats:
+      WAR_MINISTER:
+        person_id: ferrhaven_war_00
+        display_name: General Varro of Ferrhaven
+        eligible_seat: WAR_MINISTER
+        persona:
+          persona_id: ferrhaven_war_00_p
+          beliefs:
+          - key: military_supremacy
+            value: 0.8
+          - key: aggressive_expansion
+            value: 0.65
+          temperament_tags:
+          - bold
+          - decisive
+          obsession_belief_key: military_supremacy
+          obsession_strength: 0.5
+      FINANCE_MINISTER:
+        person_id: ferrhaven_fin_00
+        display_name: Treasurer Gild of Ferrhaven
+        eligible_seat: FINANCE_MINISTER
+        persona:
+          persona_id: ferrhaven_fin_00_p
+          beliefs:
+          - key: fiscal_stability
+            value: 0.85
+          - key: revenue_maximization
+            value: 0.7
+          temperament_tags:
+          - prudent
+          - analytical
+          obsession_belief_key: fiscal_stability
+          obsession_strength: 0.5
+      FOREIGN_MINISTER:
+        person_id: ferrhaven_fgn_00
+        display_name: Ambassador Lyss of Ferrhaven
+        eligible_seat: FOREIGN_MINISTER
+        persona:
+          persona_id: ferrhaven_fgn_00_p
+          beliefs:
+          - key: diplomatic_balance
+            value: 0.75
+          - key: alliance_value
+            value: 0.72
+          temperament_tags:
+          - diplomatic
+          - nuanced
+          obsession_belief_key: diplomatic_balance
+          obsession_strength: 0.5
+      INTERIOR_MINISTER:
+        person_id: ferrhaven_int_00
+        display_name: Prefect Holm of Ferrhaven
+        eligible_seat: INTERIOR_MINISTER
+        persona:
+          persona_id: ferrhaven_int_00_p
+          beliefs:
+          - key: stability_priority
+            value: 0.82
+          - key: manpower_conservation
+            value: 0.7
+          temperament_tags:
+          - compassionate
+          - steady
+          obsession_belief_key: stability_priority
+          obsession_strength: 0.5
+      MONARCH:
+        person_id: ferrhaven_mon_00
+        display_name: King Aldric of Ferrhaven
+        eligible_seat: MONARCH
+        persona:
+          persona_id: ferrhaven_mon_00_p
+          beliefs:
+          - key: sovereign_will
+            value: 0.9
+          - key: legacy_building
+            value: 0.78
+          temperament_tags:
+          - visionary
+          - decisive
+          obsession_belief_key: sovereign_will
+          obsession_strength: 0.5
+        monarch_persona:
+          risk_tolerance: 0.45
+          diplomatic_style: pragmatic
+          aggression: 0.35
+          honor_commitments: 0.65
+    candidate_pool:
+      WAR_MINISTER:
+      - person_id: ferrhaven_war_01
+        display_name: Marshal Thorn of Ferrhaven
+        eligible_seat: WAR_MINISTER
+        persona:
+          persona_id: ferrhaven_war_01_p
+          beliefs:
+          - key: aggressive_expansion
+            value: 0.65
+          - key: defense_priority
+            value: 0.7
+          temperament_tags:
+          - cautious
+          - methodical
+          obsession_belief_key: aggressive_expansion
+          obsession_strength: 0.55
+      - person_id: ferrhaven_war_02
+        display_name: Commander Kell of Ferrhaven
+        eligible_seat: WAR_MINISTER
+        persona:
+          persona_id: ferrhaven_war_02_p
+          beliefs:
+          - key: defense_priority
+            value: 0.7
+          - key: rapid_strike
+            value: 0.75
+          temperament_tags:
+          - aggressive
+          - ruthless
+          obsession_belief_key: defense_priority
+          obsession_strength: 0.6
+      - person_id: ferrhaven_war_03
+        display_name: Admiral Strix of Ferrhaven
+        eligible_seat: WAR_MINISTER
+        persona:
+          persona_id: ferrhaven_war_03_p
+          beliefs:
+          - key: rapid_strike
+            value: 0.75
+          - key: attrition_doctrine
+            value: 0.6
+          temperament_tags:
+          - patient
+          - strategic
+          obsession_belief_key: rapid_strike
+          obsession_strength: 0.65
+      - person_id: ferrhaven_war_04
+        display_name: General Fayne of Ferrhaven
+        eligible_seat: WAR_MINISTER
+        persona:
+          persona_id: ferrhaven_war_04_p
+          beliefs:
+          - key: attrition_doctrine
+            value: 0.6
+          - key: force_projection
+            value: 0.72
+          temperament_tags:
+          - reckless
+          - passionate
+          obsession_belief_key: attrition_doctrine
+          obsession_strength: 0.7
+      - person_id: ferrhaven_war_05
+        display_name: Marshal Creed of Ferrhaven
+        eligible_seat: WAR_MINISTER
+        persona:
+          persona_id: ferrhaven_war_05_p
+          beliefs:
+          - key: force_projection
+            value: 0.72
+          - key: military_supremacy
+            value: 0.8
+          temperament_tags:
+          - steady
+          - professional
+          obsession_belief_key: force_projection
+          obsession_strength: 0.75
+      FINANCE_MINISTER:
+      - person_id: ferrhaven_fin_01
+        display_name: Minister Vane of Ferrhaven
+        eligible_seat: FINANCE_MINISTER
+        persona:
+          persona_id: ferrhaven_fin_01_p
+          beliefs:
+          - key: revenue_maximization
+            value: 0.7
+          - key: austerity_discipline
+            value: 0.75
+          temperament_tags:
+          - frugal
+          - cautious
+          obsession_belief_key: revenue_maximization
+          obsession_strength: 0.55
+      - person_id: ferrhaven_fin_02
+        display_name: Auditor Prest of Ferrhaven
+        eligible_seat: FINANCE_MINISTER
+        persona:
+          persona_id: ferrhaven_fin_02_p
+          beliefs:
+          - key: austerity_discipline
+            value: 0.75
+          - key: trade_priority
+            value: 0.65
+          temperament_tags:
+          - ambitious
+          - risk_aware
+          obsession_belief_key: austerity_discipline
+          obsession_strength: 0.6
+      - person_id: ferrhaven_fin_03
+        display_name: Chancellor Muro of Ferrhaven
+        eligible_seat: FINANCE_MINISTER
+        persona:
+          persona_id: ferrhaven_fin_03_p
+          beliefs:
+          - key: trade_priority
+            value: 0.65
+          - key: reserve_building
+            value: 0.8
+          temperament_tags:
+          - meticulous
+          - conservative
+          obsession_belief_key: trade_priority
+          obsession_strength: 0.65
+      - person_id: ferrhaven_fin_04
+        display_name: Minister Solen of Ferrhaven
+        eligible_seat: FINANCE_MINISTER
+        persona:
+          persona_id: ferrhaven_fin_04_p
+          beliefs:
+          - key: reserve_building
+            value: 0.8
+          - key: debt_avoidance
+            value: 0.7
+          temperament_tags:
+          - pragmatic
+          - data_driven
+          obsession_belief_key: reserve_building
+          obsession_strength: 0.7
+      FOREIGN_MINISTER:
+      - person_id: ferrhaven_fgn_01
+        display_name: Envoy Dren of Ferrhaven
+        eligible_seat: FOREIGN_MINISTER
+        persona:
+          persona_id: ferrhaven_fgn_01_p
+          beliefs:
+          - key: alliance_value
+            value: 0.72
+          - key: reputation_priority
+            value: 0.8
+          temperament_tags:
+          - cunning
+          - opportunistic
+          obsession_belief_key: alliance_value
+          obsession_strength: 0.55
+      - person_id: ferrhaven_fgn_02
+        display_name: Consul Wrath of Ferrhaven
+        eligible_seat: FOREIGN_MINISTER
+        persona:
+          persona_id: ferrhaven_fgn_02_p
+          beliefs:
+          - key: reputation_priority
+            value: 0.8
+          - key: isolation_safety
+            value: 0.55
+          temperament_tags:
+          - principled
+          - firm
+          obsession_belief_key: reputation_priority
+          obsession_strength: 0.6
+      - person_id: ferrhaven_fgn_03
+        display_name: Secretary Neva of Ferrhaven
+        eligible_seat: FOREIGN_MINISTER
+        persona:
+          persona_id: ferrhaven_fgn_03_p
+          beliefs:
+          - key: isolation_safety
+            value: 0.55
+          - key: deterrence_focus
+            value: 0.65
+          temperament_tags:
+          - flexible
+          - pragmatic
+          obsession_belief_key: isolation_safety
+          obsession_strength: 0.65
+      - person_id: ferrhaven_fgn_04
+        display_name: Ambassador Cael of Ferrhaven
+        eligible_seat: FOREIGN_MINISTER
+        persona:
+          persona_id: ferrhaven_fgn_04_p
+          beliefs:
+          - key: deterrence_focus
+            value: 0.65
+          - key: negotiation_first
+            value: 0.78
+          temperament_tags:
+          - cautious
+          - measured
+          obsession_belief_key: deterrence_focus
+          obsession_strength: 0.7
+      - person_id: ferrhaven_fgn_05
+        display_name: Envoy Sparr of Ferrhaven
+        eligible_seat: FOREIGN_MINISTER
+        persona:
+          persona_id: ferrhaven_fgn_05_p
+          beliefs:
+          - key: negotiation_first
+            value: 0.78
+          - key: diplomatic_balance
+            value: 0.75
+          temperament_tags:
+          - bold
+          - charismatic
+          obsession_belief_key: negotiation_first
+          obsession_strength: 0.75
+      INTERIOR_MINISTER:
+      - person_id: ferrhaven_int_01
+        display_name: Governor Teal of Ferrhaven
+        eligible_seat: INTERIOR_MINISTER
+        persona:
+          persona_id: ferrhaven_int_01_p
+          beliefs:
+          - key: manpower_conservation
+            value: 0.7
+          - key: welfare_focus
+            value: 0.65
+          temperament_tags:
+          - strict
+          - efficient
+          obsession_belief_key: manpower_conservation
+          obsession_strength: 0.55
+      - person_id: ferrhaven_int_02
+        display_name: Minister Bron of Ferrhaven
+        eligible_seat: INTERIOR_MINISTER
+        persona:
+          persona_id: ferrhaven_int_02_p
+          beliefs:
+          - key: welfare_focus
+            value: 0.65
+          - key: order_discipline
+            value: 0.76
+          temperament_tags:
+          - reformist
+          - progressive
+          obsession_belief_key: welfare_focus
+          obsession_strength: 0.6
+      - person_id: ferrhaven_int_03
+        display_name: Prefect Wyn of Ferrhaven
+        eligible_seat: INTERIOR_MINISTER
+        persona:
+          persona_id: ferrhaven_int_03_p
+          beliefs:
+          - key: order_discipline
+            value: 0.76
+          - key: infrastructure_growth
+            value: 0.68
+          temperament_tags:
+          - conservative
+          - stable
+          obsession_belief_key: order_discipline
+          obsession_strength: 0.65
+      - person_id: ferrhaven_int_04
+        display_name: Governor Calix of Ferrhaven
+        eligible_seat: INTERIOR_MINISTER
+        persona:
+          persona_id: ferrhaven_int_04_p
+          beliefs:
+          - key: infrastructure_growth
+            value: 0.68
+          - key: census_accuracy
+            value: 0.73
+          temperament_tags:
+          - pragmatic
+          - adaptive
+          obsession_belief_key: infrastructure_growth
+          obsession_strength: 0.7
+      MONARCH:
+      - person_id: ferrhaven_mon_01
+        display_name: Queen Solan of Ferrhaven
+        eligible_seat: MONARCH
+        persona:
+          persona_id: ferrhaven_mon_01_p
+          beliefs:
+          - key: legacy_building
+            value: 0.78
+          - key: national_glory
+            value: 0.82
+          temperament_tags:
+          - cautious
+          - wise
+          obsession_belief_key: legacy_building
+          obsession_strength: 0.55
+        monarch_persona:
+          risk_tolerance: 0.4
+          diplomatic_style: pragmatic
+          aggression: 0.4
+          honor_commitments: 0.55
+      - person_id: ferrhaven_mon_02
+        display_name: Regent Vayne of Ferrhaven
+        eligible_seat: MONARCH
+        persona:
+          persona_id: ferrhaven_mon_02_p
+          beliefs:
+          - key: national_glory
+            value: 0.82
+          - key: strategic_patience
+            value: 0.65
+          temperament_tags:
+          - bold
+          - ambitious
+          obsession_belief_key: national_glory
+          obsession_strength: 0.6
+        monarch_persona:
+          risk_tolerance: 0.5
+          diplomatic_style: pragmatic
+          aggression: 0.5
+          honor_commitments: 0.6
+      - person_id: ferrhaven_mon_03
+        display_name: Emperor Thane of Ferrhaven
+        eligible_seat: MONARCH
+        persona:
+          persona_id: ferrhaven_mon_03_p
+          beliefs:
+          - key: strategic_patience
+            value: 0.65
+          - key: divine_mandate
+            value: 0.88
+          temperament_tags:
+          - reflective
+          - patient
+          obsession_belief_key: strategic_patience
+          obsession_strength: 0.65
+        monarch_persona:
+          risk_tolerance: 0.6
+          diplomatic_style: pragmatic
+          aggression: 0.6
+          honor_commitments: 0.65
+  gozan:
+    seats:
+      WAR_MINISTER:
+        person_id: gozan_war_00
+        display_name: General Varro of Gozan
+        eligible_seat: WAR_MINISTER
+        persona:
+          persona_id: gozan_war_00_p
+          beliefs:
+          - key: military_supremacy
+            value: 0.8
+          - key: aggressive_expansion
+            value: 0.65
+          temperament_tags:
+          - bold
+          - decisive
+          obsession_belief_key: military_supremacy
+          obsession_strength: 0.5
+      FINANCE_MINISTER:
+        person_id: gozan_fin_00
+        display_name: Treasurer Gild of Gozan
+        eligible_seat: FINANCE_MINISTER
+        persona:
+          persona_id: gozan_fin_00_p
+          beliefs:
+          - key: fiscal_stability
+            value: 0.85
+          - key: revenue_maximization
+            value: 0.7
+          temperament_tags:
+          - prudent
+          - analytical
+          obsession_belief_key: fiscal_stability
+          obsession_strength: 0.5
+      FOREIGN_MINISTER:
+        person_id: gozan_fgn_00
+        display_name: Ambassador Lyss of Gozan
+        eligible_seat: FOREIGN_MINISTER
+        persona:
+          persona_id: gozan_fgn_00_p
+          beliefs:
+          - key: diplomatic_balance
+            value: 0.75
+          - key: alliance_value
+            value: 0.72
+          temperament_tags:
+          - diplomatic
+          - nuanced
+          obsession_belief_key: diplomatic_balance
+          obsession_strength: 0.5
+      INTERIOR_MINISTER:
+        person_id: gozan_int_00
+        display_name: Prefect Holm of Gozan
+        eligible_seat: INTERIOR_MINISTER
+        persona:
+          persona_id: gozan_int_00_p
+          beliefs:
+          - key: stability_priority
+            value: 0.82
+          - key: manpower_conservation
+            value: 0.7
+          temperament_tags:
+          - compassionate
+          - steady
+          obsession_belief_key: stability_priority
+          obsession_strength: 0.5
+      MONARCH:
+        person_id: gozan_mon_00
+        display_name: King Aldric of Gozan
+        eligible_seat: MONARCH
+        persona:
+          persona_id: gozan_mon_00_p
+          beliefs:
+          - key: sovereign_will
+            value: 0.9
+          - key: legacy_building
+            value: 0.78
+          temperament_tags:
+          - visionary
+          - decisive
+          obsession_belief_key: sovereign_will
+          obsession_strength: 0.5
+        monarch_persona:
+          risk_tolerance: 0.65
+          diplomatic_style: opportunistic
+          aggression: 0.7
+          honor_commitments: 0.4
+    candidate_pool:
+      WAR_MINISTER:
+      - person_id: gozan_war_01
+        display_name: Marshal Thorn of Gozan
+        eligible_seat: WAR_MINISTER
+        persona:
+          persona_id: gozan_war_01_p
+          beliefs:
+          - key: aggressive_expansion
+            value: 0.65
+          - key: defense_priority
+            value: 0.7
+          temperament_tags:
+          - cautious
+          - methodical
+          obsession_belief_key: aggressive_expansion
+          obsession_strength: 0.55
+      - person_id: gozan_war_02
+        display_name: Commander Kell of Gozan
+        eligible_seat: WAR_MINISTER
+        persona:
+          persona_id: gozan_war_02_p
+          beliefs:
+          - key: defense_priority
+            value: 0.7
+          - key: rapid_strike
+            value: 0.75
+          temperament_tags:
+          - aggressive
+          - ruthless
+          obsession_belief_key: defense_priority
+          obsession_strength: 0.6
+      - person_id: gozan_war_03
+        display_name: Admiral Strix of Gozan
+        eligible_seat: WAR_MINISTER
+        persona:
+          persona_id: gozan_war_03_p
+          beliefs:
+          - key: rapid_strike
+            value: 0.75
+          - key: attrition_doctrine
+            value: 0.6
+          temperament_tags:
+          - patient
+          - strategic
+          obsession_belief_key: rapid_strike
+          obsession_strength: 0.65
+      - person_id: gozan_war_04
+        display_name: General Fayne of Gozan
+        eligible_seat: WAR_MINISTER
+        persona:
+          persona_id: gozan_war_04_p
+          beliefs:
+          - key: attrition_doctrine
+            value: 0.6
+          - key: force_projection
+            value: 0.72
+          temperament_tags:
+          - reckless
+          - passionate
+          obsession_belief_key: attrition_doctrine
+          obsession_strength: 0.7
+      - person_id: gozan_war_05
+        display_name: Marshal Creed of Gozan
+        eligible_seat: WAR_MINISTER
+        persona:
+          persona_id: gozan_war_05_p
+          beliefs:
+          - key: force_projection
+            value: 0.72
+          - key: military_supremacy
+            value: 0.8
+          temperament_tags:
+          - steady
+          - professional
+          obsession_belief_key: force_projection
+          obsession_strength: 0.75
+      FINANCE_MINISTER:
+      - person_id: gozan_fin_01
+        display_name: Minister Vane of Gozan
+        eligible_seat: FINANCE_MINISTER
+        persona:
+          persona_id: gozan_fin_01_p
+          beliefs:
+          - key: revenue_maximization
+            value: 0.7
+          - key: austerity_discipline
+            value: 0.75
+          temperament_tags:
+          - frugal
+          - cautious
+          obsession_belief_key: revenue_maximization
+          obsession_strength: 0.55
+      - person_id: gozan_fin_02
+        display_name: Auditor Prest of Gozan
+        eligible_seat: FINANCE_MINISTER
+        persona:
+          persona_id: gozan_fin_02_p
+          beliefs:
+          - key: austerity_discipline
+            value: 0.75
+          - key: trade_priority
+            value: 0.65
+          temperament_tags:
+          - ambitious
+          - risk_aware
+          obsession_belief_key: austerity_discipline
+          obsession_strength: 0.6
+      - person_id: gozan_fin_03
+        display_name: Chancellor Muro of Gozan
+        eligible_seat: FINANCE_MINISTER
+        persona:
+          persona_id: gozan_fin_03_p
+          beliefs:
+          - key: trade_priority
+            value: 0.65
+          - key: reserve_building
+            value: 0.8
+          temperament_tags:
+          - meticulous
+          - conservative
+          obsession_belief_key: trade_priority
+          obsession_strength: 0.65
+      - person_id: gozan_fin_04
+        display_name: Minister Solen of Gozan
+        eligible_seat: FINANCE_MINISTER
+        persona:
+          persona_id: gozan_fin_04_p
+          beliefs:
+          - key: reserve_building
+            value: 0.8
+          - key: debt_avoidance
+            value: 0.7
+          temperament_tags:
+          - pragmatic
+          - data_driven
+          obsession_belief_key: reserve_building
+          obsession_strength: 0.7
+      FOREIGN_MINISTER:
+      - person_id: gozan_fgn_01
+        display_name: Envoy Dren of Gozan
+        eligible_seat: FOREIGN_MINISTER
+        persona:
+          persona_id: gozan_fgn_01_p
+          beliefs:
+          - key: alliance_value
+            value: 0.72
+          - key: reputation_priority
+            value: 0.8
+          temperament_tags:
+          - cunning
+          - opportunistic
+          obsession_belief_key: alliance_value
+          obsession_strength: 0.55
+      - person_id: gozan_fgn_02
+        display_name: Consul Wrath of Gozan
+        eligible_seat: FOREIGN_MINISTER
+        persona:
+          persona_id: gozan_fgn_02_p
+          beliefs:
+          - key: reputation_priority
+            value: 0.8
+          - key: isolation_safety
+            value: 0.55
+          temperament_tags:
+          - principled
+          - firm
+          obsession_belief_key: reputation_priority
+          obsession_strength: 0.6
+      - person_id: gozan_fgn_03
+        display_name: Secretary Neva of Gozan
+        eligible_seat: FOREIGN_MINISTER
+        persona:
+          persona_id: gozan_fgn_03_p
+          beliefs:
+          - key: isolation_safety
+            value: 0.55
+          - key: deterrence_focus
+            value: 0.65
+          temperament_tags:
+          - flexible
+          - pragmatic
+          obsession_belief_key: isolation_safety
+          obsession_strength: 0.65
+      - person_id: gozan_fgn_04
+        display_name: Ambassador Cael of Gozan
+        eligible_seat: FOREIGN_MINISTER
+        persona:
+          persona_id: gozan_fgn_04_p
+          beliefs:
+          - key: deterrence_focus
+            value: 0.65
+          - key: negotiation_first
+            value: 0.78
+          temperament_tags:
+          - cautious
+          - measured
+          obsession_belief_key: deterrence_focus
+          obsession_strength: 0.7
+      - person_id: gozan_fgn_05
+        display_name: Envoy Sparr of Gozan
+        eligible_seat: FOREIGN_MINISTER
+        persona:
+          persona_id: gozan_fgn_05_p
+          beliefs:
+          - key: negotiation_first
+            value: 0.78
+          - key: diplomatic_balance
+            value: 0.75
+          temperament_tags:
+          - bold
+          - charismatic
+          obsession_belief_key: negotiation_first
+          obsession_strength: 0.75
+      INTERIOR_MINISTER:
+      - person_id: gozan_int_01
+        display_name: Governor Teal of Gozan
+        eligible_seat: INTERIOR_MINISTER
+        persona:
+          persona_id: gozan_int_01_p
+          beliefs:
+          - key: manpower_conservation
+            value: 0.7
+          - key: welfare_focus
+            value: 0.65
+          temperament_tags:
+          - strict
+          - efficient
+          obsession_belief_key: manpower_conservation
+          obsession_strength: 0.55
+      - person_id: gozan_int_02
+        display_name: Minister Bron of Gozan
+        eligible_seat: INTERIOR_MINISTER
+        persona:
+          persona_id: gozan_int_02_p
+          beliefs:
+          - key: welfare_focus
+            value: 0.65
+          - key: order_discipline
+            value: 0.76
+          temperament_tags:
+          - reformist
+          - progressive
+          obsession_belief_key: welfare_focus
+          obsession_strength: 0.6
+      - person_id: gozan_int_03
+        display_name: Prefect Wyn of Gozan
+        eligible_seat: INTERIOR_MINISTER
+        persona:
+          persona_id: gozan_int_03_p
+          beliefs:
+          - key: order_discipline
+            value: 0.76
+          - key: infrastructure_growth
+            value: 0.68
+          temperament_tags:
+          - conservative
+          - stable
+          obsession_belief_key: order_discipline
+          obsession_strength: 0.65
+      - person_id: gozan_int_04
+        display_name: Governor Calix of Gozan
+        eligible_seat: INTERIOR_MINISTER
+        persona:
+          persona_id: gozan_int_04_p
+          beliefs:
+          - key: infrastructure_growth
+            value: 0.68
+          - key: census_accuracy
+            value: 0.73
+          temperament_tags:
+          - pragmatic
+          - adaptive
+          obsession_belief_key: infrastructure_growth
+          obsession_strength: 0.7
+      MONARCH:
+      - person_id: gozan_mon_01
+        display_name: Queen Solan of Gozan
+        eligible_seat: MONARCH
+        persona:
+          persona_id: gozan_mon_01_p
+          beliefs:
+          - key: legacy_building
+            value: 0.78
+          - key: national_glory
+            value: 0.82
+          temperament_tags:
+          - cautious
+          - wise
+          obsession_belief_key: legacy_building
+          obsession_strength: 0.55
+        monarch_persona:
+          risk_tolerance: 0.4
+          diplomatic_style: pragmatic
+          aggression: 0.4
+          honor_commitments: 0.55
+      - person_id: gozan_mon_02
+        display_name: Regent Vayne of Gozan
+        eligible_seat: MONARCH
+        persona:
+          persona_id: gozan_mon_02_p
+          beliefs:
+          - key: national_glory
+            value: 0.82
+          - key: strategic_patience
+            value: 0.65
+          temperament_tags:
+          - bold
+          - ambitious
+          obsession_belief_key: national_glory
+          obsession_strength: 0.6
+        monarch_persona:
+          risk_tolerance: 0.5
+          diplomatic_style: pragmatic
+          aggression: 0.5
+          honor_commitments: 0.6
+      - person_id: gozan_mon_03
+        display_name: Emperor Thane of Gozan
+        eligible_seat: MONARCH
+        persona:
+          persona_id: gozan_mon_03_p
+          beliefs:
+          - key: strategic_patience
+            value: 0.65
+          - key: divine_mandate
+            value: 0.88
+          temperament_tags:
+          - reflective
+          - patient
+          obsession_belief_key: strategic_patience
+          obsession_strength: 0.65
+        monarch_persona:
+          risk_tolerance: 0.6
+          diplomatic_style: pragmatic
+          aggression: 0.6
+          honor_commitments: 0.65
+  halcyon:
+    seats:
+      WAR_MINISTER:
+        person_id: halcyon_war_00
+        display_name: General Varro of Halcyon
+        eligible_seat: WAR_MINISTER
+        persona:
+          persona_id: halcyon_war_00_p
+          beliefs:
+          - key: military_supremacy
+            value: 0.8
+          - key: aggressive_expansion
+            value: 0.65
+          temperament_tags:
+          - bold
+          - decisive
+          obsession_belief_key: military_supremacy
+          obsession_strength: 0.5
+      FINANCE_MINISTER:
+        person_id: halcyon_fin_00
+        display_name: Treasurer Gild of Halcyon
+        eligible_seat: FINANCE_MINISTER
+        persona:
+          persona_id: halcyon_fin_00_p
+          beliefs:
+          - key: fiscal_stability
+            value: 0.85
+          - key: revenue_maximization
+            value: 0.7
+          temperament_tags:
+          - prudent
+          - analytical
+          obsession_belief_key: fiscal_stability
+          obsession_strength: 0.5
+      FOREIGN_MINISTER:
+        person_id: halcyon_fgn_00
+        display_name: Ambassador Lyss of Halcyon
+        eligible_seat: FOREIGN_MINISTER
+        persona:
+          persona_id: halcyon_fgn_00_p
+          beliefs:
+          - key: diplomatic_balance
+            value: 0.75
+          - key: alliance_value
+            value: 0.72
+          temperament_tags:
+          - diplomatic
+          - nuanced
+          obsession_belief_key: diplomatic_balance
+          obsession_strength: 0.5
+      INTERIOR_MINISTER:
+        person_id: halcyon_int_00
+        display_name: Prefect Holm of Halcyon
+        eligible_seat: INTERIOR_MINISTER
+        persona:
+          persona_id: halcyon_int_00_p
+          beliefs:
+          - key: stability_priority
+            value: 0.82
+          - key: manpower_conservation
+            value: 0.7
+          temperament_tags:
+          - compassionate
+          - steady
+          obsession_belief_key: stability_priority
+          obsession_strength: 0.5
+      MONARCH:
+        person_id: halcyon_mon_00
+        display_name: King Aldric of Halcyon
+        eligible_seat: MONARCH
+        persona:
+          persona_id: halcyon_mon_00_p
+          beliefs:
+          - key: sovereign_will
+            value: 0.9
+          - key: legacy_building
+            value: 0.78
+          temperament_tags:
+          - visionary
+          - decisive
+          obsession_belief_key: sovereign_will
+          obsession_strength: 0.5
+        monarch_persona:
+          risk_tolerance: 0.3
+          diplomatic_style: isolationist
+          aggression: 0.25
+          honor_commitments: 0.7
+    candidate_pool:
+      WAR_MINISTER:
+      - person_id: halcyon_war_01
+        display_name: Marshal Thorn of Halcyon
+        eligible_seat: WAR_MINISTER
+        persona:
+          persona_id: halcyon_war_01_p
+          beliefs:
+          - key: aggressive_expansion
+            value: 0.65
+          - key: defense_priority
+            value: 0.7
+          temperament_tags:
+          - cautious
+          - methodical
+          obsession_belief_key: aggressive_expansion
+          obsession_strength: 0.55
+      - person_id: halcyon_war_02
+        display_name: Commander Kell of Halcyon
+        eligible_seat: WAR_MINISTER
+        persona:
+          persona_id: halcyon_war_02_p
+          beliefs:
+          - key: defense_priority
+            value: 0.7
+          - key: rapid_strike
+            value: 0.75
+          temperament_tags:
+          - aggressive
+          - ruthless
+          obsession_belief_key: defense_priority
+          obsession_strength: 0.6
+      - person_id: halcyon_war_03
+        display_name: Admiral Strix of Halcyon
+        eligible_seat: WAR_MINISTER
+        persona:
+          persona_id: halcyon_war_03_p
+          beliefs:
+          - key: rapid_strike
+            value: 0.75
+          - key: attrition_doctrine
+            value: 0.6
+          temperament_tags:
+          - patient
+          - strategic
+          obsession_belief_key: rapid_strike
+          obsession_strength: 0.65
+      - person_id: halcyon_war_04
+        display_name: General Fayne of Halcyon
+        eligible_seat: WAR_MINISTER
+        persona:
+          persona_id: halcyon_war_04_p
+          beliefs:
+          - key: attrition_doctrine
+            value: 0.6
+          - key: force_projection
+            value: 0.72
+          temperament_tags:
+          - reckless
+          - passionate
+          obsession_belief_key: attrition_doctrine
+          obsession_strength: 0.7
+      - person_id: halcyon_war_05
+        display_name: Marshal Creed of Halcyon
+        eligible_seat: WAR_MINISTER
+        persona:
+          persona_id: halcyon_war_05_p
+          beliefs:
+          - key: force_projection
+            value: 0.72
+          - key: military_supremacy
+            value: 0.8
+          temperament_tags:
+          - steady
+          - professional
+          obsession_belief_key: force_projection
+          obsession_strength: 0.75
+      FINANCE_MINISTER:
+      - person_id: halcyon_fin_01
+        display_name: Minister Vane of Halcyon
+        eligible_seat: FINANCE_MINISTER
+        persona:
+          persona_id: halcyon_fin_01_p
+          beliefs:
+          - key: revenue_maximization
+            value: 0.7
+          - key: austerity_discipline
+            value: 0.75
+          temperament_tags:
+          - frugal
+          - cautious
+          obsession_belief_key: revenue_maximization
+          obsession_strength: 0.55
+      - person_id: halcyon_fin_02
+        display_name: Auditor Prest of Halcyon
+        eligible_seat: FINANCE_MINISTER
+        persona:
+          persona_id: halcyon_fin_02_p
+          beliefs:
+          - key: austerity_discipline
+            value: 0.75
+          - key: trade_priority
+            value: 0.65
+          temperament_tags:
+          - ambitious
+          - risk_aware
+          obsession_belief_key: austerity_discipline
+          obsession_strength: 0.6
+      - person_id: halcyon_fin_03
+        display_name: Chancellor Muro of Halcyon
+        eligible_seat: FINANCE_MINISTER
+        persona:
+          persona_id: halcyon_fin_03_p
+          beliefs:
+          - key: trade_priority
+            value: 0.65
+          - key: reserve_building
+            value: 0.8
+          temperament_tags:
+          - meticulous
+          - conservative
+          obsession_belief_key: trade_priority
+          obsession_strength: 0.65
+      - person_id: halcyon_fin_04
+        display_name: Minister Solen of Halcyon
+        eligible_seat: FINANCE_MINISTER
+        persona:
+          persona_id: halcyon_fin_04_p
+          beliefs:
+          - key: reserve_building
+            value: 0.8
+          - key: debt_avoidance
+            value: 0.7
+          temperament_tags:
+          - pragmatic
+          - data_driven
+          obsession_belief_key: reserve_building
+          obsession_strength: 0.7
+      FOREIGN_MINISTER:
+      - person_id: halcyon_fgn_01
+        display_name: Envoy Dren of Halcyon
+        eligible_seat: FOREIGN_MINISTER
+        persona:
+          persona_id: halcyon_fgn_01_p
+          beliefs:
+          - key: alliance_value
+            value: 0.72
+          - key: reputation_priority
+            value: 0.8
+          temperament_tags:
+          - cunning
+          - opportunistic
+          obsession_belief_key: alliance_value
+          obsession_strength: 0.55
+      - person_id: halcyon_fgn_02
+        display_name: Consul Wrath of Halcyon
+        eligible_seat: FOREIGN_MINISTER
+        persona:
+          persona_id: halcyon_fgn_02_p
+          beliefs:
+          - key: reputation_priority
+            value: 0.8
+          - key: isolation_safety
+            value: 0.55
+          temperament_tags:
+          - principled
+          - firm
+          obsession_belief_key: reputation_priority
+          obsession_strength: 0.6
+      - person_id: halcyon_fgn_03
+        display_name: Secretary Neva of Halcyon
+        eligible_seat: FOREIGN_MINISTER
+        persona:
+          persona_id: halcyon_fgn_03_p
+          beliefs:
+          - key: isolation_safety
+            value: 0.55
+          - key: deterrence_focus
+            value: 0.65
+          temperament_tags:
+          - flexible
+          - pragmatic
+          obsession_belief_key: isolation_safety
+          obsession_strength: 0.65
+      - person_id: halcyon_fgn_04
+        display_name: Ambassador Cael of Halcyon
+        eligible_seat: FOREIGN_MINISTER
+        persona:
+          persona_id: halcyon_fgn_04_p
+          beliefs:
+          - key: deterrence_focus
+            value: 0.65
+          - key: negotiation_first
+            value: 0.78
+          temperament_tags:
+          - cautious
+          - measured
+          obsession_belief_key: deterrence_focus
+          obsession_strength: 0.7
+      - person_id: halcyon_fgn_05
+        display_name: Envoy Sparr of Halcyon
+        eligible_seat: FOREIGN_MINISTER
+        persona:
+          persona_id: halcyon_fgn_05_p
+          beliefs:
+          - key: negotiation_first
+            value: 0.78
+          - key: diplomatic_balance
+            value: 0.75
+          temperament_tags:
+          - bold
+          - charismatic
+          obsession_belief_key: negotiation_first
+          obsession_strength: 0.75
+      INTERIOR_MINISTER:
+      - person_id: halcyon_int_01
+        display_name: Governor Teal of Halcyon
+        eligible_seat: INTERIOR_MINISTER
+        persona:
+          persona_id: halcyon_int_01_p
+          beliefs:
+          - key: manpower_conservation
+            value: 0.7
+          - key: welfare_focus
+            value: 0.65
+          temperament_tags:
+          - strict
+          - efficient
+          obsession_belief_key: manpower_conservation
+          obsession_strength: 0.55
+      - person_id: halcyon_int_02
+        display_name: Minister Bron of Halcyon
+        eligible_seat: INTERIOR_MINISTER
+        persona:
+          persona_id: halcyon_int_02_p
+          beliefs:
+          - key: welfare_focus
+            value: 0.65
+          - key: order_discipline
+            value: 0.76
+          temperament_tags:
+          - reformist
+          - progressive
+          obsession_belief_key: welfare_focus
+          obsession_strength: 0.6
+      - person_id: halcyon_int_03
+        display_name: Prefect Wyn of Halcyon
+        eligible_seat: INTERIOR_MINISTER
+        persona:
+          persona_id: halcyon_int_03_p
+          beliefs:
+          - key: order_discipline
+            value: 0.76
+          - key: infrastructure_growth
+            value: 0.68
+          temperament_tags:
+          - conservative
+          - stable
+          obsession_belief_key: order_discipline
+          obsession_strength: 0.65
+      - person_id: halcyon_int_04
+        display_name: Governor Calix of Halcyon
+        eligible_seat: INTERIOR_MINISTER
+        persona:
+          persona_id: halcyon_int_04_p
+          beliefs:
+          - key: infrastructure_growth
+            value: 0.68
+          - key: census_accuracy
+            value: 0.73
+          temperament_tags:
+          - pragmatic
+          - adaptive
+          obsession_belief_key: infrastructure_growth
+          obsession_strength: 0.7
+      MONARCH:
+      - person_id: halcyon_mon_01
+        display_name: Queen Solan of Halcyon
+        eligible_seat: MONARCH
+        persona:
+          persona_id: halcyon_mon_01_p
+          beliefs:
+          - key: legacy_building
+            value: 0.78
+          - key: national_glory
+            value: 0.82
+          temperament_tags:
+          - cautious
+          - wise
+          obsession_belief_key: legacy_building
+          obsession_strength: 0.55
+        monarch_persona:
+          risk_tolerance: 0.4
+          diplomatic_style: pragmatic
+          aggression: 0.4
+          honor_commitments: 0.55
+      - person_id: halcyon_mon_02
+        display_name: Regent Vayne of Halcyon
+        eligible_seat: MONARCH
+        persona:
+          persona_id: halcyon_mon_02_p
+          beliefs:
+          - key: national_glory
+            value: 0.82
+          - key: strategic_patience
+            value: 0.65
+          temperament_tags:
+          - bold
+          - ambitious
+          obsession_belief_key: national_glory
+          obsession_strength: 0.6
+        monarch_persona:
+          risk_tolerance: 0.5
+          diplomatic_style: pragmatic
+          aggression: 0.5
+          honor_commitments: 0.6
+      - person_id: halcyon_mon_03
+        display_name: Emperor Thane of Halcyon
+        eligible_seat: MONARCH
+        persona:
+          persona_id: halcyon_mon_03_p
+          beliefs:
+          - key: strategic_patience
+            value: 0.65
+          - key: divine_mandate
+            value: 0.88
+          temperament_tags:
+          - reflective
+          - patient
+          obsession_belief_key: strategic_patience
+          obsession_strength: 0.65
+        monarch_persona:
+          risk_tolerance: 0.6
+          diplomatic_style: pragmatic
+          aggression: 0.6
+          honor_commitments: 0.65

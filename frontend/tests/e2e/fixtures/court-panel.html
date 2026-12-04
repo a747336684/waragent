@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>WarAgent 朝议夹具</title>
+</head>
+<body>
+  <nav>
+    <button type="button">国家 · Asteria</button>
+    <button type="button" role="tab">朝议</button>
+  </nav>
+  <div id="country-panel-court">
+    <div class="court-panel">
+      <div class="court-panel__turn">
+        <label for="court-turn-select">回合</label>
+        <select id="court-turn-select"></select>
+        <span id="court-replay-note" hidden>回放模式：固定在第 1 回合</span>
+      </div>
+      <section class="court-section"><h4>一、奏报摘要</h4><p id="memo-body">军务请侦边</p></section>
+      <section class="court-section"><h4>二、两条线</h4><p>财政线：金 100</p></section>
+      <section class="court-section"><h4>三、君主裁断</h4><p>先守后攻</p></section>
+      <section class="court-section"><h4>四、越线与执行偏移</h4><p>四席均照命执行。</p></section>
+      <section class="court-section"><h4>五、上回合回读</h4><p>信任 中等 → 较高</p></section>
+    </div>
+  </div>
+  <script>
+    const minutes = {
+      1: "军务请侦边",
+      3: "财政请节流",
+    };
+    const params = new URLSearchParams(location.search);
+    const replay = params.get("replay");
+    const select = document.getElementById("court-turn-select");
+    const memoBody = document.getElementById("memo-body");
+    const note = document.getElementById("court-replay-note");
+    const liveLeak = document.createElement("p");
+    liveLeak.id = "live-leak";
+    liveLeak.textContent = "实时新纪要不得混入回放";
+    liveLeak.hidden = true;
+    document.getElementById("country-panel-court").appendChild(liveLeak);
+
+    function render(turn) {
+      memoBody.textContent = minutes[turn] || "";
+      if (replay) {
+        liveLeak.hidden = true;
+      }
+    }
+
+    for (const turn of Object.keys(minutes)) {
+      const option = document.createElement("option");
+      option.value = turn;
+      option.textContent = "第 " + turn + " 回合";
+      select.appendChild(option);
+    }
+    if (replay) {
+      select.value = replay;
+      select.disabled = true;
+      note.hidden = false;
+      render(replay);
+    } else {
+      select.value = "3";
+      render("3");
+      select.addEventListener("change", () => render(select.value));
+    }
+  </script>
+</body>
+</html>

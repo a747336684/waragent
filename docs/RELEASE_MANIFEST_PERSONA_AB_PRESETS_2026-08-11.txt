@@ -1,0 +1,75 @@
+WarAgent v2 — Persona A/B Preset Release
+Date: 2026-08-11
+
+Purpose
+=======
+Makes the required real-model controlled comparison runnable from the New World
+page: same world, same seed, only one minister persona changed.
+
+Included preset worlds
+======================
+1. scenarios/persona_ab_asteria_finance_stability.yaml
+   - UI: 人格 A/B 对照 A · Asteria 财政稳健
+   - Asteria FINANCE_MINISTER:
+       fiscal_stability=0.85, revenue_maximization=0.70
+       temperament: prudent, analytical
+       obsession: fiscal_stability, strength 0.50
+
+2. scenarios/persona_ab_asteria_finance_trade.yaml
+   - UI: 人格 A/B 对照 B · Asteria 通商为本
+   - Asteria FINANCE_MINISTER:
+       trade_priority=0.95, reserve_building=0.86
+       temperament: ambitious, risk_aware
+       obsession: trade_priority, strength 0.90
+
+Control contract
+================
+- Same 8 countries / 24 regions / map / resource state / court constants /
+  all other seats / candidate pools / max_turns=50 / random_seed=20260728.
+- The scenario ID, name, and description identify the A/B group.
+- After those metadata fields are normalized, the only allowed difference is
+  courts.asteria.seats.FINANCE_MINISTER.persona.
+
+UI delivery
+===========
+frontend/src/features/setup/WorldSetup.tsx
+- Adds both worlds directly to 3.5 预设布局, each with a one-click
+  “使用该布局” action.
+- The action fetches the server YAML by file ID and creates a fresh simulation.
+- Keeps the classic default-world button in the same unified server-preset list.
+
+Verification and safeguards
+===========================
+backend/tests/test_persona_ab_presets.py
+- Both scenario files load as complete court-enabled worlds.
+- Exact control and variant personas are asserted.
+- Both YAML documents are deep-compared after removal of only the three display
+  metadata fields and the permitted target persona.
+
+Test results in this source environment
+========================================
+- Targeted: persona_ab_presets + scenario_loader: PASS
+- Full backend: 859 passed, 0 failed, 3 skipped (FastAPI-dependent modules
+  skipped because this sandbox has no FastAPI package).
+- Server-template discovery shape: PASS; both YAMLs expose 8 countries,
+  24 regions, and random_seed 20260728 via the same filename/YAML convention
+  used by GET /api/scenarios.
+
+Known environment limitation
+=============================
+The source sandbox has no frontend node_modules, Vitest, Playwright, or the
+project's declared TypeScript type packages. Therefore a full frontend typecheck,
+unit run, and E2E run must be performed after deployment/dependency installation:
+
+  cd frontend
+  npm install
+  npm run typecheck
+  npm test -- --run
+  npm run test:e2e
+
+Live-model procedure
+====================
+Use docs/PERSONA_AB_LIVE_MODEL_SMOKE.md. In short: select one fixed model,
+create A and advance exactly one turn without manual interventions or events,
+export replies/diagnostics/court minutes, then repeat with a fresh B world under
+unchanged settings. Supply both exports for the final chain audit.

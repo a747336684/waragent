@@ -1,0 +1,15 @@
+{
+  "generated_by": "A6 stress logic mirrored by backend/tests/test_civ_balance.py",
+  "modern_min_snapshot_curve_bytes": {
+    "0": 176428,
+    "50": 176891,
+    "100": 176897,
+    "150": 176908,
+    "200": 176940
+  },
+  "upkeep_1024": {
+    "budget_seconds": 5.0,
+    "cells": 1024,
+    "elapsed_seconds": 3.3773785330000123
+  }
+}

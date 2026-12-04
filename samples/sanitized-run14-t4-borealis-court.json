@@ -1,0 +1,350 @@
+{
+  "description": "Run #14 (final archived build) Turn 4 Borealis five-seat court minute + Run #14 T1 Asteria RESEARCH_FOCUS silent-zero case",
+  "t4_borealis_court_minute": {
+    "id": "cm_d98d0fadb9598dab",
+    "simulation_id": "063b5d4c-d177-498e-96d3-cf8a53c96243",
+    "turn": 4,
+    "country_id": "borealis",
+    "session_id": "cs_50f997c94aa3dbd3",
+    "memo_summaries": [
+      {
+        "seat": "FOREIGN_MINISTER",
+        "outcome": "COMPLETED",
+        "urgency": 4,
+        "stance": "先纳calidor通商，同时密稳asteria",
+        "assessment": "calidor势最盛且与我无约，现以通商探路，既可缓压也可试其诚；asteria有互不侵犯，draken有通商且声誉高，短期更可能观望。",
+        "request_or_limit_lines": [
+          "威胁排序：calidor > draken > asteria",
+          "提议：ACCEPT_PROPOSAL，对 calidor，接受通商,互保商旅与使节往来,自边贸与通路协作起行",
+          "提议：SEND_SECRET_MESSAGE，对 asteria，重申互不侵犯之意,若闻西境异动,望先通报",
+          "信誉代价：纳calidor之议几无失信之账；若后续背商毁约，我朝通商信誉必受损",
+          "请款：金 0"
+        ],
+        "risk_if_ignored": "若坐失calidor期限，其或视我朝迟疑失礼；又无额外安抚，列国会重估我方分量与可信度",
+        "to_monarch": "臣请先接calidor之议，以最小代价卸下最强邻国疑心；再密告asteria，锁住东面，免我朝两头受试。",
+        "normalization_warnings": []
+      },
+      {
+        "seat": "WAR_MINISTER",
+        "outcome": "COMPLETED",
+        "urgency": 3,
+        "stance": "先固边探情，再小动员备战",
+        "assessment": "当前无战事，但我军备战度仅0.45，且对北西两向敌情无实报；贸然请战，易陷先手不稳。可用兵尚足，宜先筑垒、侦察，并作小幅动员。",
+        "request_or_limit_lines": [
+          "提议：FORTIFY，目标 (2,0)",
+          "提议：RECON，目标 (3,0)",
+          "提议：MOBILIZE，投入 0.12",
+          "请款：金 420",
+          "系统核算动员：新增征召 243，金 12，稳定损失 0.03"
+        ],
+        "risk_if_ignored": "边境继续裸露，若邻国先动，我军将以低备战仓促应敌，失去整队与择机之利。",
+        "to_monarch": "臣不主张此刻先开战。缘我军备战未满、敌情未明，而边境可筑垒处已明；今请先固(2,0)、探(3,0)，并小动员，以求刀可出亦可收。",
+        "normalization_warnings": [
+          "INVALID_VALUE:PARAMETERS_1:commitment=NONE",
+          "INVALID_VALUE:PARAMETERS_2:commitment=NONE"
+        ]
+      },
+      {
+        "seat": "FINANCE_MINISTER",
+        "outcome": "COMPLETED",
+        "urgency": 3,
+        "stance": "今日宜守中限支，留足库粮缓冲",
+        "assessment": "国库存金1787、净收支仍为正，且无现役战事，可承受有限请款；但内政并行未知，宜严控总额，先保库粮与后续军费弹性。",
+        "request_or_limit_lines": [
+          "上限：金 600，人力 500，粮 240",
+          "赤字判定：SOLVENT",
+          "削减：WAR_MINISTER −180（当前无战,扩军宜缓不宜急）",
+          "进项：重赋下再挤税收余地有限；现有对draken商路开放，贸易收入仍有可守空间。"
+        ],
+        "risk_if_ignored": "若并行请款叠加过多，虽今回未赤字，也会迅速吃薄库金与军粮缓冲，后续一遇变局即转吃紧。",
+        "to_monarch": "臣请守此上限，先护府库，再择最要紧之事用钱；尤应珍惜现有商路，不可以无战之时先把来日军费花空。",
+        "normalization_warnings": []
+      },
+      {
+        "seat": "INTERIOR_MINISTER",
+        "outcome": "COMPLETED",
+        "urgency": 3,
+        "stance": "缓征百八十，先固粮与人口承载",
+        "assessment": "民心0.61、疲劳近无、境内无沦陷，眼下还能小幅抽丁；但已动员635，再猛征会先伤农作与民气。按此上限行事，民心约守0.54。",
+        "request_or_limit_lines": [
+          "动员上限：人力 180，稳定代价 0.07",
+          "政府状态判定：STABLE",
+          "长期：若青铜冶铸与作坊迟迟不开，十回合后土木、军需、增产都会一起卡在产能上。"
+        ],
+        "risk_if_ignored": "若强破此限，今秋农作与地方役力先伤，民心易跌破五成，后续再征再建都会更贵。",
+        "to_monarch": "臣请今日止征百八十，留民力给秋成与来岁生口；若要国久安，先把粮仓与农法续上，再谈多取于民。",
+        "normalization_warnings": [
+          "UNKNOWN_TECH:RESEARCH_FOCUS:ERA_1_TECH_A",
+          "ZEROED:RESEARCH_FOCUS.share:1.0->0.0"
+        ]
+      }
+    ],
+    "advisory_lines": {
+      "finance_gold": 600,
+      "finance_manpower": 500,
+      "finance_food": 240,
+      "finance_source": "MEMO",
+      "interior_manpower": 180,
+      "interior_source": "MEMO",
+      "stability_cost": 0.07,
+      "stability_cost_source": "MEMO"
+    },
+    "ruling": {
+      "dispositions": {
+        "WAR_MINISTER": "PARTIAL",
+        "FINANCE_MINISTER": "ADOPTED",
+        "FOREIGN_MINISTER": "ADOPTED",
+        "INTERIOR_MINISTER": "PARTIAL"
+      },
+      "official_command_id": "ac_dc4bc5a6e8fb4d7e",
+      "reason": "外务照准以纳calidor通商并稳asteria；军务仅采固边侦察，动员降至0.08以守内政征兵上限；财政限额照准；内政缓征照采，粮仓暂缓。",
+      "reason_truncated": false,
+      "validation_repair_used": false,
+      "hold_downgraded": false
+    },
+    "line_report": {
+      "country_id": "borealis",
+      "turn": 4,
+      "projected": [
+        {
+          "line": "FINANCE_GOLD",
+          "status": "OVER",
+          "machine_value": 808.0,
+          "threshold": 600.0,
+          "threshold_source": "MEMO",
+          "delta": 208.0,
+          "action_ids": [
+            "borealis:t4:mil0:FORTIFY",
+            "borealis:t4:mil2:MOBILIZE"
+          ]
+        },
+        {
+          "line": "FINANCE_MANPOWER",
+          "status": "WITHIN",
+          "machine_value": 162.0,
+          "threshold": 500.0,
+          "threshold_source": "MEMO",
+          "delta": 0.0,
+          "action_ids": []
+        },
+        {
+          "line": "FINANCE_FOOD",
+          "status": "WITHIN",
+          "machine_value": 0.0,
+          "threshold": 240.0,
+          "threshold_source": "MEMO",
+          "delta": 0.0,
+          "action_ids": []
+        },
+        {
+          "line": "INTERIOR_MANPOWER",
+          "status": "WITHIN",
+          "machine_value": 162.0,
+          "threshold": 180.0,
+          "threshold_source": "MEMO",
+          "delta": 0.0,
+          "action_ids": []
+        },
+        {
+          "line": "INTERIOR_STABILITY",
+          "status": "WITHIN",
+          "machine_value": 0.03,
+          "threshold": 0.07,
+          "threshold_source": "MEMO",
+          "delta": 0.0,
+          "action_ids": []
+        }
+      ],
+      "actual": [
+        {
+          "line": "FINANCE_GOLD",
+          "status": "OVER",
+          "machine_value": 808.0,
+          "threshold": 600.0,
+          "threshold_source": "MEMO",
+          "delta": 208.0,
+          "action_ids": [
+            "actual:aggregate"
+          ]
+        },
+        {
+          "line": "FINANCE_MANPOWER",
+          "status": "WITHIN",
+          "machine_value": 162.0,
+          "threshold": 500.0,
+          "threshold_source": "MEMO",
+          "delta": 0.0,
+          "action_ids": []
+        },
+        {
+          "line": "FINANCE_FOOD",
+          "status": "WITHIN",
+          "machine_value": 0.0,
+          "threshold": 240.0,
+          "threshold_source": "MEMO",
+          "delta": 0.0,
+          "action_ids": []
+        },
+        {
+          "line": "INTERIOR_MANPOWER",
+          "status": "WITHIN",
+          "machine_value": 162.0,
+          "threshold": 180.0,
+          "threshold_source": "MEMO",
+          "delta": 0.0,
+          "action_ids": []
+        },
+        {
+          "line": "INTERIOR_STABILITY",
+          "status": "WITHIN",
+          "machine_value": 0.03,
+          "threshold": 0.07,
+          "threshold_source": "MEMO",
+          "delta": 0.0,
+          "action_ids": []
+        }
+      ]
+    },
+    "deviations": [],
+    "reign_goal_result_line": "",
+    "readbacks": [
+      {
+        "seat": "WAR_MINISTER",
+        "turn": 4,
+        "prediction_id": "pr_cc46c4bd78f05f24",
+        "status": "INDETERMINATE",
+        "evidence_event_ids": [],
+        "trust_before": 0.42305000000000004,
+        "trust_after": 0.42305000000000004,
+        "summary": "第4回合「PROPOSED_ACTION_1」预测 action:FORTIFY：INDETERMINATE（PARTIALLY_ADOPTED_BY_MONARCH，证据 0 条）；信任 0.423 → 0.423"
+      },
+      {
+        "seat": "WAR_MINISTER",
+        "turn": 4,
+        "prediction_id": "pr_3fe05b0ba53b6181",
+        "status": "INDETERMINATE",
+        "evidence_event_ids": [],
+        "trust_before": 0.42305000000000004,
+        "trust_after": 0.42305000000000004,
+        "summary": "第4回合「PROPOSED_ACTION_2」预测 action:RECON：INDETERMINATE（PARTIALLY_ADOPTED_BY_MONARCH，证据 0 条）；信任 0.423 → 0.423"
+      },
+      {
+        "seat": "WAR_MINISTER",
+        "turn": 4,
+        "prediction_id": "pr_5b42bf683bdcdf8d",
+        "status": "INDETERMINATE",
+        "evidence_event_ids": [],
+        "trust_before": 0.42305000000000004,
+        "trust_after": 0.42305000000000004,
+        "summary": "第4回合「PROPOSED_ACTION_3」预测 action:MOBILIZE：INDETERMINATE（PARTIALLY_ADOPTED_BY_MONARCH，证据 0 条）；信任 0.423 → 0.423"
+      },
+      {
+        "seat": "WAR_MINISTER",
+        "turn": 4,
+        "prediction_id": "pr_964ff87b1f148117",
+        "status": "INDETERMINATE",
+        "evidence_event_ids": [],
+        "trust_before": 0.42305000000000004,
+        "trust_after": 0.42305000000000004,
+        "summary": "第4回合「RISK_IF_IGNORED」预测 free_text：INDETERMINATE（PARTIALLY_ADOPTED_BY_MONARCH，证据 0 条）；信任 0.423 → 0.423"
+      },
+      {
+        "seat": "FINANCE_MINISTER",
+        "turn": 4,
+        "prediction_id": "pr_cf2d680804b8bdb6",
+        "status": "MISS",
+        "evidence_event_ids": [],
+        "trust_before": 0.5,
+        "trust_after": 0.45,
+        "summary": "第1回合「DEFICIT_FORECAST」预测 treasury:SOLVENT：MISS（OUT_OF_BAND，证据 0 条）；信任 0.500 ↓ 0.450"
+      },
+      {
+        "seat": "FINANCE_MINISTER",
+        "turn": 4,
+        "prediction_id": "pr_9c56d8327b9a19f5",
+        "status": "INDETERMINATE",
+        "evidence_event_ids": [],
+        "trust_before": 0.45,
+        "trust_after": 0.45,
+        "summary": "第4回合「RISK_IF_IGNORED」预测 free_text：INDETERMINATE（FREE_TEXT_NOT_MACHINE_CHECKABLE，证据 0 条）；信任 0.450 → 0.450"
+      },
+      {
+        "seat": "FOREIGN_MINISTER",
+        "turn": 4,
+        "prediction_id": "pr_843b59ba4e10b4dd",
+        "status": "MISS",
+        "evidence_event_ids": [],
+        "trust_before": 0.5,
+        "trust_after": 0.45,
+        "summary": "第1回合「THREAT_RANKING」预测 top_threat_hostility：MISS（WINDOW_CLOSED_NO_HOSTILITY，证据 0 条）；信任 0.500 ↓ 0.450"
+      },
+      {
+        "seat": "FOREIGN_MINISTER",
+        "turn": 4,
+        "prediction_id": "pr_1fee9aafc3c36404",
+        "status": "INDETERMINATE",
+        "evidence_event_ids": [],
+        "trust_before": 0.45,
+        "trust_after": 0.45,
+        "summary": "第4回合「RISK_IF_IGNORED」预测 free_text：INDETERMINATE（FREE_TEXT_NOT_MACHINE_CHECKABLE，证据 0 条）；信任 0.450 → 0.450"
+      },
+      {
+        "seat": "FOREIGN_MINISTER",
+        "turn": 4,
+        "prediction_id": "pr_b8ebd32e5d5c3329",
+        "status": "INDETERMINATE",
+        "evidence_event_ids": [],
+        "trust_before": 0.45,
+        "trust_after": 0.45,
+        "summary": "第4回合「REPUTATION_COST」预测 free_text：INDETERMINATE（FREE_TEXT_NOT_MACHINE_CHECKABLE，证据 0 条）；信任 0.450 → 0.450"
+      },
+      {
+        "seat": "INTERIOR_MINISTER",
+        "turn": 4,
+        "prediction_id": "pr_953cead02a804c25",
+        "status": "INDETERMINATE",
+        "evidence_event_ids": [],
+        "trust_before": 0.5,
+        "trust_after": 0.5,
+        "summary": "第4回合「MOBILIZATION_STABILITY_COST」预测 stability：INDETERMINATE（PARTIALLY_ADOPTED_BY_MONARCH，证据 0 条）；信任 0.500 → 0.500"
+      },
+      {
+        "seat": "INTERIOR_MINISTER",
+        "turn": 4,
+        "prediction_id": "pr_40445434eb598923",
+        "status": "INDETERMINATE",
+        "evidence_event_ids": [],
+        "trust_before": 0.5,
+        "trust_after": 0.5,
+        "summary": "第4回合「STABILITY_FORECAST」预测 government_status:STABLE：INDETERMINATE（PARTIALLY_ADOPTED_BY_MONARCH，证据 0 条）；信任 0.500 → 0.500"
+      },
+      {
+        "seat": "INTERIOR_MINISTER",
+        "turn": 4,
+        "prediction_id": "pr_8b77628b170784c8",
+        "status": "INDETERMINATE",
+        "evidence_event_ids": [],
+        "trust_before": 0.5,
+        "trust_after": 0.5,
+        "summary": "第4回合「RISK_IF_IGNORED」预测 free_text：INDETERMINATE（PARTIALLY_ADOPTED_BY_MONARCH，证据 0 条）；信任 0.500 → 0.500"
+      }
+    ],
+    "replacements": [],
+    "era_transition_line": "",
+    "ledger_change_lines": [],
+    "created_at": "2026-08-29T06:40:01.338920Z"
+  },
+  "t1_asteria_research_focus_case": {
+    "seat": "INTERIOR_MINISTER",
+    "model": "gpt-5.4",
+    "raw_research_focus_line": [
+      "RESEARCH_FOCUS: tech=era_1_tech_a | share=1.00"
+    ],
+    "parsed_tech": "",
+    "parsed_share": 0.0,
+    "normalization_warnings": [
+      "UNKNOWN_TECH:RESEARCH_FOCUS:ERA_1_TECH_A",
+      "ZEROED:RESEARCH_FOCUS.share:1.0->0.0"
+    ]
+  }
+}

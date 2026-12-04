@@ -1,0 +1,183 @@
+# WarAgent v2.0 第二步 · classical 世界层旋钮（A 侧独占）
+#
+# 本文件的顶层 key 与 manifest.yaml **不得重名**：同一个 key 在两个文件里都出现
+# 即加载报错（不后赢），错误行会同时点名两个文件和那个 key。
+#
+# A6 已完成世界层调平；每个现值与校准锚点见 docs/BALANCE_LEDGER.md。
+
+# §5.5：封锁目标投影最多列几个。属世界层旋钮，因此写在 world.yaml。
+max_blockade_targets_listed: 5
+
+# D-212：君主拨付倍率。UNSTATED 与 PARTIAL 同档；REJECTED 在契约中定义为 0。
+works_grant_factor_adopted: 1.0
+works_grant_factor_partial: 0.5
+
+# ---------------------------------------------------------------- clamp 表
+# §2.4：必须声明**全部 14 个** ModifierKind，缺一即加载报错。
+# 顺序与 ModifierKind 的声明顺序一致，方便逐项对读。
+clamps:
+  FOOD_YIELD:
+    min: 0.0
+    max: 80.0
+  INDUSTRY_YIELD:
+    min: 0.0
+    max: 40.0
+  GOLD_YIELD:
+    min: 0.0
+    max: 30.0
+  TAX_RATE:
+    min: 0.0
+    max: 2.0
+  TRADE_ROUTE_VALUE:
+    min: 0.0
+    max: 500.0
+  POPULATION_GROWTH:
+    min: 0.0
+    max: 0.05
+  POPULATION_CAP:
+    min: 100.0
+    max: 12000.0
+  MOBILIZATION_CEILING:
+    min: 0.0
+    max: 2.0
+  CONSTRUCTION_SPEED:
+    min: 0.25
+    max: 3.0
+  RESEARCH_RATE:
+    min: 0.25
+    max: 3.0
+  SUPPLY_RANGE:
+    min: 0.25
+    max: 10.0
+  FORTIFICATION:
+    min: 1.0
+    max: 2.0
+  # —— 以下两个 kind 本步**不接线**（§2.4）。它们必须在 clamp 表里占位，
+  # 否则第三步接线时没人知道这两道门锁在哪儿；但绝不得出现在任何设施的
+  # modifiers 里——出现即加载报错。
+  STABILITY_DRIFT:
+    min: -0.20
+    max: 0.20
+  DIPLOMATIC_ACCEPTANCE:
+    min: 0.0
+    max: 2.0
+
+# ------------------------------------------------------------ 地形基础产出
+# 六种地形全部列齐，每种四个键均**必填**（值可为 ~）。漏写任一键即报错，
+# 不会静默当 0：一个忘写的地形静默变荒地，要到调平期才能被发现。
+#
+# 注：STRATEGIC 不在此列——战略资源不是地形派生量，而是写在地图上的地理常量
+# （CellState.resource）。
+terrain_profile:
+  PLAINS:
+    food: 42.0
+    industry: 3.0
+    gold: 1.5
+    facility_slots: 2
+  FOREST:
+    food: 34.0
+    industry: 2.5
+    gold: 1.0
+    facility_slots: 1
+  HILLS:
+    food: 24.0
+    industry: 4.0
+    gold: 1.75
+    facility_slots: 1
+  MOUNTAINS:
+    food: 12.0
+    industry: 1.5
+    gold: 0.75
+    facility_slots: 1
+  URBAN:
+    food: 20.0
+    industry: 8.0
+    gold: 4.0
+    facility_slots: 3
+  COASTAL:
+    food: 40.0
+    industry: 3.5
+    gold: 2.5
+    facility_slots: 2
+
+# ---------------------------------------------------------------- 设施
+# 五种设施的建造代价与效果。效果一律走修正栈（source=FACILITY），不得直接改引擎。
+# modifiers 在 A4 落地时填；现在留空映射，表示「有这个设施，但尚未接效果」。
+facilities:
+  GRANARY:
+    build_years: 5.0
+    gold_cost: 160
+    industry_cost: 60
+    modifiers:
+      FOOD_YIELD: {mul: 1.20}
+      POPULATION_CAP: {mul: 1.15}
+  WORKSHOP:
+    build_years: 6.0
+    gold_cost: 200
+    industry_cost: 72
+    modifiers:
+      INDUSTRY_YIELD: {mul: 1.25}
+  FORTRESS:
+    build_years: 8.0
+    gold_cost: 300
+    industry_cost: 96
+    modifiers:
+      FORTIFICATION: {mul: 1.20}
+  ROAD:
+    build_years: 4.0
+    gold_cost: 120
+    industry_cost: 40
+    modifiers:
+      SUPPLY_RANGE: {mul: 1.15}
+  MARKET:
+    build_years: 5.0
+    gold_cost: 180
+    industry_cost: 60
+    modifiers:
+      GOLD_YIELD: {mul: 1.15}
+      TRADE_ROUTE_VALUE: {mul: 1.20}
+
+# ---------------------------------------------------------------- 人口（§七）
+# 数值全部 ~ 直到 A6。任一必需值为空 → 人口层整体 no-op（不报错、不猜数）。
+#
+# base_growth_per_year 的目标区间是 1.5%–3%，**明显快于史实**，这是有意的：
+# 它让「养民」成为与征服并列的可行路线（文档 A §7.5）。向下一侧（饥荒、战损）
+# 仍按史实量级，不对称是刻意的。BALANCE_LEDGER 里这两行必须写明这一点。
+population:
+  base_growth_per_year: 0.03
+  food_per_capita_per_year: 0.01
+  unrest_growth_penalty: 0.80
+  famine_loss_max_per_year: 0.12
+  migration_share: 0.40
+  war_loss_per_year: 0.08
+  # 承载上限必须与增长率同步抬高，否则更快的增长只会更快撞天花板。
+  # A6 把「末期人口 ÷ 承载上限」控在 0.6–0.85。
+  cap_per_terrain:
+    PLAINS: 6000.0
+    FOREST: 5200.0
+    HILLS: 4700.0
+    MOUNTAINS: 3800.0
+    URBAN: 10500.0
+    COASTAL: 6600.0
+
+# 建设层（文档 A §八）。A4 只接管道，数值 A6 填。
+# 工期锚点：一局 50–80 年，单座工期 3–8 年，目标一局能盖 4–8 座（§8.5）。
+# 早期草案的「十年以上」是史实量级，但在 50 年一局里只够盖三四座、还全挤在
+# 后半局，建设线会没有存在感——同属「游戏性优先于史实」，台账须写明偏离理由。
+# 注意：工期是**时长**，换算走 turns_for() 而不是 per_turn()；classical 的
+# turn_span_years 恰好是 1.0，所以用错方向在本包里完全测不出来。
+construction:
+  facility_damage_chance_per_year: 0.04
+  order_interrupt_chance_per_year: 0.08
+
+# 贸易层（文档 A §九）。A5 只接管道，数值 A6 填。
+# 标定锚点（§9.4）：关税与商业税应占财政收入一到三成；海上封锁要让依赖贸易的
+# 国家失血一到两成。低于一成，说明商路没分量、封锁也就成了摆设。
+# [D-A5-02] 不设「条约加成」旋钮：条约是必要条件不是加成因子，开包后一对国家
+# 最多一条路线，条约数已由路线数承载，再加共线因子 A6 无从分别标定。
+# [D-A5-03] OPEN=1.0 与 SEVERED=0 是定义不是旋钮（SEVERED 当回合即移出
+# trade_routes，走不到收入公式），故三态里只有 BLOCKADED 一档占位。
+trade:
+  base_route_value: 30.0
+  length_factor_per_step: 0.015
+  blockaded_income_factor: 0.35

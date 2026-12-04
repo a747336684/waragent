@@ -1,0 +1,87 @@
+# B 侧测试夹具规则包 · 科技与时代。**数值已填，仅供测试。**
+#
+# 每个数都是为了摧一条具体行为而选的，不是随手填的平衡值：
+#
+#   * ``t_b1`` 价 4，``t_a1`` 价 10：每回合投 6 点时，第一回合能成 t_b1 并剩 2 点，
+#     第二回合才成 t_a1——一回合只能成一门（D-171）与溢出结转两条行为一起被验。
+#   * ``e2.min_years: 5`` 配上 manifest 的 ``turn_span_years: 2.0``：
+#     ``turns_for(5, span=2) = ceil(2.5) = 3`` 回合。若哪处忘了换算，这个 3 会变成 5。
+#   * ``e3`` 只要 ``t_a2``（e2 的科技）：验「一回合只跃一级」——即使 e3 的条件也已满足，
+#     一回合也只能从 e1 跃到 e2，不得连跳。
+#   * ``t_x1`` 故意 **不填价**：验「未定价的科技不进可研清单、被指为方向时降级并
+#     报一条告警」（D-170），而不是抛异常。
+#   * 追赶三旋钮均已填：口径为线性——``add = 2.0 × behind``，``mul = 1 + 0.25 × behind``，
+#     ``behind`` 先被 ``max_eras_behind: 3`` 夹住。
+
+default_focus: t_a1
+research_gold_per_point: 10.0
+
+research_catchup:
+  add_per_era_behind: 2.0
+  mul_per_era_behind: 0.25
+  max_eras_behind: 3
+
+eras:
+  - id: e1
+    order: 1
+    unlock_requires:
+      techs: []
+      min_years: ~
+    modifiers:
+      - kind: INDUSTRY_YIELD
+        add: 2.0
+
+  - id: e2
+    order: 2
+    unlock_requires:
+      techs: [t_a1, t_b1]
+      min_years: 5.0
+    modifiers:
+      - kind: RESEARCH_RATE
+        mul: 1.5
+
+  - id: e3
+    order: 3
+    unlock_requires:
+      techs: [t_a2]
+      min_years: ~
+    modifiers: [~]
+
+techs:
+  - id: t_a1
+    era: e1
+    prereqs: []
+    cost: 10.0
+    tags: []
+    unlocks: []
+    modifiers:
+      - kind: RESEARCH_RATE
+        add: 1.0
+
+  - id: t_b1
+    era: e1
+    prereqs: []
+    cost: 4.0
+    tags: [military]
+    unlocks: []
+    modifiers:
+      - kind: FORTIFICATION
+        mul: 1.2
+
+  - id: t_a2
+    era: e2
+    prereqs: [t_a1]
+    cost: 8.0
+    tags: []
+    unlocks: []
+    modifiers:
+      - kind: FOOD_YIELD
+        add: 1.0
+
+  - id: t_x1
+    era: e1
+    prereqs: []
+    cost: ~
+    tags: []
+    unlocks: []
+    modifiers: [~]

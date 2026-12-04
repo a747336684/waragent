@@ -1,0 +1,2935 @@
+{
+  "scenario_id": "frontend_hex_1101_4x3",
+  "random_seed": 1101,
+  "name": "六边形小规模",
+  "description": "六边形生长生成（§25.2-25.4）：4 国 / 11 地区，种子 1101。",
+  "max_turns": 20,
+  "countries": [
+    {
+      "id": "asteria",
+      "name": "Asteria",
+      "color": "#4A6FA5",
+      "treasury": 3292,
+      "food_stock": 961,
+      "industry": 0.77,
+      "stability": 0.69,
+      "war_exhaustion": 0,
+      "diplomatic_reputation": 0.75,
+      "manpower_available": 3192,
+      "military_quality": 0.8,
+      "logistics_capacity": 3,
+      "capital_region_id": "asteria_r1",
+      "persona": {
+        "risk_tolerance": 0.36,
+        "diplomatic_style": "cooperative",
+        "aggression": 0.39,
+        "honor_commitments": 0.42
+      },
+      "advisories": [
+        "优先保障首都与核心地区的安全，任何行动都不应让本土防线出现空档",
+        "国力不足时先积累资源、修整军队，避免过早卷入全面战争",
+        "当收益明确且代价可以承受时，果断夺取相邻的高价值地区",
+        "联合其他国家制衡持续扩张的强国，不要独自面对最强对手",
+        "用同盟、互不侵犯与和约降低被单独攻击的风险",
+        "战争目标一旦达成就及时议和，不要把有限战争拖成无止境消耗",
+        "持续关注终局计分：领土格数与国库/粮食都会折算成分数"
+      ],
+      "discouraged_actions": [
+        "不建议放弃首都，或接受任何使本国沦为附庸的条件",
+        "不建议在没有对等补偿的情况下割让核心地区",
+        "不建议同时与两个及以上国家开战",
+        "不建议在缺乏明确战略收益时发动战争",
+        "不建议背弃已签署的条约与同盟义务",
+        "不建议在国库或粮食濒临枯竭时维持全面动员",
+        "不建议在战争已明显无法取胜时拒绝一切和谈"
+      ],
+      "readiness": 0.56,
+      "morale": 0.76
+    },
+    {
+      "id": "borealis",
+      "name": "Borealis",
+      "color": "#8B5CF6",
+      "treasury": 3366,
+      "food_stock": 982,
+      "industry": 0.8,
+      "stability": 0.61,
+      "war_exhaustion": 0,
+      "diplomatic_reputation": 0.68,
+      "manpower_available": 3266,
+      "military_quality": 0.81,
+      "logistics_capacity": 3.1,
+      "capital_region_id": "borealis_r1",
+      "persona": {
+        "risk_tolerance": 0.63,
+        "diplomatic_style": "opportunistic",
+        "aggression": 0.53,
+        "honor_commitments": 0.72
+      },
+      "advisories": [
+        "优先保障首都与核心地区的安全，任何行动都不应让本土防线出现空档",
+        "国力不足时先积累资源、修整军队，避免过早卷入全面战争",
+        "当收益明确且代价可以承受时，果断夺取相邻的高价值地区",
+        "联合其他国家制衡持续扩张的强国，不要独自面对最强对手",
+        "用同盟、互不侵犯与和约降低被单独攻击的风险",
+        "战争目标一旦达成就及时议和，不要把有限战争拖成无止境消耗",
+        "持续关注终局计分：领土格数与国库/粮食都会折算成分数"
+      ],
+      "discouraged_actions": [
+        "不建议放弃首都，或接受任何使本国沦为附庸的条件",
+        "不建议在没有对等补偿的情况下割让核心地区",
+        "不建议同时与两个及以上国家开战",
+        "不建议在缺乏明确战略收益时发动战争",
+        "不建议背弃已签署的条约与同盟义务",
+        "不建议在国库或粮食濒临枯竭时维持全面动员",
+        "不建议在战争已明显无法取胜时拒绝一切和谈"
+      ],
+      "readiness": 0.73,
+      "morale": 0.52
+    },
+    {
+      "id": "calidor",
+      "name": "Calidor",
+      "color": "#F59E0B",
+      "treasury": 2682,
+      "food_stock": 795,
+      "industry": 0.49,
+      "stability": 0.6,
+      "war_exhaustion": 0,
+      "diplomatic_reputation": 0.86,
+      "manpower_available": 2582,
+      "military_quality": 0.67,
+      "logistics_capacity": 2.5,
+      "capital_region_id": "calidor_r1",
+      "persona": {
+        "risk_tolerance": 0.64,
+        "diplomatic_style": "pragmatic",
+        "aggression": 0.43,
+        "honor_commitments": 0.5
+      },
+      "advisories": [
+        "优先保障首都与核心地区的安全，任何行动都不应让本土防线出现空档",
+        "国力不足时先积累资源、修整军队，避免过早卷入全面战争",
+        "当收益明确且代价可以承受时，果断夺取相邻的高价值地区",
+        "联合其他国家制衡持续扩张的强国，不要独自面对最强对手",
+        "用同盟、互不侵犯与和约降低被单独攻击的风险",
+        "战争目标一旦达成就及时议和，不要把有限战争拖成无止境消耗",
+        "持续关注终局计分：领土格数与国库/粮食都会折算成分数"
+      ],
+      "discouraged_actions": [
+        "不建议放弃首都，或接受任何使本国沦为附庸的条件",
+        "不建议在没有对等补偿的情况下割让核心地区",
+        "不建议同时与两个及以上国家开战",
+        "不建议在缺乏明确战略收益时发动战争",
+        "不建议背弃已签署的条约与同盟义务",
+        "不建议在国库或粮食濒临枯竭时维持全面动员",
+        "不建议在战争已明显无法取胜时拒绝一切和谈"
+      ],
+      "readiness": 0.77,
+      "morale": 0.59
+    },
+    {
+      "id": "draken",
+      "name": "Draken",
+      "color": "#DC2626",
+      "treasury": 2956,
+      "food_stock": 870,
+      "industry": 0.62,
+      "stability": 0.71,
+      "war_exhaustion": 0,
+      "diplomatic_reputation": 0.63,
+      "manpower_available": 2856,
+      "military_quality": 0.73,
+      "logistics_capacity": 2.7,
+      "capital_region_id": "draken_r1",
+      "persona": {
+        "risk_tolerance": 0.57,
+        "diplomatic_style": "aggressive",
+        "aggression": 0.38,
+        "honor_commitments": 0.68
+      },
+      "advisories": [
+        "优先保障首都与核心地区的安全，任何行动都不应让本土防线出现空档",
+        "国力不足时先积累资源、修整军队，避免过早卷入全面战争",
+        "当收益明确且代价可以承受时，果断夺取相邻的高价值地区",
+        "联合其他国家制衡持续扩张的强国，不要独自面对最强对手",
+        "用同盟、互不侵犯与和约降低被单独攻击的风险",
+        "战争目标一旦达成就及时议和，不要把有限战争拖成无止境消耗",
+        "持续关注终局计分：领土格数与国库/粮食都会折算成分数"
+      ],
+      "discouraged_actions": [
+        "不建议放弃首都，或接受任何使本国沦为附庸的条件",
+        "不建议在没有对等补偿的情况下割让核心地区",
+        "不建议同时与两个及以上国家开战",
+        "不建议在缺乏明确战略收益时发动战争",
+        "不建议背弃已签署的条约与同盟义务",
+        "不建议在国库或粮食濒临枯竭时维持全面动员",
+        "不建议在战争已明显无法取胜时拒绝一切和谈"
+      ],
+      "readiness": 0.5,
+      "morale": 0.55
+    }
+  ],
+  "regions": [
+    {
+      "id": "asteria_r1",
+      "name": "Asteria 首都区",
+      "owner_country_id": "asteria",
+      "controller_country_id": "asteria",
+      "population": 1219,
+      "food_output": 142,
+      "industrial_output": 204,
+      "terrain": "URBAN",
+      "fortification_level": 1,
+      "infrastructure": 0.76,
+      "neighbors": [
+        "asteria_r3",
+        "calidor_r2",
+        "calidor_r3"
+      ],
+      "geometry": [
+        [
+          -140.29611541307906,
+          -153
+        ],
+        [
+          -140.29611541307904,
+          -171
+        ],
+        [
+          -124.70765814495917,
+          -198
+        ],
+        [
+          -109.11920087683927,
+          -207
+        ],
+        [
+          -93.53074360871938,
+          -198
+        ],
+        [
+          -62.35382907247957,
+          -144
+        ],
+        [
+          -46.76537180435968,
+          -117
+        ],
+        [
+          -46.76537180435968,
+          -99
+        ],
+        [
+          -62.35382907247957,
+          -72
+        ],
+        [
+          -77.94228634059948,
+          -45
+        ],
+        [
+          -93.53074360871938,
+          -36
+        ],
+        [
+          -109.11920087683927,
+          -45
+        ],
+        [
+          -124.70765814495917,
+          -72
+        ]
+      ],
+      "hex_center": [
+        -1,
+        -4
+      ],
+      "hex_cells": [
+        [
+          -1,
+          -3
+        ],
+        [
+          -1,
+          -4
+        ],
+        [
+          -1,
+          -5
+        ],
+        [
+          -1,
+          -6
+        ],
+        [
+          -2,
+          -2
+        ],
+        [
+          -2,
+          -3
+        ],
+        [
+          0,
+          -4
+        ],
+        [
+          0,
+          -5
+        ],
+        [
+          0,
+          -6
+        ],
+        [
+          0,
+          -7
+        ]
+      ],
+      "border_features": {
+        "calidor_r3": [
+          "海岸走廊"
+        ]
+      }
+    },
+    {
+      "id": "asteria_r2",
+      "name": "Asteria 领区 2",
+      "owner_country_id": "asteria",
+      "controller_country_id": "asteria",
+      "population": 665,
+      "food_output": 179,
+      "industrial_output": 87,
+      "terrain": "MOUNTAINS",
+      "fortification_level": 0,
+      "infrastructure": 0.75,
+      "neighbors": [
+        "asteria_r3",
+        "draken_r2"
+      ],
+      "geometry": [
+        [
+          -77.94228634059948,
+          -207
+        ],
+        [
+          -77.94228634059947,
+          -225
+        ],
+        [
+          -62.35382907247958,
+          -234
+        ],
+        [
+          -31.176914536239785,
+          -234
+        ],
+        [
+          -15.588457268119885,
+          -225
+        ],
+        [
+          31.176914536239785,
+          -198
+        ],
+        [
+          62.353829072479584,
+          -144
+        ],
+        [
+          62.353829072479584,
+          -126
+        ],
+        [
+          46.765371804359695,
+          -99
+        ],
+        [
+          31.1769145362398,
+          -90
+        ],
+        [
+          15.588457268119903,
+          -99
+        ],
+        [
+          -46.765371804359695,
+          -153
+        ]
+      ],
+      "hex_center": [
+        3,
+        -6
+      ],
+      "hex_cells": [
+        [
+          2,
+          -6
+        ],
+        [
+          2,
+          -7
+        ],
+        [
+          2,
+          -8
+        ],
+        [
+          3,
+          -4
+        ],
+        [
+          3,
+          -6
+        ],
+        [
+          3,
+          -7
+        ],
+        [
+          3,
+          -8
+        ],
+        [
+          4,
+          -5
+        ],
+        [
+          4,
+          -6
+        ],
+        [
+          4,
+          -7
+        ]
+      ],
+      "border_features": {}
+    },
+    {
+      "id": "asteria_r3",
+      "name": "Asteria 领区 3",
+      "owner_country_id": "asteria",
+      "controller_country_id": "asteria",
+      "population": 643,
+      "food_output": 121,
+      "industrial_output": 95,
+      "terrain": "PLAINS",
+      "fortification_level": 0,
+      "infrastructure": 0.66,
+      "neighbors": [
+        "asteria_r1",
+        "asteria_r2",
+        "calidor_r2",
+        "draken_r2"
+      ],
+      "geometry": [
+        [
+          -62.353829072479584,
+          -90
+        ],
+        [
+          -62.35382907247958,
+          -144
+        ],
+        [
+          -46.76537180435968,
+          -153
+        ],
+        [
+          15.588457268119903,
+          -153
+        ],
+        [
+          31.176914536239803,
+          -144
+        ],
+        [
+          31.176914536239803,
+          -126
+        ],
+        [
+          31.176914536239785,
+          -72
+        ],
+        [
+          15.588457268119896,
+          -45
+        ],
+        [
+          1.102182119232618e-15,
+          -36
+        ],
+        [
+          -31.17691453623979,
+          -36
+        ],
+        [
+          -46.76537180435969,
+          -45
+        ],
+        [
+          -62.353829072479584,
+          -72
+        ]
+      ],
+      "hex_center": [
+        1,
+        -4
+      ],
+      "hex_cells": [
+        [
+          0,
+          -2
+        ],
+        [
+          0,
+          -3
+        ],
+        [
+          1,
+          -2
+        ],
+        [
+          1,
+          -3
+        ],
+        [
+          1,
+          -4
+        ],
+        [
+          1,
+          -5
+        ],
+        [
+          2,
+          -3
+        ],
+        [
+          2,
+          -4
+        ],
+        [
+          2,
+          -5
+        ],
+        [
+          3,
+          -5
+        ]
+      ],
+      "border_features": {}
+    },
+    {
+      "id": "borealis_r1",
+      "name": "Borealis 首都区",
+      "owner_country_id": "borealis",
+      "controller_country_id": "borealis",
+      "population": 1189,
+      "food_output": 120,
+      "industrial_output": 176,
+      "terrain": "URBAN",
+      "fortification_level": 1,
+      "infrastructure": 0.73,
+      "neighbors": [
+        "borealis_r2"
+      ],
+      "geometry": [
+        [
+          109.11920087683926,
+          153
+        ],
+        [
+          124.70765814495914,
+          126
+        ],
+        [
+          140.29611541307904,
+          99
+        ],
+        [
+          155.88457268119896,
+          72
+        ],
+        [
+          171.47302994931886,
+          63
+        ],
+        [
+          187.06148721743875,
+          72
+        ],
+        [
+          202.64994448555865,
+          99
+        ],
+        [
+          202.64994448555865,
+          117
+        ],
+        [
+          187.06148721743875,
+          144
+        ],
+        [
+          171.47302994931883,
+          171
+        ],
+        [
+          155.88457268119893,
+          180
+        ],
+        [
+          124.70765814495915,
+          180
+        ],
+        [
+          109.11920087683926,
+          171
+        ]
+      ],
+      "hex_center": [
+        3,
+        5
+      ],
+      "hex_cells": [
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ]
+      ],
+      "border_features": {}
+    },
+    {
+      "id": "borealis_r2",
+      "name": "Borealis 领区 2",
+      "owner_country_id": "borealis",
+      "controller_country_id": "borealis",
+      "population": 849,
+      "food_output": 127,
+      "industrial_output": 99,
+      "terrain": "HILLS",
+      "fortification_level": 0,
+      "infrastructure": 0.57,
+      "neighbors": [
+        "borealis_r1",
+        "draken_r1",
+        "draken_r3"
+      ],
+      "geometry": [
+        [
+          62.35382907247957,
+          72
+        ],
+        [
+          124.70765814495915,
+          36
+        ],
+        [
+          155.88457268119893,
+          36
+        ],
+        [
+          171.47302994931883,
+          45
+        ],
+        [
+          171.47302994931883,
+          63
+        ],
+        [
+          155.88457268119896,
+          90
+        ],
+        [
+          140.29611541307906,
+          117
+        ],
+        [
+          124.70765814495915,
+          126
+        ],
+        [
+          93.53074360871938,
+          126
+        ],
+        [
+          77.94228634059948,
+          117
+        ],
+        [
+          62.35382907247957,
+          90
+        ]
+      ],
+      "hex_center": [
+        2,
+        3
+      ],
+      "hex_cells": [
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "border_features": {}
+    },
+    {
+      "id": "calidor_r1",
+      "name": "Calidor 首都区",
+      "owner_country_id": "calidor",
+      "controller_country_id": "calidor",
+      "population": 1071,
+      "food_output": 145,
+      "industrial_output": 180,
+      "terrain": "URBAN",
+      "fortification_level": 1,
+      "infrastructure": 0.69,
+      "neighbors": [
+        "calidor_r2",
+        "calidor_r3"
+      ],
+      "geometry": [
+        [
+          -109.11920087683927,
+          153
+        ],
+        [
+          -109.11920087683926,
+          99
+        ],
+        [
+          -93.53074360871936,
+          72
+        ],
+        [
+          -77.94228634059947,
+          63
+        ],
+        [
+          -62.35382907247957,
+          72
+        ],
+        [
+          -15.588457268119903,
+          99
+        ],
+        [
+          -15.588457268119903,
+          117
+        ],
+        [
+          -46.76537180435967,
+          171
+        ],
+        [
+          -62.35382907247956,
+          180
+        ],
+        [
+          -93.53074360871938,
+          180
+        ],
+        [
+          -109.11920087683927,
+          171
+        ]
+      ],
+      "hex_center": [
+        -4,
+        5
+      ],
+      "hex_cells": [
+        [
+          -3,
+          4
+        ],
+        [
+          -4,
+          3
+        ],
+        [
+          -4,
+          4
+        ],
+        [
+          -4,
+          5
+        ],
+        [
+          -5,
+          4
+        ],
+        [
+          -5,
+          5
+        ],
+        [
+          -5,
+          6
+        ],
+        [
+          -6,
+          6
+        ]
+      ],
+      "border_features": {
+        "calidor_r3": [
+          "海岸走廊"
+        ]
+      }
+    },
+    {
+      "id": "calidor_r2",
+      "name": "Calidor 领区 2",
+      "owner_country_id": "calidor",
+      "controller_country_id": "calidor",
+      "population": 812,
+      "food_output": 153,
+      "industrial_output": 103,
+      "terrain": "FOREST",
+      "fortification_level": 0,
+      "infrastructure": 0.73,
+      "neighbors": [
+        "asteria_r1",
+        "asteria_r3",
+        "calidor_r1",
+        "calidor_r3",
+        "draken_r2",
+        "draken_r3"
+      ],
+      "geometry": [
+        [
+          -93.53074360871936,
+          -36
+        ],
+        [
+          -77.94228634059947,
+          -63
+        ],
+        [
+          -62.35382907247958,
+          -72
+        ],
+        [
+          -46.76537180435968,
+          -63
+        ],
+        [
+          31.176914536239796,
+          72
+        ],
+        [
+          31.176914536239796,
+          90
+        ],
+        [
+          15.588457268119896,
+          117
+        ],
+        [
+          -1.0658141036401503e-14,
+          144
+        ],
+        [
+          -15.588457268119905,
+          153
+        ],
+        [
+          -31.176914536239803,
+          144
+        ],
+        [
+          -93.53074360871936,
+          -18
+        ]
+      ],
+      "hex_center": [
+        -2,
+        2
+      ],
+      "hex_cells": [
+        [
+          -1,
+          -2
+        ],
+        [
+          -1,
+          3
+        ],
+        [
+          -2,
+          -1
+        ],
+        [
+          -2,
+          0
+        ],
+        [
+          -2,
+          1
+        ],
+        [
+          -2,
+          2
+        ],
+        [
+          -2,
+          3
+        ],
+        [
+          -2,
+          4
+        ],
+        [
+          -3,
+          5
+        ]
+      ],
+      "border_features": {
+        "draken_r2": [
+          "密林屏障"
+        ],
+        "calidor_r3": [
+          "海岸走廊"
+        ]
+      }
+    },
+    {
+      "id": "calidor_r3",
+      "name": "Calidor 领区 3",
+      "owner_country_id": "calidor",
+      "controller_country_id": "calidor",
+      "population": 842,
+      "food_output": 175,
+      "industrial_output": 95,
+      "terrain": "COASTAL",
+      "fortification_level": 0,
+      "infrastructure": 0.55,
+      "neighbors": [
+        "asteria_r1",
+        "calidor_r1",
+        "calidor_r2"
+      ],
+      "geometry": [
+        [
+          -140.29611541307906,
+          -45
+        ],
+        [
+          -140.29611541307904,
+          -63
+        ],
+        [
+          -124.70765814495915,
+          -72
+        ],
+        [
+          -109.11920087683926,
+          -63
+        ],
+        [
+          -31.176914536239792,
+          72
+        ],
+        [
+          -31.176914536239792,
+          90
+        ],
+        [
+          -46.76537180435969,
+          99
+        ],
+        [
+          -109.11920087683924,
+          99
+        ],
+        [
+          -124.70765814495914,
+          90
+        ]
+      ],
+      "hex_center": [
+        -3,
+        1
+      ],
+      "hex_cells": [
+        [
+          -3,
+          -1
+        ],
+        [
+          -3,
+          -2
+        ],
+        [
+          -3,
+          0
+        ],
+        [
+          -3,
+          1
+        ],
+        [
+          -3,
+          2
+        ],
+        [
+          -3,
+          3
+        ],
+        [
+          -4,
+          2
+        ],
+        [
+          -5,
+          3
+        ]
+      ],
+      "border_features": {
+        "calidor_r2": [
+          "海岸走廊"
+        ],
+        "asteria_r1": [
+          "海岸走廊"
+        ],
+        "calidor_r1": [
+          "海岸走廊"
+        ]
+      }
+    },
+    {
+      "id": "draken_r1",
+      "name": "Draken 首都区",
+      "owner_country_id": "draken",
+      "controller_country_id": "draken",
+      "population": 1026,
+      "food_output": 119,
+      "industrial_output": 206,
+      "terrain": "URBAN",
+      "fortification_level": 1,
+      "infrastructure": 0.58,
+      "neighbors": [
+        "borealis_r2",
+        "draken_r2",
+        "draken_r3"
+      ],
+      "geometry": [
+        [
+          62.353829072479584,
+          -36
+        ],
+        [
+          77.94228634059947,
+          -117
+        ],
+        [
+          109.11920087683926,
+          -171
+        ],
+        [
+          124.70765814495915,
+          -180
+        ],
+        [
+          140.29611541307906,
+          -171
+        ],
+        [
+          140.29611541307906,
+          -153
+        ],
+        [
+          124.70765814495917,
+          36
+        ],
+        [
+          109.11920087683927,
+          63
+        ],
+        [
+          93.53074360871938,
+          72
+        ],
+        [
+          77.94228634059948,
+          63
+        ],
+        [
+          62.353829072479584,
+          -18
+        ]
+      ],
+      "hex_center": [
+        4,
+        -2
+      ],
+      "hex_cells": [
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          -1
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          -2
+        ],
+        [
+          5,
+          -3
+        ],
+        [
+          5,
+          -4
+        ],
+        [
+          6,
+          -5
+        ],
+        [
+          7,
+          -6
+        ]
+      ],
+      "border_features": {}
+    },
+    {
+      "id": "draken_r2",
+      "name": "Draken 领区 2",
+      "owner_country_id": "draken",
+      "controller_country_id": "draken",
+      "population": 782,
+      "food_output": 122,
+      "industrial_output": 97,
+      "terrain": "FOREST",
+      "fortification_level": 0,
+      "infrastructure": 0.87,
+      "neighbors": [
+        "asteria_r2",
+        "asteria_r3",
+        "calidor_r2",
+        "draken_r1",
+        "draken_r3"
+      ],
+      "geometry": [
+        [
+          -62.353829072479584,
+          -36
+        ],
+        [
+          46.76537180435969,
+          -99
+        ],
+        [
+          62.353829072479584,
+          -90
+        ],
+        [
+          62.353829072479584,
+          -18
+        ],
+        [
+          15.588457268119896,
+          63
+        ],
+        [
+          1.102182119232618e-15,
+          72
+        ],
+        [
+          -15.588457268119896,
+          63
+        ],
+        [
+          -62.353829072479584,
+          -18
+        ]
+      ],
+      "hex_center": [
+        0,
+        -1
+      ],
+      "hex_cells": [
+        [
+          -1,
+          -1
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          -1,
+          2
+        ],
+        [
+          0,
+          -1
+        ],
+        [
+          1,
+          -1
+        ],
+        [
+          2,
+          -1
+        ],
+        [
+          2,
+          -2
+        ],
+        [
+          3,
+          -3
+        ]
+      ],
+      "border_features": {
+        "calidor_r2": [
+          "密林屏障"
+        ]
+      }
+    },
+    {
+      "id": "draken_r3",
+      "name": "Draken 领区 3",
+      "owner_country_id": "draken",
+      "controller_country_id": "draken",
+      "population": 873,
+      "food_output": 155,
+      "industrial_output": 91,
+      "terrain": "PLAINS",
+      "fortification_level": 0,
+      "infrastructure": 0.62,
+      "neighbors": [
+        "borealis_r2",
+        "calidor_r2",
+        "draken_r1",
+        "draken_r2"
+      ],
+      "geometry": [
+        [
+          -15.588457268119896,
+          8.999999999999998
+        ],
+        [
+          -15.588457268119894,
+          -9.000000000000002
+        ],
+        [
+          -3.3065463576978533e-15,
+          -18
+        ],
+        [
+          62.35382907247958,
+          -18
+        ],
+        [
+          77.94228634059948,
+          -8.999999999999998
+        ],
+        [
+          93.53074360871936,
+          18
+        ],
+        [
+          93.53074360871936,
+          36
+        ],
+        [
+          77.94228634059948,
+          63
+        ],
+        [
+          62.353829072479584,
+          90
+        ],
+        [
+          46.76537180435969,
+          99
+        ],
+        [
+          31.176914536239792,
+          90
+        ],
+        [
+          15.588457268119893,
+          63
+        ]
+      ],
+      "hex_center": [
+        1,
+        1
+      ],
+      "hex_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "border_features": {}
+    }
+  ],
+  "treaties": [],
+  "hex_warfare": true,
+  "advisories_enabled": false,
+  "economy_constants": {
+    "occupied_yield": 0.35,
+    "tax_industry_weight": 0.4,
+    "tax_stability_weight": 0.3,
+    "tax_exhaustion_penalty": 0.3,
+    "food_per_pop": 0.01,
+    "food_per_troop": 0.05,
+    "upkeep_per_troop": 0.02,
+    "upkeep_front_multiplier": 1.5,
+    "trade_bonus_rate": 0.05,
+    "trade_bonus_max_treaties": 3
+  },
+  "military_constants": {
+    "mobilize_ratio_default": 0.1,
+    "mobilize_ratio_min": 0.05,
+    "mobilize_ratio_max": 0.3,
+    "mobilize_cost_per_troop": 0.05,
+    "mobilize_stability_cost": 0.03,
+    "logistics_troop_unit": 5000,
+    "move_cost_per_troop": 0.01,
+    "fortify_cost_base": 200,
+    "raid_supply_factor": 0.85,
+    "raid_supply_factor_with_recon": 0.75
+  },
+  "politics_constants": {
+    "exhaustion_per_1k_losses": 0.01,
+    "exhaustion_per_lost_region": 0.03,
+    "exhaustion_decay_no_combat": 0.02,
+    "strained_stability": 0.5,
+    "crisis_stability": 0.3,
+    "strained_exhaustion": 0.6,
+    "crisis_exhaustion": 0.8,
+    "occupation_cost_per_pop": 0.004,
+    "occupation_unrest_interval": 5
+  },
+  "peace_constants": {
+    "reparations_max_ratio": 0.5,
+    "overreach_extra_regions": 1,
+    "overreach_reputation_penalty": 0.05,
+    "overreach_reputation_penalty_max": 0.15,
+    "regime_pressure_stability_cost": 0.15,
+    "break_treaty_reputation_penalty": 0.08,
+    "call_to_arms_reject_reputation_penalty": 0.05
+  },
+  "court_enabled": true,
+  "court_constants": {
+    "trust": {
+      "initial": 0.5,
+      "minimum": 0,
+      "maximum": 1,
+      "hit_increment": 0.05,
+      "miss_decrement": 0.05,
+      "forgetting_rate": 0.1,
+      "band_edges": [
+        0.3,
+        0.7
+      ],
+      "dereliction_threshold": 0.15
+    },
+    "insubordination": {
+      "low_trust_threshold": 0.4,
+      "high_obsession_threshold": 0.6,
+      "probability": 0.35
+    },
+    "deviation": {
+      "war_commitment_step": 0.1,
+      "finance_allocation_step_down": 0.3,
+      "foreign_acceptance_penalty": 0.2,
+      "interior_undermobilize_ratio": 0.5,
+      "interior_deferred_stability_cost": 0.02
+    },
+    "personnel": {
+      "tenure_turns_by_seat": {
+        "WAR_MINISTER": 12,
+        "FINANCE_MINISTER": 14,
+        "FOREIGN_MINISTER": 12,
+        "INTERIOR_MINISTER": 14,
+        "MONARCH": 21
+      },
+      "candidate_selection_strategy": "seeded",
+      "trust_on_replacement": 0.5
+    },
+    "prediction": {
+      "tolerance": 0.05,
+      "observation_window_turns": 3,
+      "overdue_turns": 5
+    },
+    "call_budget": {
+      "input_tokens_by_seat": {
+        "WAR_MINISTER": 1200,
+        "FINANCE_MINISTER": 1200,
+        "FOREIGN_MINISTER": 1200,
+        "INTERIOR_MINISTER": 1200,
+        "MONARCH": 1200
+      },
+      "output_tokens_by_seat": {
+        "WAR_MINISTER": 600,
+        "FINANCE_MINISTER": 600,
+        "FOREIGN_MINISTER": 600,
+        "INTERIOR_MINISTER": 600,
+        "MONARCH": 600
+      },
+      "max_structural_repairs_per_seat": 1
+    }
+  },
+  "courts": {
+    "asteria": {
+      "seats": {
+        "WAR_MINISTER": {
+          "person_id": "asteria_war_00",
+          "display_name": "General 1 of Asteria",
+          "eligible_seat": "WAR_MINISTER",
+          "persona": {
+            "persona_id": "asteria_war_00_p",
+            "beliefs": [
+              {
+                "key": "military_supremacy",
+                "value": 0.88
+              },
+              {
+                "key": "aggressive_expansion",
+                "value": 0.59
+              }
+            ],
+            "temperament_tags": [
+              "bold",
+              "decisive"
+            ],
+            "obsession_belief_key": "military_supremacy",
+            "obsession_strength": 0.82
+          }
+        },
+        "FINANCE_MINISTER": {
+          "person_id": "asteria_fin_00",
+          "display_name": "Treasurer 1 of Asteria",
+          "eligible_seat": "FINANCE_MINISTER",
+          "persona": {
+            "persona_id": "asteria_fin_00_p",
+            "beliefs": [
+              {
+                "key": "fiscal_stability",
+                "value": 0.76
+              },
+              {
+                "key": "revenue_maximization",
+                "value": 0.49
+              }
+            ],
+            "temperament_tags": [
+              "prudent",
+              "analytical"
+            ],
+            "obsession_belief_key": "fiscal_stability",
+            "obsession_strength": 0.74
+          }
+        },
+        "FOREIGN_MINISTER": {
+          "person_id": "asteria_fgn_00",
+          "display_name": "Ambassador 1 of Asteria",
+          "eligible_seat": "FOREIGN_MINISTER",
+          "persona": {
+            "persona_id": "asteria_fgn_00_p",
+            "beliefs": [
+              {
+                "key": "diplomatic_balance",
+                "value": 0.57
+              },
+              {
+                "key": "alliance_value",
+                "value": 0.59
+              }
+            ],
+            "temperament_tags": [
+              "diplomatic",
+              "nuanced"
+            ],
+            "obsession_belief_key": "diplomatic_balance",
+            "obsession_strength": 0.84
+          }
+        },
+        "INTERIOR_MINISTER": {
+          "person_id": "asteria_int_00",
+          "display_name": "Prefect 1 of Asteria",
+          "eligible_seat": "INTERIOR_MINISTER",
+          "persona": {
+            "persona_id": "asteria_int_00_p",
+            "beliefs": [
+              {
+                "key": "stability_priority",
+                "value": 0.68
+              },
+              {
+                "key": "manpower_conservation",
+                "value": 0.65
+              }
+            ],
+            "temperament_tags": [
+              "compassionate",
+              "steady"
+            ],
+            "obsession_belief_key": "stability_priority",
+            "obsession_strength": 0.66
+          }
+        },
+        "MONARCH": {
+          "person_id": "asteria_mon_00",
+          "display_name": "Sovereign 1 of Asteria",
+          "eligible_seat": "MONARCH",
+          "persona": {
+            "persona_id": "asteria_mon_00_p",
+            "beliefs": [
+              {
+                "key": "sovereign_will",
+                "value": 0.6
+              },
+              {
+                "key": "legacy_building",
+                "value": 0.82
+              }
+            ],
+            "temperament_tags": [
+              "visionary",
+              "decisive"
+            ],
+            "obsession_belief_key": "sovereign_will",
+            "obsession_strength": 0.61
+          },
+          "monarch_persona": {
+            "risk_tolerance": 0.36,
+            "diplomatic_style": "cooperative",
+            "aggression": 0.39,
+            "honor_commitments": 0.42
+          }
+        }
+      },
+      "candidate_pool": {
+        "WAR_MINISTER": [
+          {
+            "person_id": "asteria_war_01",
+            "display_name": "Marshal 2 of Asteria",
+            "eligible_seat": "WAR_MINISTER",
+            "persona": {
+              "persona_id": "asteria_war_01_p",
+              "beliefs": [
+                {
+                  "key": "aggressive_expansion",
+                  "value": 0.87
+                },
+                {
+                  "key": "defense_priority",
+                  "value": 0.79
+                }
+              ],
+              "temperament_tags": [
+                "cautious",
+                "methodical"
+              ],
+              "obsession_belief_key": "defense_priority",
+              "obsession_strength": 0.64
+            }
+          },
+          {
+            "person_id": "asteria_war_02",
+            "display_name": "Commander 3 of Asteria",
+            "eligible_seat": "WAR_MINISTER",
+            "persona": {
+              "persona_id": "asteria_war_02_p",
+              "beliefs": [
+                {
+                  "key": "defense_priority",
+                  "value": 0.82
+                },
+                {
+                  "key": "rapid_strike",
+                  "value": 0.56
+                }
+              ],
+              "temperament_tags": [
+                "aggressive",
+                "ruthless"
+              ],
+              "obsession_belief_key": "defense_priority",
+              "obsession_strength": 0.51
+            }
+          }
+        ],
+        "FINANCE_MINISTER": [
+          {
+            "person_id": "asteria_fin_01",
+            "display_name": "Chancellor 2 of Asteria",
+            "eligible_seat": "FINANCE_MINISTER",
+            "persona": {
+              "persona_id": "asteria_fin_01_p",
+              "beliefs": [
+                {
+                  "key": "revenue_maximization",
+                  "value": 0.57
+                },
+                {
+                  "key": "austerity_discipline",
+                  "value": 0.59
+                }
+              ],
+              "temperament_tags": [
+                "frugal",
+                "cautious"
+              ],
+              "obsession_belief_key": "austerity_discipline",
+              "obsession_strength": 0.72
+            }
+          },
+          {
+            "person_id": "asteria_fin_02",
+            "display_name": "Auditor 3 of Asteria",
+            "eligible_seat": "FINANCE_MINISTER",
+            "persona": {
+              "persona_id": "asteria_fin_02_p",
+              "beliefs": [
+                {
+                  "key": "austerity_discipline",
+                  "value": 0.62
+                },
+                {
+                  "key": "trade_priority",
+                  "value": 0.77
+                }
+              ],
+              "temperament_tags": [
+                "ambitious",
+                "risk_aware"
+              ],
+              "obsession_belief_key": "austerity_discipline",
+              "obsession_strength": 0.8
+            }
+          }
+        ],
+        "FOREIGN_MINISTER": [
+          {
+            "person_id": "asteria_fgn_01",
+            "display_name": "Envoy 2 of Asteria",
+            "eligible_seat": "FOREIGN_MINISTER",
+            "persona": {
+              "persona_id": "asteria_fgn_01_p",
+              "beliefs": [
+                {
+                  "key": "alliance_value",
+                  "value": 0.9
+                },
+                {
+                  "key": "reputation_priority",
+                  "value": 0.61
+                }
+              ],
+              "temperament_tags": [
+                "cunning",
+                "opportunistic"
+              ],
+              "obsession_belief_key": "reputation_priority",
+              "obsession_strength": 0.58
+            }
+          },
+          {
+            "person_id": "asteria_fgn_02",
+            "display_name": "Consul 3 of Asteria",
+            "eligible_seat": "FOREIGN_MINISTER",
+            "persona": {
+              "persona_id": "asteria_fgn_02_p",
+              "beliefs": [
+                {
+                  "key": "reputation_priority",
+                  "value": 0.63
+                },
+                {
+                  "key": "isolation_safety",
+                  "value": 0.62
+                }
+              ],
+              "temperament_tags": [
+                "principled",
+                "firm"
+              ],
+              "obsession_belief_key": "reputation_priority",
+              "obsession_strength": 0.75
+            }
+          }
+        ],
+        "INTERIOR_MINISTER": [
+          {
+            "person_id": "asteria_int_01",
+            "display_name": "Governor 2 of Asteria",
+            "eligible_seat": "INTERIOR_MINISTER",
+            "persona": {
+              "persona_id": "asteria_int_01_p",
+              "beliefs": [
+                {
+                  "key": "manpower_conservation",
+                  "value": 0.82
+                },
+                {
+                  "key": "welfare_focus",
+                  "value": 0.67
+                }
+              ],
+              "temperament_tags": [
+                "strict",
+                "efficient"
+              ],
+              "obsession_belief_key": "welfare_focus",
+              "obsession_strength": 0.78
+            }
+          },
+          {
+            "person_id": "asteria_int_02",
+            "display_name": "Minister 3 of Asteria",
+            "eligible_seat": "INTERIOR_MINISTER",
+            "persona": {
+              "persona_id": "asteria_int_02_p",
+              "beliefs": [
+                {
+                  "key": "welfare_focus",
+                  "value": 0.72
+                },
+                {
+                  "key": "order_discipline",
+                  "value": 0.57
+                }
+              ],
+              "temperament_tags": [
+                "reformist",
+                "progressive"
+              ],
+              "obsession_belief_key": "welfare_focus",
+              "obsession_strength": 0.57
+            }
+          }
+        ],
+        "MONARCH": [
+          {
+            "person_id": "asteria_mon_01",
+            "display_name": "Regent 2 of Asteria",
+            "eligible_seat": "MONARCH",
+            "persona": {
+              "persona_id": "asteria_mon_01_p",
+              "beliefs": [
+                {
+                  "key": "legacy_building",
+                  "value": 0.82
+                },
+                {
+                  "key": "national_glory",
+                  "value": 0.8
+                }
+              ],
+              "temperament_tags": [
+                "patient",
+                "wise"
+              ],
+              "obsession_belief_key": "national_glory",
+              "obsession_strength": 0.67
+            },
+            "monarch_persona": {
+              "risk_tolerance": 0.32,
+              "diplomatic_style": "cooperative",
+              "aggression": 0.38,
+              "honor_commitments": 0.45
+            }
+          }
+        ]
+      }
+    },
+    "borealis": {
+      "seats": {
+        "WAR_MINISTER": {
+          "person_id": "borealis_war_00",
+          "display_name": "Marshal 1 of Borealis",
+          "eligible_seat": "WAR_MINISTER",
+          "persona": {
+            "persona_id": "borealis_war_00_p",
+            "beliefs": [
+              {
+                "key": "aggressive_expansion",
+                "value": 0.81
+              },
+              {
+                "key": "defense_priority",
+                "value": 0.52
+              }
+            ],
+            "temperament_tags": [
+              "cautious",
+              "methodical"
+            ],
+            "obsession_belief_key": "defense_priority",
+            "obsession_strength": 0.55
+          }
+        },
+        "FINANCE_MINISTER": {
+          "person_id": "borealis_fin_00",
+          "display_name": "Chancellor 1 of Borealis",
+          "eligible_seat": "FINANCE_MINISTER",
+          "persona": {
+            "persona_id": "borealis_fin_00_p",
+            "beliefs": [
+              {
+                "key": "revenue_maximization",
+                "value": 0.61
+              },
+              {
+                "key": "austerity_discipline",
+                "value": 0.8
+              }
+            ],
+            "temperament_tags": [
+              "frugal",
+              "cautious"
+            ],
+            "obsession_belief_key": "austerity_discipline",
+            "obsession_strength": 0.8
+          }
+        },
+        "FOREIGN_MINISTER": {
+          "person_id": "borealis_fgn_00",
+          "display_name": "Envoy 1 of Borealis",
+          "eligible_seat": "FOREIGN_MINISTER",
+          "persona": {
+            "persona_id": "borealis_fgn_00_p",
+            "beliefs": [
+              {
+                "key": "alliance_value",
+                "value": 0.6
+              },
+              {
+                "key": "reputation_priority",
+                "value": 0.57
+              }
+            ],
+            "temperament_tags": [
+              "cunning",
+              "opportunistic"
+            ],
+            "obsession_belief_key": "reputation_priority",
+            "obsession_strength": 0.57
+          }
+        },
+        "INTERIOR_MINISTER": {
+          "person_id": "borealis_int_00",
+          "display_name": "Governor 1 of Borealis",
+          "eligible_seat": "INTERIOR_MINISTER",
+          "persona": {
+            "persona_id": "borealis_int_00_p",
+            "beliefs": [
+              {
+                "key": "manpower_conservation",
+                "value": 0.83
+              },
+              {
+                "key": "welfare_focus",
+                "value": 0.5
+              }
+            ],
+            "temperament_tags": [
+              "strict",
+              "efficient"
+            ],
+            "obsession_belief_key": "welfare_focus",
+            "obsession_strength": 0.72
+          }
+        },
+        "MONARCH": {
+          "person_id": "borealis_mon_00",
+          "display_name": "Regent 1 of Borealis",
+          "eligible_seat": "MONARCH",
+          "persona": {
+            "persona_id": "borealis_mon_00_p",
+            "beliefs": [
+              {
+                "key": "legacy_building",
+                "value": 0.73
+              },
+              {
+                "key": "national_glory",
+                "value": 0.72
+              }
+            ],
+            "temperament_tags": [
+              "patient",
+              "wise"
+            ],
+            "obsession_belief_key": "national_glory",
+            "obsession_strength": 0.71
+          },
+          "monarch_persona": {
+            "risk_tolerance": 0.63,
+            "diplomatic_style": "opportunistic",
+            "aggression": 0.53,
+            "honor_commitments": 0.72
+          }
+        }
+      },
+      "candidate_pool": {
+        "WAR_MINISTER": [
+          {
+            "person_id": "borealis_war_01",
+            "display_name": "Commander 2 of Borealis",
+            "eligible_seat": "WAR_MINISTER",
+            "persona": {
+              "persona_id": "borealis_war_01_p",
+              "beliefs": [
+                {
+                  "key": "defense_priority",
+                  "value": 0.58
+                },
+                {
+                  "key": "rapid_strike",
+                  "value": 0.49
+                }
+              ],
+              "temperament_tags": [
+                "aggressive",
+                "ruthless"
+              ],
+              "obsession_belief_key": "defense_priority",
+              "obsession_strength": 0.83
+            }
+          },
+          {
+            "person_id": "borealis_war_02",
+            "display_name": "Admiral 3 of Borealis",
+            "eligible_seat": "WAR_MINISTER",
+            "persona": {
+              "persona_id": "borealis_war_02_p",
+              "beliefs": [
+                {
+                  "key": "rapid_strike",
+                  "value": 0.59
+                },
+                {
+                  "key": "attrition_doctrine",
+                  "value": 0.81
+                }
+              ],
+              "temperament_tags": [
+                "patient",
+                "strategic"
+              ],
+              "obsession_belief_key": "attrition_doctrine",
+              "obsession_strength": 0.73
+            }
+          }
+        ],
+        "FINANCE_MINISTER": [
+          {
+            "person_id": "borealis_fin_01",
+            "display_name": "Auditor 2 of Borealis",
+            "eligible_seat": "FINANCE_MINISTER",
+            "persona": {
+              "persona_id": "borealis_fin_01_p",
+              "beliefs": [
+                {
+                  "key": "austerity_discipline",
+                  "value": 0.78
+                },
+                {
+                  "key": "trade_priority",
+                  "value": 0.61
+                }
+              ],
+              "temperament_tags": [
+                "ambitious",
+                "risk_aware"
+              ],
+              "obsession_belief_key": "austerity_discipline",
+              "obsession_strength": 0.68
+            }
+          },
+          {
+            "person_id": "borealis_fin_02",
+            "display_name": "Steward 3 of Borealis",
+            "eligible_seat": "FINANCE_MINISTER",
+            "persona": {
+              "persona_id": "borealis_fin_02_p",
+              "beliefs": [
+                {
+                  "key": "trade_priority",
+                  "value": 0.8
+                },
+                {
+                  "key": "reserve_building",
+                  "value": 0.61
+                }
+              ],
+              "temperament_tags": [
+                "meticulous",
+                "conservative"
+              ],
+              "obsession_belief_key": "reserve_building",
+              "obsession_strength": 0.57
+            }
+          }
+        ],
+        "FOREIGN_MINISTER": [
+          {
+            "person_id": "borealis_fgn_01",
+            "display_name": "Consul 2 of Borealis",
+            "eligible_seat": "FOREIGN_MINISTER",
+            "persona": {
+              "persona_id": "borealis_fgn_01_p",
+              "beliefs": [
+                {
+                  "key": "reputation_priority",
+                  "value": 0.63
+                },
+                {
+                  "key": "isolation_safety",
+                  "value": 0.77
+                }
+              ],
+              "temperament_tags": [
+                "principled",
+                "firm"
+              ],
+              "obsession_belief_key": "reputation_priority",
+              "obsession_strength": 0.54
+            }
+          },
+          {
+            "person_id": "borealis_fgn_02",
+            "display_name": "Secretary 3 of Borealis",
+            "eligible_seat": "FOREIGN_MINISTER",
+            "persona": {
+              "persona_id": "borealis_fgn_02_p",
+              "beliefs": [
+                {
+                  "key": "isolation_safety",
+                  "value": 0.82
+                },
+                {
+                  "key": "deterrence_focus",
+                  "value": 0.78
+                }
+              ],
+              "temperament_tags": [
+                "flexible",
+                "pragmatic"
+              ],
+              "obsession_belief_key": "deterrence_focus",
+              "obsession_strength": 0.64
+            }
+          }
+        ],
+        "INTERIOR_MINISTER": [
+          {
+            "person_id": "borealis_int_01",
+            "display_name": "Minister 2 of Borealis",
+            "eligible_seat": "INTERIOR_MINISTER",
+            "persona": {
+              "persona_id": "borealis_int_01_p",
+              "beliefs": [
+                {
+                  "key": "welfare_focus",
+                  "value": 0.55
+                },
+                {
+                  "key": "order_discipline",
+                  "value": 0.68
+                }
+              ],
+              "temperament_tags": [
+                "reformist",
+                "progressive"
+              ],
+              "obsession_belief_key": "welfare_focus",
+              "obsession_strength": 0.65
+            }
+          },
+          {
+            "person_id": "borealis_int_02",
+            "display_name": "Steward 3 of Borealis",
+            "eligible_seat": "INTERIOR_MINISTER",
+            "persona": {
+              "persona_id": "borealis_int_02_p",
+              "beliefs": [
+                {
+                  "key": "order_discipline",
+                  "value": 0.62
+                },
+                {
+                  "key": "infrastructure_growth",
+                  "value": 0.81
+                }
+              ],
+              "temperament_tags": [
+                "patient",
+                "methodical"
+              ],
+              "obsession_belief_key": "infrastructure_growth",
+              "obsession_strength": 0.64
+            }
+          }
+        ],
+        "MONARCH": [
+          {
+            "person_id": "borealis_mon_01",
+            "display_name": "Crown Heir 2 of Borealis",
+            "eligible_seat": "MONARCH",
+            "persona": {
+              "persona_id": "borealis_mon_01_p",
+              "beliefs": [
+                {
+                  "key": "national_glory",
+                  "value": 0.57
+                },
+                {
+                  "key": "strategic_patience",
+                  "value": 0.46
+                }
+              ],
+              "temperament_tags": [
+                "pragmatic",
+                "strategic"
+              ],
+              "obsession_belief_key": "national_glory",
+              "obsession_strength": 0.84
+            },
+            "monarch_persona": {
+              "risk_tolerance": 0.61,
+              "diplomatic_style": "opportunistic",
+              "aggression": 0.45,
+              "honor_commitments": 0.71
+            }
+          }
+        ]
+      }
+    },
+    "calidor": {
+      "seats": {
+        "WAR_MINISTER": {
+          "person_id": "calidor_war_00",
+          "display_name": "Commander 1 of Calidor",
+          "eligible_seat": "WAR_MINISTER",
+          "persona": {
+            "persona_id": "calidor_war_00_p",
+            "beliefs": [
+              {
+                "key": "defense_priority",
+                "value": 0.68
+              },
+              {
+                "key": "rapid_strike",
+                "value": 0.78
+              }
+            ],
+            "temperament_tags": [
+              "aggressive",
+              "ruthless"
+            ],
+            "obsession_belief_key": "defense_priority",
+            "obsession_strength": 0.69
+          }
+        },
+        "FINANCE_MINISTER": {
+          "person_id": "calidor_fin_00",
+          "display_name": "Auditor 1 of Calidor",
+          "eligible_seat": "FINANCE_MINISTER",
+          "persona": {
+            "persona_id": "calidor_fin_00_p",
+            "beliefs": [
+              {
+                "key": "austerity_discipline",
+                "value": 0.74
+              },
+              {
+                "key": "trade_priority",
+                "value": 0.75
+              }
+            ],
+            "temperament_tags": [
+              "ambitious",
+              "risk_aware"
+            ],
+            "obsession_belief_key": "austerity_discipline",
+            "obsession_strength": 0.78
+          }
+        },
+        "FOREIGN_MINISTER": {
+          "person_id": "calidor_fgn_00",
+          "display_name": "Consul 1 of Calidor",
+          "eligible_seat": "FOREIGN_MINISTER",
+          "persona": {
+            "persona_id": "calidor_fgn_00_p",
+            "beliefs": [
+              {
+                "key": "reputation_priority",
+                "value": 0.83
+              },
+              {
+                "key": "isolation_safety",
+                "value": 0.58
+              }
+            ],
+            "temperament_tags": [
+              "principled",
+              "firm"
+            ],
+            "obsession_belief_key": "reputation_priority",
+            "obsession_strength": 0.56
+          }
+        },
+        "INTERIOR_MINISTER": {
+          "person_id": "calidor_int_00",
+          "display_name": "Minister 1 of Calidor",
+          "eligible_seat": "INTERIOR_MINISTER",
+          "persona": {
+            "persona_id": "calidor_int_00_p",
+            "beliefs": [
+              {
+                "key": "welfare_focus",
+                "value": 0.79
+              },
+              {
+                "key": "order_discipline",
+                "value": 0.48
+              }
+            ],
+            "temperament_tags": [
+              "reformist",
+              "progressive"
+            ],
+            "obsession_belief_key": "welfare_focus",
+            "obsession_strength": 0.53
+          }
+        },
+        "MONARCH": {
+          "person_id": "calidor_mon_00",
+          "display_name": "Crown Heir 1 of Calidor",
+          "eligible_seat": "MONARCH",
+          "persona": {
+            "persona_id": "calidor_mon_00_p",
+            "beliefs": [
+              {
+                "key": "national_glory",
+                "value": 0.63
+              },
+              {
+                "key": "strategic_patience",
+                "value": 0.68
+              }
+            ],
+            "temperament_tags": [
+              "pragmatic",
+              "strategic"
+            ],
+            "obsession_belief_key": "national_glory",
+            "obsession_strength": 0.73
+          },
+          "monarch_persona": {
+            "risk_tolerance": 0.64,
+            "diplomatic_style": "pragmatic",
+            "aggression": 0.43,
+            "honor_commitments": 0.5
+          }
+        }
+      },
+      "candidate_pool": {
+        "WAR_MINISTER": [
+          {
+            "person_id": "calidor_war_01",
+            "display_name": "Admiral 2 of Calidor",
+            "eligible_seat": "WAR_MINISTER",
+            "persona": {
+              "persona_id": "calidor_war_01_p",
+              "beliefs": [
+                {
+                  "key": "rapid_strike",
+                  "value": 0.59
+                },
+                {
+                  "key": "attrition_doctrine",
+                  "value": 0.74
+                }
+              ],
+              "temperament_tags": [
+                "patient",
+                "strategic"
+              ],
+              "obsession_belief_key": "attrition_doctrine",
+              "obsession_strength": 0.55
+            }
+          },
+          {
+            "person_id": "calidor_war_02",
+            "display_name": "Strategist 3 of Calidor",
+            "eligible_seat": "WAR_MINISTER",
+            "persona": {
+              "persona_id": "calidor_war_02_p",
+              "beliefs": [
+                {
+                  "key": "attrition_doctrine",
+                  "value": 0.66
+                },
+                {
+                  "key": "force_projection",
+                  "value": 0.75
+                }
+              ],
+              "temperament_tags": [
+                "reckless",
+                "passionate"
+              ],
+              "obsession_belief_key": "attrition_doctrine",
+              "obsession_strength": 0.68
+            }
+          }
+        ],
+        "FINANCE_MINISTER": [
+          {
+            "person_id": "calidor_fin_01",
+            "display_name": "Steward 2 of Calidor",
+            "eligible_seat": "FINANCE_MINISTER",
+            "persona": {
+              "persona_id": "calidor_fin_01_p",
+              "beliefs": [
+                {
+                  "key": "trade_priority",
+                  "value": 0.66
+                },
+                {
+                  "key": "reserve_building",
+                  "value": 0.77
+                }
+              ],
+              "temperament_tags": [
+                "meticulous",
+                "conservative"
+              ],
+              "obsession_belief_key": "reserve_building",
+              "obsession_strength": 0.8
+            }
+          },
+          {
+            "person_id": "calidor_fin_02",
+            "display_name": "Comptroller 3 of Calidor",
+            "eligible_seat": "FINANCE_MINISTER",
+            "persona": {
+              "persona_id": "calidor_fin_02_p",
+              "beliefs": [
+                {
+                  "key": "reserve_building",
+                  "value": 0.88
+                },
+                {
+                  "key": "debt_avoidance",
+                  "value": 0.68
+                }
+              ],
+              "temperament_tags": [
+                "pragmatic",
+                "data_driven"
+              ],
+              "obsession_belief_key": "reserve_building",
+              "obsession_strength": 0.6
+            }
+          }
+        ],
+        "FOREIGN_MINISTER": [
+          {
+            "person_id": "calidor_fgn_01",
+            "display_name": "Secretary 2 of Calidor",
+            "eligible_seat": "FOREIGN_MINISTER",
+            "persona": {
+              "persona_id": "calidor_fgn_01_p",
+              "beliefs": [
+                {
+                  "key": "isolation_safety",
+                  "value": 0.82
+                },
+                {
+                  "key": "deterrence_focus",
+                  "value": 0.57
+                }
+              ],
+              "temperament_tags": [
+                "flexible",
+                "pragmatic"
+              ],
+              "obsession_belief_key": "deterrence_focus",
+              "obsession_strength": 0.69
+            }
+          },
+          {
+            "person_id": "calidor_fgn_02",
+            "display_name": "Diplomat 3 of Calidor",
+            "eligible_seat": "FOREIGN_MINISTER",
+            "persona": {
+              "persona_id": "calidor_fgn_02_p",
+              "beliefs": [
+                {
+                  "key": "deterrence_focus",
+                  "value": 0.72
+                },
+                {
+                  "key": "negotiation_first",
+                  "value": 0.69
+                }
+              ],
+              "temperament_tags": [
+                "cautious",
+                "measured"
+              ],
+              "obsession_belief_key": "deterrence_focus",
+              "obsession_strength": 0.64
+            }
+          }
+        ],
+        "INTERIOR_MINISTER": [
+          {
+            "person_id": "calidor_int_01",
+            "display_name": "Steward 2 of Calidor",
+            "eligible_seat": "INTERIOR_MINISTER",
+            "persona": {
+              "persona_id": "calidor_int_01_p",
+              "beliefs": [
+                {
+                  "key": "order_discipline",
+                  "value": 0.84
+                },
+                {
+                  "key": "infrastructure_growth",
+                  "value": 0.47
+                }
+              ],
+              "temperament_tags": [
+                "patient",
+                "methodical"
+              ],
+              "obsession_belief_key": "infrastructure_growth",
+              "obsession_strength": 0.82
+            }
+          },
+          {
+            "person_id": "calidor_int_02",
+            "display_name": "Magistrate 3 of Calidor",
+            "eligible_seat": "INTERIOR_MINISTER",
+            "persona": {
+              "persona_id": "calidor_int_02_p",
+              "beliefs": [
+                {
+                  "key": "infrastructure_growth",
+                  "value": 0.81
+                },
+                {
+                  "key": "census_accuracy",
+                  "value": 0.71
+                }
+              ],
+              "temperament_tags": [
+                "conservative",
+                "stable"
+              ],
+              "obsession_belief_key": "infrastructure_growth",
+              "obsession_strength": 0.87
+            }
+          }
+        ],
+        "MONARCH": [
+          {
+            "person_id": "calidor_mon_01",
+            "display_name": "High Ruler 2 of Calidor",
+            "eligible_seat": "MONARCH",
+            "persona": {
+              "persona_id": "calidor_mon_01_p",
+              "beliefs": [
+                {
+                  "key": "strategic_patience",
+                  "value": 0.78
+                },
+                {
+                  "key": "divine_mandate",
+                  "value": 0.69
+                }
+              ],
+              "temperament_tags": [
+                "bold",
+                "measured"
+              ],
+              "obsession_belief_key": "divine_mandate",
+              "obsession_strength": 0.74
+            },
+            "monarch_persona": {
+              "risk_tolerance": 0.68,
+              "diplomatic_style": "pragmatic",
+              "aggression": 0.49,
+              "honor_commitments": 0.43
+            }
+          }
+        ]
+      }
+    },
+    "draken": {
+      "seats": {
+        "WAR_MINISTER": {
+          "person_id": "draken_war_00",
+          "display_name": "Admiral 1 of Draken",
+          "eligible_seat": "WAR_MINISTER",
+          "persona": {
+            "persona_id": "draken_war_00_p",
+            "beliefs": [
+              {
+                "key": "rapid_strike",
+                "value": 0.58
+              },
+              {
+                "key": "attrition_doctrine",
+                "value": 0.72
+              }
+            ],
+            "temperament_tags": [
+              "patient",
+              "strategic"
+            ],
+            "obsession_belief_key": "attrition_doctrine",
+            "obsession_strength": 0.6
+          }
+        },
+        "FINANCE_MINISTER": {
+          "person_id": "draken_fin_00",
+          "display_name": "Steward 1 of Draken",
+          "eligible_seat": "FINANCE_MINISTER",
+          "persona": {
+            "persona_id": "draken_fin_00_p",
+            "beliefs": [
+              {
+                "key": "trade_priority",
+                "value": 0.6
+              },
+              {
+                "key": "reserve_building",
+                "value": 0.63
+              }
+            ],
+            "temperament_tags": [
+              "meticulous",
+              "conservative"
+            ],
+            "obsession_belief_key": "reserve_building",
+            "obsession_strength": 0.64
+          }
+        },
+        "FOREIGN_MINISTER": {
+          "person_id": "draken_fgn_00",
+          "display_name": "Secretary 1 of Draken",
+          "eligible_seat": "FOREIGN_MINISTER",
+          "persona": {
+            "persona_id": "draken_fgn_00_p",
+            "beliefs": [
+              {
+                "key": "isolation_safety",
+                "value": 0.64
+              },
+              {
+                "key": "deterrence_focus",
+                "value": 0.61
+              }
+            ],
+            "temperament_tags": [
+              "flexible",
+              "pragmatic"
+            ],
+            "obsession_belief_key": "deterrence_focus",
+            "obsession_strength": 0.9
+          }
+        },
+        "INTERIOR_MINISTER": {
+          "person_id": "draken_int_00",
+          "display_name": "Steward 1 of Draken",
+          "eligible_seat": "INTERIOR_MINISTER",
+          "persona": {
+            "persona_id": "draken_int_00_p",
+            "beliefs": [
+              {
+                "key": "order_discipline",
+                "value": 0.74
+              },
+              {
+                "key": "infrastructure_growth",
+                "value": 0.75
+              }
+            ],
+            "temperament_tags": [
+              "patient",
+              "methodical"
+            ],
+            "obsession_belief_key": "infrastructure_growth",
+            "obsession_strength": 0.52
+          }
+        },
+        "MONARCH": {
+          "person_id": "draken_mon_00",
+          "display_name": "High Ruler 1 of Draken",
+          "eligible_seat": "MONARCH",
+          "persona": {
+            "persona_id": "draken_mon_00_p",
+            "beliefs": [
+              {
+                "key": "strategic_patience",
+                "value": 0.8
+              },
+              {
+                "key": "divine_mandate",
+                "value": 0.57
+              }
+            ],
+            "temperament_tags": [
+              "bold",
+              "measured"
+            ],
+            "obsession_belief_key": "divine_mandate",
+            "obsession_strength": 0.71
+          },
+          "monarch_persona": {
+            "risk_tolerance": 0.57,
+            "diplomatic_style": "aggressive",
+            "aggression": 0.38,
+            "honor_commitments": 0.68
+          }
+        }
+      },
+      "candidate_pool": {
+        "WAR_MINISTER": [
+          {
+            "person_id": "draken_war_01",
+            "display_name": "Strategist 2 of Draken",
+            "eligible_seat": "WAR_MINISTER",
+            "persona": {
+              "persona_id": "draken_war_01_p",
+              "beliefs": [
+                {
+                  "key": "attrition_doctrine",
+                  "value": 0.79
+                },
+                {
+                  "key": "force_projection",
+                  "value": 0.5
+                }
+              ],
+              "temperament_tags": [
+                "reckless",
+                "passionate"
+              ],
+              "obsession_belief_key": "attrition_doctrine",
+              "obsession_strength": 0.51
+            }
+          },
+          {
+            "person_id": "draken_war_02",
+            "display_name": "Warden 3 of Draken",
+            "eligible_seat": "WAR_MINISTER",
+            "persona": {
+              "persona_id": "draken_war_02_p",
+              "beliefs": [
+                {
+                  "key": "force_projection",
+                  "value": 0.72
+                },
+                {
+                  "key": "military_supremacy",
+                  "value": 0.51
+                }
+              ],
+              "temperament_tags": [
+                "steady",
+                "professional"
+              ],
+              "obsession_belief_key": "military_supremacy",
+              "obsession_strength": 0.51
+            }
+          }
+        ],
+        "FINANCE_MINISTER": [
+          {
+            "person_id": "draken_fin_01",
+            "display_name": "Comptroller 2 of Draken",
+            "eligible_seat": "FINANCE_MINISTER",
+            "persona": {
+              "persona_id": "draken_fin_01_p",
+              "beliefs": [
+                {
+                  "key": "reserve_building",
+                  "value": 0.56
+                },
+                {
+                  "key": "debt_avoidance",
+                  "value": 0.75
+                }
+              ],
+              "temperament_tags": [
+                "pragmatic",
+                "data_driven"
+              ],
+              "obsession_belief_key": "reserve_building",
+              "obsession_strength": 0.55
+            }
+          },
+          {
+            "person_id": "draken_fin_02",
+            "display_name": "Minister 3 of Draken",
+            "eligible_seat": "FINANCE_MINISTER",
+            "persona": {
+              "persona_id": "draken_fin_02_p",
+              "beliefs": [
+                {
+                  "key": "debt_avoidance",
+                  "value": 0.79
+                },
+                {
+                  "key": "fiscal_stability",
+                  "value": 0.73
+                }
+              ],
+              "temperament_tags": [
+                "steady",
+                "professional"
+              ],
+              "obsession_belief_key": "fiscal_stability",
+              "obsession_strength": 0.6
+            }
+          }
+        ],
+        "FOREIGN_MINISTER": [
+          {
+            "person_id": "draken_fgn_01",
+            "display_name": "Diplomat 2 of Draken",
+            "eligible_seat": "FOREIGN_MINISTER",
+            "persona": {
+              "persona_id": "draken_fgn_01_p",
+              "beliefs": [
+                {
+                  "key": "deterrence_focus",
+                  "value": 0.69
+                },
+                {
+                  "key": "negotiation_first",
+                  "value": 0.49
+                }
+              ],
+              "temperament_tags": [
+                "cautious",
+                "measured"
+              ],
+              "obsession_belief_key": "deterrence_focus",
+              "obsession_strength": 0.73
+            }
+          },
+          {
+            "person_id": "draken_fgn_02",
+            "display_name": "Negotiator 3 of Draken",
+            "eligible_seat": "FOREIGN_MINISTER",
+            "persona": {
+              "persona_id": "draken_fgn_02_p",
+              "beliefs": [
+                {
+                  "key": "negotiation_first",
+                  "value": 0.63
+                },
+                {
+                  "key": "diplomatic_balance",
+                  "value": 0.68
+                }
+              ],
+              "temperament_tags": [
+                "bold",
+                "charismatic"
+              ],
+              "obsession_belief_key": "diplomatic_balance",
+              "obsession_strength": 0.86
+            }
+          }
+        ],
+        "INTERIOR_MINISTER": [
+          {
+            "person_id": "draken_int_01",
+            "display_name": "Magistrate 2 of Draken",
+            "eligible_seat": "INTERIOR_MINISTER",
+            "persona": {
+              "persona_id": "draken_int_01_p",
+              "beliefs": [
+                {
+                  "key": "infrastructure_growth",
+                  "value": 0.55
+                },
+                {
+                  "key": "census_accuracy",
+                  "value": 0.5
+                }
+              ],
+              "temperament_tags": [
+                "conservative",
+                "stable"
+              ],
+              "obsession_belief_key": "infrastructure_growth",
+              "obsession_strength": 0.65
+            }
+          },
+          {
+            "person_id": "draken_int_02",
+            "display_name": "Reformer 3 of Draken",
+            "eligible_seat": "INTERIOR_MINISTER",
+            "persona": {
+              "persona_id": "draken_int_02_p",
+              "beliefs": [
+                {
+                  "key": "census_accuracy",
+                  "value": 0.58
+                },
+                {
+                  "key": "stability_priority",
+                  "value": 0.47
+                }
+              ],
+              "temperament_tags": [
+                "pragmatic",
+                "adaptive"
+              ],
+              "obsession_belief_key": "stability_priority",
+              "obsession_strength": 0.83
+            }
+          }
+        ],
+        "MONARCH": [
+          {
+            "person_id": "draken_mon_01",
+            "display_name": "Archon 2 of Draken",
+            "eligible_seat": "MONARCH",
+            "persona": {
+              "persona_id": "draken_mon_01_p",
+              "beliefs": [
+                {
+                  "key": "divine_mandate",
+                  "value": 0.78
+                },
+                {
+                  "key": "sovereign_will",
+                  "value": 0.69
+                }
+              ],
+              "temperament_tags": [
+                "reflective",
+                "charismatic"
+              ],
+              "obsession_belief_key": "divine_mandate",
+              "obsession_strength": 0.69
+            },
+            "monarch_persona": {
+              "risk_tolerance": 0.55,
+              "diplomatic_style": "aggressive",
+              "aggression": 0.38,
+              "honor_commitments": 0.66
+            }
+          }
+        ]
+      }
+    }
+  }
+}

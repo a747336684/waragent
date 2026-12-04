@@ -1,0 +1,141 @@
+# B 侧测试夹具规则包 · 国策与遗产（机制 14）。**仅供测试，不参与对局。**
+#
+# 与 ``scenarios/rulesets/classical/policy.yaml`` 结构逐字一致，只把 ``~`` 填上了数。
+# 这些数字**不是调参结果**，只是为了让「冷却算得对不对」「修正项进不进结算」
+# 可验；真正的数值在 A6/B5 定。
+#
+# 四轴对四席（§7.5），每个选项**同时有得有失**（至少一正一负）。
+# 方向按符号判：``add > 0`` 或 ``mul > 1`` 为得，``add < 0`` 或 ``mul < 1`` 为失。
+# 单向受益的选项不是选择，是免费午餐，加载期就会被驳回。
+#
+# 冷却一律 10 年；本包 ``turn_span_years: 2.0``，故 ``turns_for(10) == 5`` 回合。
+
+axes:
+  - id: policy_military
+    seat: WAR_MINISTER
+    default: standing_army
+    cooldown_years: 10.0
+    options:
+      - id: standing_army
+        modifiers:
+          - kind: MOBILIZATION_CEILING   # 得：常备兵拉高动员上限
+            scope: COUNTRY
+            add: 0.10
+            mul: ~
+          - kind: GOLD_YIELD             # 失：养兵费钱
+            scope: COUNTRY
+            add: ~
+            mul: 0.90
+      - id: militia_levy
+        modifiers:
+          - kind: GOLD_YIELD             # 得：寓兵于农，库库宽裕
+            scope: COUNTRY
+            add: ~
+            mul: 1.10
+          - kind: MOBILIZATION_CEILING   # 失：临时征召，上限较低
+            scope: COUNTRY
+            add: -0.10
+            mul: ~
+  - id: policy_taxation
+    seat: FINANCE_MINISTER
+    default: heavy_taxation
+    cooldown_years: 10.0
+    options:
+      - id: heavy_taxation
+        modifiers:
+          - kind: TAX_RATE               # 得
+            scope: COUNTRY
+            add: 0.05
+            mul: ~
+          - kind: POPULATION_GROWTH      # 失：苛政损丁
+            scope: COUNTRY
+            add: -0.01
+            mul: ~
+      - id: light_taxation
+        modifiers:
+          - kind: POPULATION_GROWTH      # 得
+            scope: COUNTRY
+            add: 0.01
+            mul: ~
+          - kind: TAX_RATE               # 失
+            scope: COUNTRY
+            add: -0.05
+            mul: ~
+  - id: policy_foreign_posture
+    seat: FOREIGN_MINISTER
+    default: open_trade
+    cooldown_years: 10.0
+    options:
+      - id: open_trade
+        modifiers:
+          - kind: TRADE_ROUTE_VALUE      # 得
+            scope: COUNTRY
+            add: ~
+            mul: 1.20
+          - kind: FORTIFICATION          # 失：门户既开，关隘就弛
+            scope: COUNTRY
+            add: ~
+            mul: 0.90
+      - id: closed_borders
+        modifiers:
+          - kind: FORTIFICATION          # 得
+            scope: COUNTRY
+            add: ~
+            mul: 1.20
+          - kind: TRADE_ROUTE_VALUE      # 失
+            scope: COUNTRY
+            add: ~
+            mul: 0.80
+  - id: policy_interior_focus
+    seat: INTERIOR_MINISTER
+    default: public_works
+    cooldown_years: 10.0
+    options:
+      - id: public_works
+        modifiers:
+          - kind: CONSTRUCTION_SPEED     # 得
+            scope: COUNTRY
+            add: ~
+            mul: 1.20
+          - kind: RESEARCH_RATE          # 失：民力尽于土木
+            scope: COUNTRY
+            add: ~
+            mul: 0.90
+      - id: academies
+        modifiers:
+          - kind: RESEARCH_RATE          # 得
+            scope: COUNTRY
+            add: ~
+            mul: 1.20
+          - kind: CONSTRUCTION_SPEED     # 失
+            scope: COUNTRY
+            add: ~
+            mul: 0.90
+
+# 遗产：一次性获得、不可失去、**永久生效**（§7.2），不随时代过期。
+legacies:
+  - id: long_peace
+    condition:
+      type: peace_years
+      years: 20.0
+    modifiers:
+      - kind: POPULATION_GROWTH
+        scope: COUNTRY
+        add: 0.01
+        mul: ~
+  - id: total_victory
+    condition:
+      type: war_won_outright
+    modifiers:
+      - kind: FORTIFICATION
+        scope: COUNTRY
+        add: ~
+        mul: 1.10
+  - id: first_to_tech
+    condition:
+      type: tech_first
+    modifiers:
+      - kind: RESEARCH_RATE
+        scope: COUNTRY
+        add: ~
+        mul: 1.10

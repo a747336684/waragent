@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WarAgent · 多厂商大模型五席朝廷战略生态沙盘 | 作品展示</title>
+  <style>
+    :root {
+      --bg: #f8f7f4;
+      --bg-soft: #efede7;
+      --surface: #ffffff;
+      --surface-muted: #faf9f6;
+      --ink: #1d1c19;
+      --ink-sec: #57534c;
+      --ink-muted: #8a847a;
+      --border: #e5e1d8;
+      --border-strong: #cfc9bc;
+      --accent: #244778;
+      --accent-soft: #eef4fc;
+      --accent-border: #bfd3ee;
+      --indigo: #4c3f7a;
+      --indigo-soft: #f3f0fc;
+      --indigo-border: #d7cef2;
+      --emerald: #1b7a52;
+      --emerald-soft: #edf8f3;
+      --emerald-border: #b7e3cf;
+      --amber: #b4690e;
+      --amber-soft: #fef7eb;
+      --amber-border: #f3d7a4;
+      --shadow-sm: 0 1px 2px rgba(28,27,24,0.04), 0 8px 22px rgba(28,27,24,0.045);
+      --shadow-md: 0 6px 18px rgba(28,27,24,0.06), 0 20px 44px rgba(28,27,24,0.06);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --max-w: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 12% 0%, #fcfbf9 0%, var(--bg) 55%, #f1eee7 100%);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      background: var(--bg-soft);
+      padding: 1px 6px;
+      border-radius: 6px;
+      color: var(--ink);
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(248, 247, 244, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(229, 225, 216, 0.85);
+    }
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 760; font-size: 14px; }
+    .brand-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--emerald));
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+    .nav-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .nav-link {
+      text-decoration: none; color: var(--ink-sec); font-size: 13px; font-weight: 560;
+      padding: 6px 12px; border-radius: 999px; transition: background 0.15s ease, color 0.15s ease;
+    }
+    .nav-link:hover { background: var(--surface); color: var(--ink); }
+    .cta-mini {
+      text-decoration: none; font-size: 12.5px; font-weight: 650; padding: 6px 13px;
+      border-radius: 999px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink);
+      transition: all 0.15s ease;
+    }
+    .cta-mini:hover { transform: translateY(-1px); box-shadow: 0 3px 10px rgba(0,0,0,0.06); }
+    .cta-mini.primary { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+    /* Container */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 30px 24px 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 34px 38px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: ""; position: absolute; right: -90px; top: -90px; width: 320px; height: 320px;
+      border-radius: 50%; background: radial-gradient(circle, rgba(36, 71, 120, 0.08) 0%, rgba(36, 71, 120, 0) 70%);
+      pointer-events: none;
+    }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px;
+      font-size: 12px; font-weight: 620; border: 1px solid var(--border); background: var(--surface-muted); color: var(--ink-sec);
+    }
+    .pill.accent { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
+    .pill.emerald { background: var(--emerald-soft); border-color: var(--emerald-border); color: var(--emerald); }
+    .pill.amber { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(24px, 3.2vw, 34px);
+      line-height: 1.26;
+      letter-spacing: -0.025em;
+      font-weight: 780;
+      max-width: 960px;
+    }
+    .hero-lead {
+      margin: 0 0 22px;
+      max-width: 860px;
+      color: var(--ink-sec);
+      font-size: 15.5px;
+      line-height: 1.7;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 12px;
+      font-size: 13.5px; font-weight: 650; text-decoration: none; border: 1px solid var(--border-strong);
+      background: var(--surface); color: var(--ink); transition: all 0.15s ease; cursor: pointer;
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(0,0,0,0.07); }
+    .btn.primary { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .btn.accent { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .kpi-card {
+      background: var(--surface-muted); border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 15px 17px;
+    }
+    .kpi-label { font-size: 12px; color: var(--ink-muted); font-weight: 600; margin-bottom: 4px; }
+    .kpi-val { font-size: 24px; font-weight: 780; letter-spacing: -0.025em; line-height: 1.18; }
+    .kpi-val.emerald { color: var(--emerald); }
+    .kpi-val.accent { color: var(--accent); }
+    .kpi-val.indigo { color: var(--indigo); }
+    .kpi-sub { margin-top: 6px; font-size: 12px; color: var(--ink-sec); line-height: 1.48; }
+
+    /* Section Headings */
+    .section-head { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .section-tag { font-size: 12px; font-weight: 720; letter-spacing: 0.08em; color: var(--accent); }
+    .section-head h2 { margin: 0; font-size: clamp(22px, 3vw, 26px); letter-spacing: -0.02em; line-height: 1.25; }
+    .section-desc { margin: 0; color: var(--ink-sec); max-width: 840px; font-size: 14.5px; }
+
+    /* Tab bars & buttons */
+    .tab-bar {
+      display: inline-flex; flex-wrap: wrap; gap: 5px; background: var(--bg-soft); padding: 4px;
+      border-radius: 12px; border: 1px solid var(--border);
+    }
+    .tab-btn {
+      appearance: none; border: none; background: transparent; color: var(--ink-sec); font-family: inherit;
+      font-size: 12.5px; font-weight: 650; padding: 7px 12px; border-radius: 9px; cursor: pointer; transition: all 0.14s ease;
+    }
+    .tab-btn:hover { color: var(--ink); }
+    .tab-btn.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+    .play-btn {
+      appearance: none; border: 1px solid var(--accent-border); background: var(--accent-soft); color: var(--accent);
+      font-family: inherit; font-size: 12.5px; font-weight: 700; padding: 7px 14px; border-radius: 10px; cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .play-btn:hover { filter: brightness(0.97); }
+
+    /* Screenshot Showcase */
+    .shot-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .shot-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .shot-grid {
+      display: grid;
+      grid-template-columns: 1.56fr 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+    .shot-frame {
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #0d1421;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+      position: relative;
+      cursor: zoom-in;
+    }
+    .shot-frame img { width: 100%; height: auto; display: block; transition: transform 0.2s ease; }
+    .shot-frame:hover img { transform: scale(1.012); }
+    .zoom-hint {
+      position: absolute; right: 10px; bottom: 10px;
+      background: rgba(15, 22, 34, 0.82); color: #f4f6fa; font-size: 11.5px; font-weight: 600;
+      padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.18);
+      pointer-events: none;
+    }
+    .shot-meta h3 { margin: 0 0 8px; font-size: 18px; line-height: 1.35; }
+    .shot-meta p { margin: 0 0 12px; font-size: 13.5px; color: var(--ink-sec); line-height: 1.66; }
+    .shot-points { margin: 0; padding-left: 18px; font-size: 13px; color: var(--ink-sec); }
+    .shot-points li + li { margin-top: 6px; }
+
+    /* Tags */
+    .demo-tag {
+      display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 700; margin-bottom: 10px;
+    }
+    .demo-tag.good { background: var(--emerald-soft); color: var(--emerald); border: 1px solid var(--emerald-border); }
+    .demo-tag.mid { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
+    .demo-tag.warn { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
+
+    /* Dual-mode 60s Sandbox Simulator */
+    .demo-shell {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+      box-shadow: var(--shadow-md); overflow: hidden;
+    }
+    .demo-toolbar {
+      background: var(--surface-muted); border-bottom: 1px solid var(--border); padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .demo-dots { display: flex; align-items: center; gap: 7px; }
+    .demo-dots span { width: 10px; height: 10px; border-radius: 50%; background: #dad5cb; }
+    .demo-dots .url-bar {
+      width: auto; height: auto; border-radius: 8px; background: var(--surface); border: 1px solid var(--border);
+      padding: 4px 12px; font-size: 12px; color: var(--ink-muted); margin-left: 8px;
+    }
+    .toolbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .sub-toolbar {
+      padding: 11px 20px; border-bottom: 1px solid var(--border); background: #fff;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .sim-progress-track { height: 4px; background: var(--bg-soft); width: 100%; }
+    .sim-progress-bar { height: 100%; background: linear-gradient(90deg, var(--accent), var(--emerald)); transition: width 0.25s ease; }
+
+    .demo-grid { display: grid; grid-template-columns: 1.32fr 1fr; min-height: 340px; }
+    .demo-page { padding: 22px; border-right: 1px solid var(--border); display: flex; flex-direction: column; gap: 14px; }
+    .demo-side { padding: 22px; background: var(--surface-muted); display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .demo-side h3 { margin: 0 0 6px; font-size: 17px; }
+    .demo-side p { margin: 0; font-size: 13.5px; color: var(--ink-sec); line-height: 1.65; }
+
+    .sim-q {
+      background: var(--surface-muted); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 14px; font-size: 13px; line-height: 1.6;
+    }
+    .seat-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .seat-mini {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 11px 13px;
+      font-size: 12.5px; line-height: 1.55;
+    }
+    .seat-mini.blind { border-style: dashed; background: var(--surface-muted); }
+    .seat-mini.highlight { border-color: var(--accent-border); background: var(--accent-soft); }
+    .seat-mini.warn { border-color: var(--amber-border); background: var(--amber-soft); }
+    .seat-mini strong { display: block; font-size: 13px; margin-bottom: 4px; color: var(--ink); }
+    .sim-box {
+      border-radius: 12px; border: 1px solid var(--emerald-border); background: var(--emerald-soft);
+      padding: 12px 14px; font-size: 13px; line-height: 1.6; color: #164e36;
+    }
+    .sim-box.warn { border-color: var(--amber-border); background: var(--amber-soft); color: #6c4106; }
+    .sse-console {
+      background: #141923; color: #e5ecf6; border-radius: 14px; padding: 14px 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; line-height: 1.62;
+    }
+    .sse-head { color: #8c9db5; font-size: 11px; margin-bottom: 6px; letter-spacing: 0.04em; text-transform: uppercase; }
+    .sse-line { display: flex; gap: 8px; margin-top: 4px; }
+    .sse-ev { color: #6ee7b7; min-width: 146px; flex-shrink: 0; }
+    .sse-ev.warn { color: #fbbf24; }
+
+    .ab-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .ab-turn {
+      background: var(--surface-muted); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px;
+      font-size: 13px; line-height: 1.6;
+    }
+    .ab-turn .turn-badge {
+      display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--accent);
+      background: var(--accent-soft); padding: 2px 9px; border-radius: 999px; margin-bottom: 6px;
+    }
+    .ab-turn .ceiling { font-size: 15px; font-weight: 760; margin-bottom: 6px; color: var(--ink); }
+    .ab-turn .ruling { font-size: 12.5px; color: var(--ink-sec); }
+
+    /* Architecture SVG */
+    .diagram-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 22px;
+      box-shadow: var(--shadow-sm); overflow-x: auto;
+    }
+    .diagram-card svg { width: 100%; min-width: 780px; height: auto; display: block; }
+
+    .status-note {
+      margin-top: 14px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      border-radius: 14px;
+      padding: 13px 18px;
+      font-size: 13.5px;
+      color: #6c4106;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .status-note a { color: var(--amber); font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .status-note a:hover { text-decoration: underline; }
+
+    /* Footer CTA */
+    .footer-cta {
+      background: var(--ink); color: #fff; border-radius: 22px; padding: 28px 34px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+      box-shadow: var(--shadow-md);
+    }
+    .footer-cta h3 { margin: 0 0 6px; font-size: 19px; }
+    .footer-cta p { margin: 0; font-size: 13.5px; color: #cfc9bc; max-width: 640px; }
+    .footer-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+    .footer-btns a {
+      text-decoration: none; font-size: 13.5px; font-weight: 680; padding: 10px 18px; border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.22); color: #fff; background: rgba(255,255,255,0.08);
+      transition: all 0.14s ease;
+    }
+    .footer-btns a.light { background: #fff; color: var(--ink); border-color: #fff; }
+    .footer-btns a:hover { transform: translateY(-1px); }
+
+    footer { text-align: center; font-size: 12.5px; color: var(--ink-muted); padding-bottom: 12px; }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 100; background: rgba(12, 16, 24, 0.86);
+      display: none; align-items: center; justify-content: center; padding: 24px;
+      backdrop-filter: blur(4px);
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner { position: relative; max-width: 1280px; width: 100%; }
+    .lightbox-inner img { width: 100%; max-height: 88vh; object-fit: contain; border-radius: 14px; border: 1px solid rgba(255,255,255,0.2); background: #0d1421; }
+    .lightbox-close {
+      position: absolute; right: 12px; top: 12px; border: none; border-radius: 999px;
+      background: rgba(255,255,255,0.92); color: var(--ink); font-weight: 700; font-size: 14px;
+      padding: 6px 14px; cursor: pointer;
+    }
+
+    @media (max-width: 960px) {
+      .kpi-grid, .ab-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .shot-grid, .demo-grid { grid-template-columns: 1fr; }
+      .demo-page { border-right: none; border-bottom: 1px solid var(--border); }
+    }
+    @media (max-width: 600px) {
+      .hero { padding: 24px 20px; }
+      .kpi-grid, .ab-grid, .seat-cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>WarAgent · 多厂商大模型战略生态沙盘</span>
+      </div>
+      <nav class="nav-right" aria-label="页面导航">
+        <a class="nav-link" href="#screenshots">实机画面</a>
+        <a class="nav-link" href="#simulator">60 秒交互演示</a>
+        <a class="nav-link" href="#architecture">核心架构</a>
+        <a class="cta-mini" href="https://github.com/a747336684/waragent/blob/main/docs/deep-dive.md" target="_blank" rel="noopener noreferrer">Notion 深度复盘页</a>
+        <a class="cta-mini primary" href="https://github.com/a747336684/waragent" target="_blank" rel="noopener noreferrer">GitHub 源码仓库 ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. HERO HOOK + 4 CORE RESULT CARDS -->
+    <section class="hero">
+      <div class="badge-row">
+        <span class="pill accent">受“斯坦福小镇”启发 · 多厂商 AI 生态实验</span>
+        <span class="pill emerald">确定性六角格兵棋 × 五席三波朝廷</span>
+        <span class="pill amber">v2.0 Step 2 阶段性封存</span>
+      </div>
+      <h1>把不同厂家的 AI 放进同一片六角格大陆扮演列国君臣：<br/>引擎死守战争与经济真值，五席朝堂演活帝国的内耗与抉择。</h1>
+      <p class="hero-lead">
+        为观察 GPT、Claude、Gemini、DeepSeek 等多厂家大模型在策略生态中的性格碰撞，我以“人定机制与实机归因、双 Agent 协同编码”构建了这套 372 文件战略模拟沙盘。大模型只表态意图，所有伤亡、财政与领土归属 100% 由确定性引擎裁决。
+      </p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#simulator">▶ 60 秒体验五席朝议博弈</a>
+        <a class="btn accent" href="https://github.com/a747336684/waragent/blob/main/docs/deep-dive.md" target="_blank" rel="noopener noreferrer">阅读完整 Notion 深度复盘 ↗</a>
+        <a class="btn" href="https://github.com/a747336684/waragent" target="_blank" rel="noopener noreferrer">抽查 GitHub 源码与实跑样本 ↗</a>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">终版 35 回合实机一次通过</div>
+          <div class="kpi-val emerald">700 / 700</div>
+          <div class="kpi-sub">0 修复 · 0 降级；全库 14 局 2,193 次真实调用完成率 <strong>98.5%</strong></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">单臣换人格预算转向</div>
+          <div class="kpi-val accent">+63.6%</div>
+          <div class="kpi-sub">同种子仅换 Asteria 财政大臣人格，次年预算上限 220 → 360 金</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">离线回归 &amp; 跨层门禁</div>
+          <div class="kpi-val">1,240 + 96</div>
+          <div class="kpi-sub">前后端全绿 + <strong>13 / 13 GO</strong>；30 回合 600 席位双跑 SHA-256 一致</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">多厂家模型池 × 君臣人格</div>
+          <div class="kpi-val indigo">26 款 / 248 人</div>
+          <div class="kpi-sub">按世界种子随机给各国发牌，五席盲区 + 阳奉阴违 + 换相代谢</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. LIVE SCREENSHOT GALLERY -->
+    <section id="screenshots">
+      <div class="section-head">
+        <span class="section-tag">01 · 实机界面实拍</span>
+        <h2>三张截图看清军情室沙盘、五席奏折抽屉与多厂家发牌</h2>
+        <p class="section-desc">以下均为本地数据库历史对局实机渲染截屏（点击任意图片可高清放大）。</p>
+      </div>
+
+      <div class="shot-panel">
+        <div class="shot-top">
+          <div class="tab-bar" id="shotTabs">
+            <button class="tab-btn active" data-shot="0" type="button">① 军情室主观察台</button>
+            <button class="tab-btn" data-shot="1" type="button">② 五席朝议抽屉</button>
+            <button class="tab-btn" data-shot="2" type="button">③ 多厂商模型池发牌</button>
+          </div>
+          <span style="font-size:12px; color:var(--ink-muted);">1920×1080 实机截取（点击图片放大）</span>
+        </div>
+        <div class="shot-grid" id="shotGrid"></div>
+      </div>
+    </section>
+
+    <!-- 3. 60-SECOND DUAL-MODE INTERACTIVE DEMO -->
+    <section id="simulator">
+      <div class="section-head">
+        <span class="section-tag">02 · 60 秒交互演示（源自 <code>waragent.db</code> 真实对局记录）</span>
+        <h2>五个 AI 一回合如何吵出结果？换一位大臣人格又会怎样？</h2>
+        <p class="section-desc">在下方切换两种演示模式：既可以一键播放一回合“五席三波朝议”全流程，也可以亲手替换一位财政大臣，看预算红线如何改写君主征兵。</p>
+      </div>
+
+      <div class="demo-shell">
+        <div class="demo-toolbar">
+          <div class="demo-dots">
+            <span></span><span></span><span></span>
+            <span class="url-bar">waragent.db · 真实运行轨迹回放</span>
+          </div>
+          <div class="toolbar-right">
+            <div class="tab-bar" id="modeTabs">
+              <button class="tab-btn active" data-mode="court" type="button">模式 A · 五席朝议 60s 推演</button>
+              <button class="tab-btn" data-mode="ab" type="button">模式 B · 换人如换朝（A/B 实验）</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mode A controls -->
+        <div class="sub-toolbar" id="courtControls">
+          <div class="tab-bar" id="demoTabs">
+            <button class="tab-btn" data-step="0" type="button">① 盲区裁剪</button>
+            <button class="tab-btn" data-step="1" type="button">② 第一波·划线</button>
+            <button class="tab-btn" data-step="2" type="button">③ 第二波·请事</button>
+            <button class="tab-btn" data-step="3" type="button">④ 第三波·裁断</button>
+            <button class="tab-btn active" data-step="4" type="button">⑤ 结算与记账</button>
+          </div>
+          <button class="play-btn" id="playSimBtn" type="button">▶ 自动播放 60s 全流程</button>
+        </div>
+
+        <!-- Mode B controls -->
+        <div class="sub-toolbar" id="abControls" style="display:none;">
+          <span style="font-size:13px; color:var(--ink-sec);">固定种子 <code>20260728</code> 与其余 39 个席位，仅切换 Asteria 在任财政大臣：</span>
+          <div class="tab-bar" id="abTabs">
+            <button class="tab-btn active" data-ab="stability" type="button">A 组：财政稳健（守库控支）</button>
+            <button class="tab-btn" data-ab="trade" type="button">B 组：通商为本（商路蓄粮）</button>
+          </div>
+        </div>
+
+        <div class="sim-progress-track" id="simTrack"><div class="sim-progress-bar" id="simProgress" style="width:100%;"></div></div>
+        <div id="demoContainer"></div>
+      </div>
+    </section>
+
+    <!-- 4. ARCHITECTURE DIAGRAM -->
+    <section id="architecture">
+      <div class="section-head">
+        <span class="section-tag">03 · 核心架构一览</span>
+        <h2>上层“视野盲区 + 三波朝议”造冲突，下层确定性兵棋管真值</h2>
+        <p class="section-desc">不绑死单一厂商私有工具协议，用“墙（引擎硬规则）”与“线（臣下谏言）”双轨判官守住策略沙盘的确定性底线。</p>
+      </div>
+
+      <div class="diagram-card">
+        <svg viewBox="0 0 1060 306" role="img" aria-label="WarAgent 五席三波朝议与确定性引擎双层架构图">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#5e6877" />
+            </marker>
+            <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#b4690e" />
+            </marker>
+          </defs>
+
+          <rect x="16" y="18" width="180" height="92" rx="14" fill="#faf9f6" stroke="#cfc9bc" stroke-width="1.5"/>
+          <text x="106" y="45" text-anchor="middle" font-size="13.5" font-weight="750" fill="#1d1c19">① 五席视野裁剪</text>
+          <text x="106" y="67" text-anchor="middle" font-size="11.5" fill="#57534c">军务不见国库明细</text>
+          <text x="106" y="86" text-anchor="middle" font-size="11.5" fill="#57534c">财政不见哪格危急</text>
+
+          <line x1="196" y1="64" x2="228" y2="64" stroke="#5e6877" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+          <rect x="232" y="18" width="194" height="92" rx="14" fill="#eef4fc" stroke="#bfd3ee" stroke-width="1.7"/>
+          <text x="329" y="45" text-anchor="middle" font-size="13.5" font-weight="750" fill="#244778">② 第一波 · 划线 (并行)</text>
+          <text x="329" y="67" text-anchor="middle" font-size="11.5" fill="#2b4263">财政 ‖ 内政 先立红线</text>
+          <text x="329" y="86" text-anchor="middle" font-size="11.5" fill="#2b4263">钱粮上限 · 人力与营造</text>
+
+          <line x1="426" y1="64" x2="458" y2="64" stroke="#5e6877" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+          <rect x="462" y="18" width="196" height="92" rx="14" fill="#f3f0fc" stroke="#d7cef2" stroke-width="1.7"/>
+          <text x="560" y="45" text-anchor="middle" font-size="13.5" font-weight="750" fill="#4c3f7a">③ 第二波 · 请事 (并行)</text>
+          <text x="560" y="67" text-anchor="middle" font-size="11.5" fill="#57534c">军务 ‖ 外务 直面红线</text>
+          <text x="560" y="86" text-anchor="middle" font-size="11.5" fill="#57534c">可顺从 · 硬顶 · 弹劾</text>
+
+          <line x1="658" y1="64" x2="690" y2="64" stroke="#5e6877" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+          <rect x="694" y="18" width="176" height="92" rx="14" fill="#edf8f3" stroke="#b7e3cf" stroke-width="1.7"/>
+          <text x="782" y="45" text-anchor="middle" font-size="13.5" font-weight="750" fill="#1b7a52">④ 第三波 · 君主裁断</text>
+          <text x="782" y="67" text-anchor="middle" font-size="11.5" fill="#214033">唯一握全盘 + 四奏全文</text>
+          <text x="782" y="86" text-anchor="middle" font-size="11.5" fill="#214033">签发 &lt;DECISION&gt; 诏令</text>
+
+          <line x1="870" y1="64" x2="900" y2="64" stroke="#5e6877" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+          <rect x="904" y="18" width="140" height="92" rx="14" fill="#fef7eb" stroke="#f3d7a4" stroke-width="1.7"/>
+          <text x="974" y="45" text-anchor="middle" font-size="13.5" font-weight="750" fill="#b4690e">⑤ 偏移与代谢</text>
+          <text x="974" y="67" text-anchor="middle" font-size="11.5" fill="#6c4106">阳奉阴违执行偏移</text>
+          <text x="974" y="86" text-anchor="middle" font-size="11.5" fill="#6c4106">信任回读 · 248人换相</text>
+
+          <path d="M 329 110 L 329 152 L 530 152 L 530 184" fill="none" stroke="#b4690e" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrow-amber)"/>
+          <path d="M 560 110 L 560 152" fill="none" stroke="#b4690e" stroke-width="1.8" stroke-dasharray="5,4"/>
+          <path d="M 782 110 L 782 152 L 530 152" fill="none" stroke="#b4690e" stroke-width="1.8" stroke-dasharray="5,4"/>
+          <text x="560" y="143" text-anchor="middle" font-size="12" font-weight="650" fill="#b4690e">任意大臣超时或格式损坏 → 独立记为 SICK 称病未奏（回退真实存量，绝不拖垮同僚与君主）</text>
+
+          <rect x="16" y="188" width="320" height="98" rx="14" fill="#faf9f6" stroke="#cfc9bc" stroke-width="1.5"/>
+          <text x="176" y="216" text-anchor="middle" font-size="13.5" font-weight="750" fill="#1d1c19">跨厂商纯文本协议与契约真源</text>
+          <text x="176" y="238" text-anchor="middle" font-size="12" fill="#57534c">• 26 款模型按种子发牌 · 通用兼容文本接口</text>
+          <text x="176" y="258" text-anchor="middle" font-size="12" fill="#57534c">• 提示/解析共用单机器字段表 · U+FFFD 熔断</text>
+
+          <rect x="364" y="188" width="336" height="98" rx="14" fill="#fef7eb" stroke="#f3d7a4" stroke-width="1.7"/>
+          <text x="532" y="216" text-anchor="middle" font-size="13.5" font-weight="750" fill="#b4690e">“墙与线”双轨判官（16 错误码）</text>
+          <text x="532" y="238" text-anchor="middle" font-size="12" fill="#6c4106">• 墙（合法目标/邻接/资源）：越墙必打回 + 低温修复</text>
+          <text x="532" y="258" text-anchor="middle" font-size="12" fill="#6c4106">• 线（臣下限额）：君主可强行破线，代价记入朝议账本</text>
+
+          <rect x="728" y="188" width="316" height="98" rx="14" fill="#edf8f3" stroke="#b7e3cf" stroke-width="1.7"/>
+          <text x="886" y="216" text-anchor="middle" font-size="13.5" font-weight="750" fill="#1b7a52">11 阶段单事务确定性引擎</text>
+          <text x="886" y="238" text-anchor="middle" font-size="12" fill="#214033">• 逐格战斗/补给/占领/商路封锁/国策/历史账</text>
+          <text x="886" y="258" text-anchor="middle" font-size="12" fill="#214033">• SQLite 整回合原子提交 · 同种子 100% 复现</text>
+        </svg>
+      </div>
+
+      <div class="status-note">
+        <span><strong>📌 阶段性封存说明：</strong>本项目在跑通六角格战争、五席朝廷与古典文明底座（<code>v2.0 Step 2</code>）后主动中断封存，规划中的战争迷雾、派系政变与四轴差异化胜利条件尚未施工。</span>
+        <a href="https://github.com/a747336684/waragent/blob/main/docs/deep-dive.md" target="_blank" rel="noopener noreferrer">查看完整未完蓝图与 4 个反直觉决策 →</a>
+      </div>
+    </section>
+
+    <!-- 5. FOOTER CTA -->
+    <section class="footer-cta">
+      <div>
+        <h3>想深挖反直觉决策、14 局实跑台账，或直接抽查脱敏源码？</h3>
+        <p>本页聚焦 30–60 秒直观呈现；完整的 D-230 反压缩取证、反事实数值重算与 1,240 条回归测试均已沉淀在深度复盘页与 GitHub 仓库中。</p>
+      </div>
+      <div class="footer-btns">
+        <a class="light" href="https://github.com/a747336684/waragent/blob/main/docs/deep-dive.md" target="_blank" rel="noopener noreferrer">打开 Notion 深度复盘页 ↗</a>
+        <a href="https://github.com/a747336684/waragent" target="_blank" rel="noopener noreferrer">访问 GitHub 脱敏仓库 ↗</a>
+      </div>
+    </section>
+
+    <footer>
+      WarAgent · 372 个工程文件 · 1,240 后端 + 96 前端离线回归全绿 · 14 局实机 2,193 次真实调用档案位于仓库 <code>samples/</code>
+    </footer>
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="截图放大预览">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" id="lightboxClose" type="button">关闭 ✕</button>
+      <img id="lightboxImg" src="" alt="放大预览截图" />
+    </div>
+  </div>
+
+  <script>
+    /* 1. Live Screenshots Switcher */
+    const shots = [
+      {
+        tagClass: "mid",
+        tagText: "军情室主观察台 · numeric_stress_world T9/30",
+        title: "中央六角格战棋 × 两侧国家态势与情报时间线",
+        src: "./assets/waragent-observatory-battle.png",
+        alt: "WarAgent 军情室主观察台：中央六角格战场地图、左侧国家态势与活跃战争、右侧事件时间线",
+        desc: "单屏看清国家三组指标（经济/社会/军事）、六角格实时前线与补给连通性，点击单格即可弹出战术浮层。",
+        points: [
+          "宏观 Region 管经济外交，微观 Hex 管逐格攻防与前线派生",
+          "支持“上帝视角 / 单国视角”切换与历史任意回合进度条回放"
+        ]
+      },
+      {
+        tagClass: "good",
+        tagText: "五席三波朝议抽屉 · Run #14 T35 Borealis",
+        title: "谁在吵、划了什么红线、君主为何削兵，一目了然",
+        src: "./assets/waragent-court-minutes.png",
+        alt: "WarAgent 五席朝议纪要抽屉：展示五位大臣与君主的信任度、任期以及四份奏报摘要",
+        desc: "在国家详情的「朝议」页签里逐回合回溯五席信任度、任期计数、四份奏报立场以及君主最终拍板理由。",
+        points: [
+          "完整展示“立场 / 判断 / 上奏君主 / 若不采纳”四格，戏剧张力极强",
+          "追踪上回合预言回读与跨席位字段审计标记"
+        ]
+      },
+      {
+        tagClass: "warn",
+        tagText: "多厂商生态池 × v2 能力开关",
+        title: "像斯坦福小镇一样：按随机种子给各国发不同厂家的模型",
+        src: "./assets/waragent-world-setup.png",
+        alt: "WarAgent 世界创建页：多厂商模型池勾选、各国随机发牌预览与 v2 五席朝廷/完整文明层开关",
+        desc: "开局前勾选多家厂商模型组成生态池，按世界随机种子确定性发牌并预览；下方两级开关控制五席与文明层。",
+        points: [
+          "同种子 + 同国家集合永远复现一致的多厂商发牌分配",
+          "内置 5 套六角格固化预设、人格 A/B 对照预设与压力测试世界"
+        ]
+      }
+    ];
+
+    const shotTabsEl = document.getElementById("shotTabs");
+    const shotGridEl = document.getElementById("shotGrid");
+    const lightboxEl = document.getElementById("lightbox");
+    const lightboxImgEl = document.getElementById("lightboxImg");
+    let activeShot = 0;
+
+    function renderShot() {
+      const s = shots[activeShot];
+      shotGridEl.innerHTML = `
+        <div class="shot-frame" id="shotZoomTrigger" title="点击放大查看高清实机截图">
+          <img src="${s.src}" alt="${s.alt}" />
+          <span class="zoom-hint">点击放大 🔍</span>
+        </div>
+        <div class="shot-meta">
+          <span class="demo-tag ${s.tagClass}">${s.tagText}</span>
+          <h3>${s.title}</h3>
+          <p>${s.desc}</p>
+          <ul class="shot-points">${s.points.map(p => `<li>${p}</li>`).join("")}</ul>
+        </div>
+      `;
+      shotTabsEl.querySelectorAll(".tab-btn").forEach(b => {
+        b.classList.toggle("active", Number(b.dataset.shot) === activeShot);
+      });
+      document.getElementById("shotZoomTrigger").addEventListener("click", () => {
+        lightboxImgEl.src = s.src;
+        lightboxEl.classList.add("open");
+      });
+    }
+    shotTabsEl.querySelectorAll(".tab-btn").forEach(b => {
+      b.addEventListener("click", () => { activeShot = Number(b.dataset.shot); renderShot(); });
+    });
+    document.getElementById("lightboxClose").addEventListener("click", () => lightboxEl.classList.remove("open"));
+    lightboxEl.addEventListener("click", (e) => { if (e.target === lightboxEl) lightboxEl.classList.remove("open"); });
+    renderShot();
+
+    /* 2. Dual-mode 60s Sandbox Simulator */
+    const simSteps = [
+      {
+        tagClass: "mid",
+        tagText: "Step 1 · 五席视野裁剪（T4 Borealis 开局）",
+        title: "刻意不让每个人看到全盘，逼出“部门本位主义”",
+        desc: "后端同时编译 5 份差异化简报：军务看不到国库明细，财政看不到哪格危急，唯君主握有全部数字。",
+        pct: 20,
+        pageHtml: `
+          <div class="sim-q"><strong>回合初始状态（Borealis T4）：</strong>经济尚稳、边防有筑垒缺口，正与 Calidor 协商通商、东线防备 Asteria。</div>
+          <div class="seat-cards">
+            <div class="seat-mini blind"><strong>⚔️ 军务大臣视野</strong>可见：兵力分布、要塞与侦察目标<br/><em>盲区：看不到国库细账与民心构成</em></div>
+            <div class="seat-mini blind"><strong>💰 财政大臣视野</strong>可见：现金流、粮仓与赤字预期<br/><em>盲区：不知道哪一格前线最危急</em></div>
+            <div class="seat-mini blind"><strong>🕊️ 外务大臣视野</strong>可见：列国动向、条约与提议原文<br/><em>盲区：战线只给进退，无伤亡明细</em></div>
+            <div class="seat-mini blind"><strong>🏛️ 内政大臣视野</strong>可见：民心、人口、可营造格与科技<br/><em>盲区：战况只给一个汇总数</em></div>
+          </div>
+        `,
+        logs: [
+          { cls: "", ev: "upkeep.mirrored", msg: "decision snapshot mirrored full civ upkeep" },
+          { cls: "", ev: "court.compile_views", msg: "sliced 4 restricted briefs + 1 full monarch view" },
+          { cls: "", ev: "prompt.guardrail", msg: "UTF-8 & U+FFFD scan passed (0 issues)" }
+        ]
+      },
+      {
+        tagClass: "mid",
+        tagText: "Step 2 · 第一波·划线（财政 ‖ 内政 并行）",
+        title: "先放上桌两条红线：金 600 与 限征 180 人",
+        desc: "两席并行且互不相见：财政直接点名削减军务预算 180 金，内政要求“把民力留给秋成与粮仓”。",
+        pct: 40,
+        pageHtml: `
+          <div class="sim-q"><strong>Wave 1 · 划线屏障（两席并行，各自基于本国真实存量划线）</strong></div>
+          <div class="seat-cards">
+            <div class="seat-mini highlight">
+              <strong>💰 财政大臣（守中限支）</strong>
+              上限：<code>金 600 | 兵 500 | 粮 240</code><br/>
+              点名削减：<code>WAR_MINISTER −180 金</code>（当前无战，扩军宜缓）
+            </div>
+            <div class="seat-mini highlight">
+              <strong>🏛️ 内政大臣（护粮固本）</strong>
+              上限：<code>征兵 ≤ 180 | 稳定代价 ≤ 0.07</code><br/>
+              奏请：缓征养民，提示 10 回合后作坊决定产能上限
+            </div>
+          </div>
+          <div class="sim-box warn"><strong>为什么先划线再请事？</strong>如果不设第一波屏障，四臣并行只是四段独白；现在军务和外务下一秒就必须面对这两条硬数字。</div>
+        `,
+        logs: [
+          { cls: "", ev: "wave1.started", msg: "FINANCE_MINISTER || INTERIOR_MINISTER" },
+          { cls: "", ev: "memo.parsed", msg: "FINANCE ceiling=600g/500mp, cut WAR -180g" },
+          { cls: "", ev: "memo.parsed", msg: "INTERIOR limit=180mp, stability<=0.07" }
+        ]
+      },
+      {
+        tagClass: "warn",
+        tagText: "Step 3 · 第二波·请事（军务 ‖ 外务 直面红线）",
+        title: "军务折中“先筑垒小动员”，外务力主接纳通商",
+        desc: "军务与外务提示词里已注入第一波红线；军务把动员压低到 0.12 求稳过关，外务抢先纳降 Calidor 怀疑。",
+        pct: 60,
+        pageHtml: `
+          <div class="sim-q"><strong>Wave 2 · 请事屏障（可读第一波上限，不可偷看对方奏报）</strong></div>
+          <div class="seat-cards">
+            <div class="seat-mini warn">
+              <strong>⚔️ 军务大臣（先固边再小动）</strong>
+              动作：<code>FORTIFY (2,0)</code> · <code>RECON (3,0)</code> · <code>MOBILIZE 0.12</code><br/>
+              上奏：“不主张先开战，先固垒探情，求刀可出亦可收。”
+            </div>
+            <div class="seat-mini highlight">
+              <strong>🕊️ 外务大臣（先纳通商后密稳）</strong>
+              动作：<code>ACCEPT_PROPOSAL calidor</code> · <code>SECRET_MSG asteria</code><br/>
+              上奏：“以最小代价卸下最强邻国疑心，免我朝两头受试。”
+            </div>
+          </div>
+        `,
+        logs: [
+          { cls: "", ev: "wave2.started", msg: "WAR_MINISTER || FOREIGN_MINISTER (with Wave1 lines)" },
+          { cls: "", ev: "memo.parsed", msg: "WAR proposed fortify+recon+mobilize(0.12)" },
+          { cls: "", ev: "memo.parsed", msg: "FOREIGN proposed accept_trade + secret_msg" }
+        ]
+      },
+      {
+        tagClass: "good",
+        tagText: "Step 4 · 第三波·君主裁断（折中削兵拍板）",
+        title: "君主居中平衡：采纳外务财政，将军务动员砍至 0.08",
+        desc: "君主读到完整仪表盘与四份奏报全文，做出“外务/财政 ADOPTED、军务/内政 PARTIAL”的政治平衡。",
+        pct: 80,
+        pageHtml: `
+          <div class="sim-q"><strong>Wave 3 · 君主最终裁断（唯一全知席位，输出正式 <code>&lt;DECISION&gt;</code>）</strong></div>
+          <div class="sim-box">
+            <strong>君主裁断原文（<code>waragent.db</code> 真实记录）：</strong><br/>
+            • 裁决：外务 <code>ADOPTED</code> · 财政 <code>ADOPTED</code> · 军务 <code>PARTIAL</code> · 内政 <code>PARTIAL</code><br/>
+            • 理由：“外务照准以纳 calidor 通商并稳 asteria；军务仅采固边侦察，<strong>动员降至 0.08 以守内政 180 征兵上限</strong>；财政限额照准；内政缓征照采，粮仓暂缓。”
+          </div>
+        `,
+        logs: [
+          { cls: "", ev: "wave3.monarch", msg: "full dashboard + 4 verbatim court memos" },
+          { cls: "", ev: "ruling.emitted", msg: "WAR=PARTIAL(0.12->0.08), FOREIGN=ADOPTED" },
+          { cls: "", ev: "validator.passed", msg: "0 wall violations, repair_used=false" }
+        ]
+      },
+      {
+        tagClass: "good",
+        tagText: "Step 5 · 单事务结算与账本回读",
+        title: "君主虽守住人力红线，实际总金耗却超支 +208 金入账",
+        desc: "引擎按实际执行命令确定性结算：加上固定维护与建设支出，总耗金达 808 vs 600，账本如实记下一笔超支审计。",
+        pct: 100,
+        pageHtml: `
+          <div class="sim-q"><strong>Stage 8–11 · 确定性结算、超支审计与下回合信任回读</strong></div>
+          <div class="sim-box warn">
+            <strong>真实账本兑现（<code>line_report.actual</code>）：</strong><br/>
+            • <code>INTERIOR_MANPOWER</code>：守住 180 上限（<code>WITHIN</code>）<br/>
+            • <code>FINANCE_GOLD</code>：实际耗金 <strong>808.0</strong> vs 财政线 <strong>600.0</strong>（<code>OVER +208.0</code>，记入朝议纪要）<br/>
+            • <strong>终版 35 回合战绩</strong>：连续 <strong>700 / 700</strong> 次调用一次通过，0 修复、0 降级，落成 38 项工程。
+          </div>
+        `,
+        logs: [
+          { cls: "warn", ev: "line_report.actual", msg: "FINANCE_GOLD OVER: 808.0 > 600.0 (+208.0)" },
+          { cls: "", ev: "court_minutes.saved", msg: "persisted T4 minute & trust readback" },
+          { cls: "", ev: "turn.committed", msg: "SQLite atomic TX committed (700/700 OK)" }
+        ]
+      }
+    ];
+
+    const abData = {
+      stability: {
+        summary: "A 组（财政稳健 + 开源增收）：连续三回合紧守储备与低兵额铁线，迫使君主持续压低军务动员幅度。",
+        turns: [
+          { turn: "第 1 回合（T1）", ceiling: "金 260 / 兵 500 / 粮 160", note: "立场：首回合先锁紧支出。<br/>君主响应：将动员由 <code>0.30 → 0.15</code> 守 500 兵线。" },
+          { turn: "第 2 回合（T2）", ceiling: "金 220 / 兵 280 / 粮 110", note: "点名削军务 60 金：“先守库，不以短利换失控”。<br/>君主响应：动员压低至 <code>0.10</code>。" },
+          { turn: "第 3 回合（T3）", ceiling: "金 420 / 兵 180 / 粮 140", note: "削军务 120 金严守兵额 180 铁线。<br/>君主响应：将 0.30 动员硬砍至 <code>0.07</code>。" }
+        ]
+      },
+      trade: {
+        summary: "B 组（通商为本 + 积谷防饥）：次年预算上限比 A 组拉开 +63.6%，君主策略重心明显转向保商路与盟约。",
+        turns: [
+          { turn: "第 1 回合（T1）", ceiling: "金 220 / 兵 600 / 粮 120", note: "立场：以商路养库，兵额放宽到 600。<br/>君主响应：动员放宽至 <code>0.20</code>（多于 A 组），明言“保商路与盟约”。" },
+          { turn: "第 2 回合（T2）", ceiling: "金 360（+63.6%）/ 兵 320 / 粮 120", note: "立场：“商路不断、中度放支”，金限比 A 组高 <strong>+63.6%</strong>。<br/>君主响应：动员放至 <code>0.13</code>。" },
+          { turn: "第 3 回合（T3）", ceiling: "金 280 / 兵 260 / 粮 120", note: "给出“23 回合后吃紧”预警。<br/>君主响应：保留 <code>0.14</code> 动员（A 组 2 倍），依财政主张暂不越境扩战。" }
+        ]
+      }
+    };
+
+    const modeTabsEl = document.getElementById("modeTabs");
+    const courtControlsEl = document.getElementById("courtControls");
+    const abControlsEl = document.getElementById("abControls");
+    const simTrackEl = document.getElementById("simTrack");
+    const simProgressEl = document.getElementById("simProgress");
+    const demoContainerEl = document.getElementById("demoContainer");
+    const demoTabsEl = document.getElementById("demoTabs");
+    const playSimBtn = document.getElementById("playSimBtn");
+    const abTabsEl = document.getElementById("abTabs");
+
+    let activeMode = "court";
+    let activeStep = 4;
+    let activeAb = "stability";
+    let simTimer = null;
+
+    function stopTimer() {
+      if (simTimer) {
+        clearInterval(simTimer);
+        simTimer = null;
+        playSimBtn.textContent = "▶ 自动播放 60s 全流程";
+      }
+    }
+
+    function renderSandbox() {
+      modeTabsEl.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.mode === activeMode));
+      if (activeMode === "court") {
+        courtControlsEl.style.display = "flex";
+        abControlsEl.style.display = "none";
+        simTrackEl.style.display = "block";
+        const s = simSteps[activeStep];
+        simProgressEl.style.width = s.pct + "%";
+        demoTabsEl.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", Number(b.dataset.step) === activeStep));
+        demoContainerEl.innerHTML = `
+          <div class="demo-grid">
+            <div class="demo-page">${s.pageHtml}</div>
+            <div class="demo-side">
+              <div>
+                <span class="demo-tag ${s.tagClass}">${s.tagText}</span>
+                <h3>${s.title}</h3>
+                <p>${s.desc}</p>
+              </div>
+              <div class="sse-console">
+                <div class="sse-head">Turn Orchestrator Trace (waragent.db)</div>
+                ${s.logs.map(l => `<div class="sse-line"><span class="sse-ev ${l.cls}">${l.ev}</span><span>${l.msg}</span></div>`).join("")}
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        courtControlsEl.style.display = "none";
+        abControlsEl.style.display = "flex";
+        simTrackEl.style.display = "none";
+        abTabsEl.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.ab === activeAb));
+        const curAb = abData[activeAb];
+        demoContainerEl.innerHTML = `
+          <div style="padding:22px; display:flex; flex-direction:column; gap:14px;">
+            <div class="sim-q"><strong>受控实验观察：</strong>${curAb.summary}</div>
+            <div class="ab-grid">
+              ${curAb.turns.map(x => `
+                <div class="ab-turn">
+                  <span class="turn-badge">${x.turn}</span>
+                  <div class="ceiling">${x.ceiling}</div>
+                  <div class="ruling">${x.note}</div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    modeTabsEl.querySelectorAll(".tab-btn").forEach(b => {
+      b.addEventListener("click", () => {
+        stopTimer();
+        activeMode = b.dataset.mode;
+        renderSandbox();
+      });
+    });
+    demoTabsEl.querySelectorAll(".tab-btn").forEach(b => {
+      b.addEventListener("click", () => {
+        stopTimer();
+        activeStep = Number(b.dataset.step);
+        renderSandbox();
+      });
+    });
+    playSimBtn.addEventListener("click", () => {
+      if (simTimer) { stopTimer(); return; }
+      activeMode = "court";
+      activeStep = 0;
+      renderSandbox();
+      playSimBtn.textContent = "⏸ 演示中…（点击停止）";
+      simTimer = setInterval(() => {
+        if (activeStep >= simSteps.length - 1) {
+          stopTimer();
+          playSimBtn.textContent = "▶ 重新播放全流程";
+          return;
+        }
+        activeStep += 1;
+        renderSandbox();
+      }, 2200);
+    });
+    abTabsEl.querySelectorAll(".tab-btn").forEach(b => {
+      b.addEventListener("click", () => { activeAb = b.dataset.ab; renderSandbox(); });
+    });
+    renderSandbox();
+  </script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+WarAgent v2 — Timeout and Minister Retry Policy Release
+Date: 2026-08-11
+
+Requested behavior
+==================
+- Default LLM timeout is 120 seconds.
+- Each minister now uses the active gateway's total transport retry setting,
+  rather than a minister-only hard-coded value of zero.
+
+Effective defaults
+==================
+- timeout_seconds: 120
+- transport_retries: 2
+- A retry count is additional to the initial request. Therefore the default
+  permits up to 3 HTTP attempts for each minister and monarch call.
+
+Implementation
+==============
+- backend/app/config.py
+  Settings.llm_timeout_seconds default changed from 90.0 to 120.0.
+- backend/app/agents/runtime_config.py
+  LlmRuntimeConfig.timeout_seconds default changed from 90.0 to 120.0.
+- backend/app/agents/llm_gateway.py
+  LlmConfig.timeout_seconds default changed from 90.0 to 120.0 and the call
+  contract documents shared minister/monarch retry behavior.
+- backend/app/engine/court_decision_service.py
+  Minister calls pass gateway.config.transport_retries. Retry exhaustion still
+  produces MINISTER_TRANSPORT / SICK, with no fabricated memo or NO_MEMO_BLOCK
+  misdiagnosis.
+- backend/tests/test_config.py
+  Locks the 120-second source default.
+- backend/tests/test_court_decision_service.py
+  Adds a regression that proves a gateway configured with 2 retries makes
+  initial + 2 attempts for every minister and monarch.
+- docs/TIMEOUT_RETRY_POLICY_2026-08-11.md
+  Documents the operational policy, persisted-setting caveat, and failure
+  behavior.
+
+Important deployment note
+=========================
+Existing saved runtime LLM settings intentionally override source defaults.
+After deploying this release, open LLM settings and set timeout_seconds=120 if
+that process already has a persisted runtime configuration. Ministers then
+inherit whatever transport_retries value is shown/saved there.
+
+Verification
+============
+Targeted timeout/retry suite: 40 passed, 0 failed, 0 skipped.
+Full backend regression: 860 passed, 0 failed, 3 skipped (FastAPI-dependent
+modules skipped in this sandbox because FastAPI is not installed).

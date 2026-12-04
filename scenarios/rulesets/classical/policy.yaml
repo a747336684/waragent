@@ -1,0 +1,88 @@
+# WarAgent v2.0 第二步 · classical 四轴国策与遗产（B5 已定价）
+max_proposed_works_per_turn: 1
+# D-196 / D-210：本朝之志不是逐回合加成；它只在开局选定四轴初值，
+# 并留下可机械判定的终局条件。两种目标故意给出不同的四轴组合。
+default_reign_goal: ordered_prosperity
+reign_goals:
+  - id: ordered_prosperity
+    title: 整饬国计、充盈府库
+    initial_options:
+      policy_military: standing_army
+      policy_taxation: heavy_taxation
+      policy_foreign_posture: open_trade
+      policy_interior_focus: public_works
+    condition: {type: treasury_at_least, value: 1200.0}
+  - id: learned_peace
+    title: 休兵养民、兴办学宫
+    initial_options:
+      policy_military: militia_levy
+      policy_taxation: light_taxation
+      policy_foreign_posture: closed_borders
+      policy_interior_focus: academies
+    condition: {type: peace_years, years: 20.0}
+axes:
+  - id: policy_military
+    seat: WAR_MINISTER
+    default: standing_army
+    cooldown_years: 10.0
+    options:
+      - id: standing_army
+        modifiers:
+          - {kind: MOBILIZATION_CEILING, scope: COUNTRY, add: 0.10, mul: 1.0}
+          - {kind: GOLD_YIELD, scope: COUNTRY, add: 0.0, mul: 0.95}
+      - id: militia_levy
+        modifiers:
+          - {kind: GOLD_YIELD, scope: COUNTRY, add: 0.0, mul: 1.05}
+          - {kind: MOBILIZATION_CEILING, scope: COUNTRY, add: -0.10, mul: 1.0}
+  - id: policy_taxation
+    seat: FINANCE_MINISTER
+    default: heavy_taxation
+    cooldown_years: 10.0
+    options:
+      - id: heavy_taxation
+        modifiers:
+          - {kind: TAX_RATE, scope: COUNTRY, add: 0.05, mul: 1.0}
+          - {kind: POPULATION_GROWTH, scope: COUNTRY, add: -0.005, mul: 1.0}
+      - id: light_taxation
+        modifiers:
+          - {kind: POPULATION_GROWTH, scope: COUNTRY, add: 0.005, mul: 1.0}
+          - {kind: TAX_RATE, scope: COUNTRY, add: -0.05, mul: 1.0}
+  - id: policy_foreign_posture
+    seat: FOREIGN_MINISTER
+    default: open_trade
+    cooldown_years: 10.0
+    options:
+      - id: open_trade
+        modifiers:
+          - {kind: TRADE_ROUTE_VALUE, scope: COUNTRY, add: 0.0, mul: 1.15}
+          - {kind: FORTIFICATION, scope: COUNTRY, add: 0.0, mul: 0.95}
+      - id: closed_borders
+        modifiers:
+          - {kind: FORTIFICATION, scope: COUNTRY, add: 0.0, mul: 1.10}
+          - {kind: TRADE_ROUTE_VALUE, scope: COUNTRY, add: 0.0, mul: 0.85}
+  - id: policy_interior_focus
+    seat: INTERIOR_MINISTER
+    default: public_works
+    cooldown_years: 10.0
+    options:
+      - id: public_works
+        modifiers:
+          - {kind: CONSTRUCTION_SPEED, scope: COUNTRY, add: 0.0, mul: 1.15}
+          - {kind: RESEARCH_RATE, scope: COUNTRY, add: 0.0, mul: 0.90}
+      - id: academies
+        modifiers:
+          - {kind: RESEARCH_RATE, scope: COUNTRY, add: 0.0, mul: 1.15}
+          - {kind: CONSTRUCTION_SPEED, scope: COUNTRY, add: 0.0, mul: 0.90}
+legacies:
+  - id: long_peace
+    condition: {type: peace_years, years: 20.0}
+    modifiers:
+      - {kind: POPULATION_GROWTH, scope: COUNTRY, add: 0.005, mul: 1.0}
+  - id: total_victory
+    condition: {type: war_won_outright}
+    modifiers:
+      - {kind: FORTIFICATION, scope: COUNTRY, add: 0.0, mul: 1.08}
+  - id: first_to_tech
+    condition: {type: tech_first}
+    modifiers:
+      - {kind: RESEARCH_RATE, scope: COUNTRY, add: 0.0, mul: 1.08}

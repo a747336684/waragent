@@ -1,0 +1,51 @@
+{
+  "checks": {
+    "food_in_finance": true,
+    "food_in_monarch": true,
+    "score_facts_in_all_ministers": true
+  },
+  "country_id": "asteria",
+  "court_memos_block": {
+    "chars": 1664,
+    "tokens": 1073
+  },
+  "minister": {
+    "FINANCE_MINISTER": {
+      "chars": 4434,
+      "tokens": 2369
+    },
+    "FOREIGN_MINISTER": {
+      "chars": 5078,
+      "tokens": 2583
+    },
+    "INTERIOR_MINISTER": {
+      "chars": 5846,
+      "tokens": 3095
+    },
+    "WAR_MINISTER": {
+      "chars": 4910,
+      "tokens": 2482
+    }
+  },
+  "monarch": {
+    "chars": 9097,
+    "headroom": 1013,
+    "section_tokens": {
+      "ACTIVE_COMMITMENTS": 17,
+      "ACTIVE_RELATIONS": 122,
+      "CHANGES_SINCE_LAST_TURN": 17,
+      "COURT_MEMOS": 1073,
+      "CURRENT_DASHBOARD": 302,
+      "LEGAL_ACTIONS": 613,
+      "MEMORY": 10,
+      "OUTPUT_PROTOCOL": 1050,
+      "ROLE": 1363,
+      "TAIL_REMINDER": 112,
+      "WAR_SITUATION": 308
+    },
+    "tokens": 4987,
+    "trimmed_sections": []
+  },
+  "ruleset_id": "classical",
+  "turn": 1
+}

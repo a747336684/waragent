@@ -1,0 +1,116 @@
+# WarAgent v2.0 第二步 · classical 科技与时代（B5 已定价）
+# 目标：每个时代驻留约 10–12 年；科技完成每回合至多一门，溢出结转。
+default_focus: ""
+# D-214：每新增 1 研究点需配 10 金；实际点数同时受拨款与当时国库夹取。
+research_gold_per_point: 10.0
+research_catchup:
+  add_per_era_behind: 1.0
+  mul_per_era_behind: 0.15
+  max_eras_behind: 3
+
+eras:
+  - id: era_1
+    order: 1
+    unlock_requires: {techs: [], min_years: 0.0}
+    modifiers: []
+  - id: era_2
+    order: 2
+    unlock_requires: {techs: [era_1_tech_a, era_1_tech_b], min_years: 10.0}
+    modifiers:
+      - {kind: INDUSTRY_YIELD, add: 0.0, mul: 1.05}
+  - id: era_3
+    order: 3
+    unlock_requires: {techs: [era_2_tech_a, era_2_tech_b], min_years: 12.0}
+    modifiers:
+      - {kind: TRADE_ROUTE_VALUE, add: 0.0, mul: 1.05}
+  - id: era_4
+    order: 4
+    unlock_requires: {techs: [era_3_tech_a, era_3_tech_b], min_years: 12.0}
+    modifiers:
+      - {kind: RESEARCH_RATE, add: 0.0, mul: 1.08}
+techs:
+  - id: era_1_tech_a
+    era: era_1
+    prereqs: []
+    cost: 8.0
+    tags: []
+    unlocks: []
+    modifiers: [{kind: FOOD_YIELD, add: 0.0, mul: 1.05}]
+  - id: era_1_tech_b
+    era: era_1
+    prereqs: []
+    cost: 9.0
+    tags: []
+    # D-192：工坊不是开局免费设施；研成此项后才通过 B 的科技门。
+    unlocks: [WORKSHOP]
+    modifiers: [{kind: INDUSTRY_YIELD, add: 0.0, mul: 1.05}]
+  - id: era_1_tech_c
+    era: era_1
+    prereqs: [era_1_tech_a]
+    cost: 7.0
+    tags: [military]
+    unlocks: []
+    modifiers: [{kind: FORTIFICATION, add: 0.0, mul: 1.08}]
+  - id: era_2_tech_a
+    era: era_2
+    prereqs: [era_1_tech_a]
+    cost: 10.0
+    tags: []
+    unlocks: []
+    modifiers: [{kind: RESEARCH_RATE, add: 0.0, mul: 1.05}]
+  - id: era_2_tech_b
+    era: era_2
+    prereqs: [era_1_tech_b]
+    cost: 11.0
+    tags: []
+    unlocks: []
+    modifiers: [{kind: CONSTRUCTION_SPEED, add: 0.0, mul: 1.08}]
+  - id: era_2_tech_c
+    era: era_2
+    prereqs: [era_1_tech_c]
+    cost: 9.0
+    tags: [military]
+    unlocks: []
+    modifiers: [{kind: MOBILIZATION_CEILING, add: 0.05, mul: 1.0}]
+  - id: era_3_tech_a
+    era: era_3
+    prereqs: [era_2_tech_a]
+    cost: 13.0
+    tags: []
+    unlocks: []
+    modifiers: [{kind: POPULATION_CAP, add: 0.0, mul: 1.08}]
+  - id: era_3_tech_b
+    era: era_3
+    prereqs: [era_2_tech_b]
+    cost: 14.0
+    tags: []
+    unlocks: []
+    modifiers: [{kind: TRADE_ROUTE_VALUE, add: 0.0, mul: 1.08}]
+  - id: era_3_tech_c
+    era: era_3
+    prereqs: [era_2_tech_c]
+    cost: 11.0
+    tags: [military]
+    unlocks: []
+    modifiers: [{kind: SUPPLY_RANGE, add: 0.0, mul: 1.08}]
+  - id: era_4_tech_a
+    era: era_4
+    prereqs: [era_3_tech_a]
+    cost: 16.0
+    tags: []
+    unlocks: []
+    modifiers: [{kind: GOLD_YIELD, add: 0.0, mul: 1.08}]
+  - id: era_4_tech_b
+    era: era_4
+    prereqs: [era_3_tech_b]
+    cost: 17.0
+    tags: []
+    unlocks: []
+    modifiers: [{kind: RESEARCH_RATE, add: 0.0, mul: 1.10}]
+  - id: era_4_tech_c
+    era: era_4
+    prereqs: [era_3_tech_c]
+    cost: 14.0
+    tags: [military]
+    unlocks: []
+    modifiers: [{kind: FORTIFICATION, add: 0.0, mul: 1.10}]
